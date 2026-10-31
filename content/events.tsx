@@ -24,8 +24,8 @@ export const events: Record<string, Event> = {
     },
     saturday: {
         id: "saturday",
-        name: "Outdoor",
-        pluralizedName: "Outdoors",
+        name: "Indoor",
+        pluralizedName: "Indoors",
         icon: "fa-solid fa-sun",
         chipClass: "bg-red-800/70 text-white",
         entry: 25,
