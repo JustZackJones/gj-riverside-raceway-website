@@ -38,7 +38,7 @@ export default function RaceAwards({className, style, width = "350px"}: {classNa
                 <RaceAwardsHeaderRow/>
                 <tbody>
                     {eventAwards.map((award, idx) => (
-                        <RaceEventAwards award={award}/>
+                        <RaceEventAwards key={idx} award={award}/>
                     ))}
                 </tbody>
             </table>
