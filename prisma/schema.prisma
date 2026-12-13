@@ -123,3 +123,13 @@ model LiveTimeEventRoundResult {
   @@index([roundID])
   @@index([raceResultID])
 }
+
+// Add a caching table for short lived values
+model CacheEntry {
+  key       String   @id
+  value     String?
+  ttl       Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
