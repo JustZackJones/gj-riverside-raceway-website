@@ -1,14 +1,19 @@
+import Logger from '@/lib/utils/logger'
+
 export default abstract class ApiClient {
+    static logger: Logger = new Logger('ApiClient')
+
     abstract baseUrl(path?: string): string;
 
     private async request(method: string, url: string, options: RequestInit): Promise<any> {
+        ApiClient.logger.info(`${method}: ${url}, Options:` + JSON.stringify(options))
         const response = await fetch(url, { ...options, method })
-
+        ApiClient.logger.info(`${method}: ${url} response status: ${response.status}`)
         if (!response.ok) {
             throw new Error(`Request failed with status ${response.status}`)
         }
 
-        return response.json()
+        return response
     }
 
     async get(path: string, headers?: Record<string, string>): Promise<any> {
@@ -20,7 +25,7 @@ export default abstract class ApiClient {
             body: undefined,
         })
     }
-
+    
     async post(path: string, body: any, headers?: Record<string, string>): Promise<any> {
         return this.request('POST', this.baseUrl(path), {
             headers: {
