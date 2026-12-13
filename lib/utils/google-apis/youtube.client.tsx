@@ -1,3 +1,4 @@
+import Logger from '@/lib/utils/logger'
 import GoogleApiClient from './google.api.client'
 
 export interface YouTubeSearchResponse {
@@ -9,18 +10,20 @@ export interface YouTubeSearchResponse {
 }
 
 export default class YoutubeClient extends GoogleApiClient {
+    static logger: Logger = new Logger('YoutubeClient')
+
     baseUrl(path?: string) {
         return super.baseUrl("youtube/v3/" + (path ?? ""))
     }
 
-    async getLiveVideoId(apiKey: string, channelId: string) {
+    async getLiveVideoId(channelId: string) {
         const searchParameters = new URLSearchParams({
             part: 'id',
             channelId,
             eventType: 'live',
             maxResults: '1',
             type: 'video',
-            key: apiKey,
+            key: this.apiKey,
         })
         const response = await this.get(`search?${searchParameters}`)
 
@@ -28,7 +31,9 @@ export default class YoutubeClient extends GoogleApiClient {
         if (!response.ok) {
             console.error('Unable to retrieve YouTube live-stream status:', response.status)
         } else {
-            const result = await response.json() as YouTubeSearchResponse
+            const responseJson = await response.json()
+            YoutubeClient.logger.info(`YouTube API response with ${JSON.stringify(responseJson).length} chars`)
+            const result = responseJson as YouTubeSearchResponse
             liveVideoId = result.items?.[0]?.id?.videoId ?? null
         }
 
