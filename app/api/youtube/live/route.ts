@@ -24,7 +24,7 @@ export async function GET() {
         console.log("Fetching new live status...");
         
         const channelId = process.env.YOUTUBE_CHANNEL_ID
-        const apiKey = process.env.YOUTUBE_DATA_API_KEY
+        const apiKey = process.env.GOOGLE_API_KEY
 
         if (!channelId || !apiKey) return { liveVideoId: null }
 
