@@ -5,7 +5,7 @@ export default class GoogleSheetsClient extends GoogleApiClient {
     static logger: Logger = new Logger('GoogleSheetsClient')
     
     baseUrl(path?: string) {
-        return "https://sheets.googleapis.com/v4/spreadsheets/" + (path ?? "")
+        return super.baseUrl("/v4/spreadsheets/" + (path ?? ""), "sheets")
     }
 
     async getSpreadSheetSheets(spreadsheetId: string) {

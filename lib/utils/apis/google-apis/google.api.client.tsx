@@ -8,8 +8,8 @@ export default abstract class GoogleApiClient extends ApiClient {
         this.apiKey = apiKey
     }
 
-    baseUrl(path?: string) {
-        return 'https://www.googleapis.com/' + (path ?? "")
+    baseUrl(path?: string, subdomain?: string) {
+        return 'https://' + (subdomain ?? "www") + '.googleapis.com/' + (path ?? "")
     }
 
 }
