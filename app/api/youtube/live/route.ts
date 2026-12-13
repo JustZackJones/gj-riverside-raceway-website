@@ -1,5 +1,5 @@
 import Responses from '@/lib/api/responses'
-import YoutubeApiClient from '@/lib/utils/google-apis/youtube.client'
+import YoutubeApiClient from '@/lib/utils/apis/google-apis/youtube.client'
 
 const LIVE_STATUS_CACHE_MS = 15 * 60 * 1000
 

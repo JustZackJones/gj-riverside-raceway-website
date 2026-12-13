@@ -1,5 +1,5 @@
 import Logger from '@/lib/utils/logger'
-import GoogleApiClient from './google.api.client'
+import GoogleApiClient from '@/lib/utils/apis/google-apis/google.api.client'
 
 export interface YouTubeSearchResponse {
     items?: Array<{
