@@ -29,7 +29,7 @@ export default class YoutubeClient extends GoogleApiClient {
 
         let liveVideoId = null
         if (!response.ok) {
-            console.error('Unable to retrieve YouTube live-stream status:', response.status)
+            YoutubeClient.logger.error('Unable to retrieve YouTube live-stream status:' + response.status)
         } else {
             const responseJson = await response.json()
             YoutubeClient.logger.info(`YouTube API response with ${JSON.stringify(responseJson).length} chars`)
