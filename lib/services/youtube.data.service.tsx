@@ -2,7 +2,7 @@ import Service from '@/lib/services/service';
 import Cache from '@/lib/db/cache';
 import Logger from '@/lib/utils/logger';
 import EnvironmentService from '@/lib/services/environment.service';
-import YoutubeApiClient from '@/lib/utils/apis/google-apis/youtube.client';
+import YoutubeApiClient from '@/lib/apis/google/youtube.api.client';
 
 export interface YoutubeLiveStatus {
     liveVideoId: string | null

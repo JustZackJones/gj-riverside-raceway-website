@@ -1,4 +1,4 @@
-import ApiClient from '@/lib/utils/apis/api.client'
+import ApiClient from '@/lib/apis/api.client'
 
 export default abstract class GoogleApiClient extends ApiClient {
     
