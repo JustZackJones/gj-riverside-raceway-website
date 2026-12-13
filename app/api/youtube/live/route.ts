@@ -15,7 +15,7 @@ let pendingStatus: Promise<LiveStatus> | null = null
 
 export async function GET() {
     const now = Date.now()
-    let result: LiveStatus | null = null
+    let result: LiveStatus | null = { liveVideoId: null }
 
     if (cachedStatus && now < cacheExpiresAt) {
         result = cachedStatus
@@ -23,20 +23,20 @@ export async function GET() {
     } else {
         console.log("Fetching new live status...");
         
-        const channelId = process.env.YOUTUBE_CHANNEL_ID
-        const apiKey = process.env.GOOGLE_API_KEY
+        const channelId = process.env.YOUTUBE_CHANNEL_ID ?? ""
+        const apiKey = process.env.GOOGLE_API_KEY ?? ""
 
-        if (!channelId || !apiKey) return { liveVideoId: null }
+        if (false && channelId && apiKey) {
+            try {
+                let youtubeClient = new YoutubeApiClient(apiKey)
+                const liveVideoId = await youtubeClient.getLiveVideoId(channelId)
 
-        try {
-            let youtubeClient = new YoutubeApiClient(apiKey)
-            const liveVideoId = await youtubeClient.getLiveVideoId(channelId)
-
-            cachedStatus = { liveVideoId }
-            result = cachedStatus
-            cacheExpiresAt = Date.now() + LIVE_STATUS_CACHE_MS
-        } finally {
-            pendingStatus = null
+                cachedStatus = { liveVideoId }
+                result = cachedStatus
+                cacheExpiresAt = Date.now() + LIVE_STATUS_CACHE_MS
+            } finally {
+                pendingStatus = null
+            }
         }
     }
     return Responses.ok(result)
