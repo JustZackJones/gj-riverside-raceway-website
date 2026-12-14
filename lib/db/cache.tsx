@@ -8,15 +8,21 @@ export default class Cache {
 
     //Return a cache entry for the given key, or null if it doesn't exist or has expired
     static async get(key: string): Promise<CacheEntry | null> {
-        //See if an entry exists for the given key
-        let entry = await prisma.cacheEntry.findUnique({
-            where: { key, expiresAt: { gt: new Date() } }
-        })
-        
-        Cache.log(key, CacheLogAction.GET, entry ? CacheLogResult.HIT : CacheLogResult.MISS)
 
-        Cache.logger.info(`Returning cache entry for key: ${key}: ${entry ? 'HIT' : 'MISS'}`)
-        return entry
+        try {
+            //See if an entry exists for the given key
+            const entry = await prisma.cacheEntry.findUnique({
+                where: { key, expiresAt: { gt: new Date() } }
+            })
+            
+            Cache.log(key, CacheLogAction.GET, entry ? CacheLogResult.HIT : CacheLogResult.MISS)
+            Cache.logger.info(`Returning cache entry for key: ${key}: ${entry ? 'HIT' : 'MISS'}`)
+            return entry
+        } catch (error) {
+            Cache.log(key, CacheLogAction.GET, CacheLogResult.FAILURE)
+            Cache.logger.error(`Error getting cache entry for key: ${key}: ${error}`)
+            return null
+        }
     }
 
     //Set a cache entry for the given key with the specified value and TTL (time-to-live)
