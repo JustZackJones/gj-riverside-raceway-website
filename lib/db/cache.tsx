@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { SortOrder } from './types'
-import { CacheEntry, Prisma } from '@prisma/client'
+import { CacheEntry, CacheLogAction, CacheLogResult, Prisma } from '@prisma/client'
 import Logger from '@/lib/utils/logger'
 
 export default class Cache {
@@ -10,13 +10,11 @@ export default class Cache {
     static async get(key: string): Promise<CacheEntry | null> {
         //See if an entry exists for the given key
         let entry = await prisma.cacheEntry.findUnique({
-            where: { key }
+            where: { key, expiresAt: { gt: new Date() } }
         })
-        //If the entry has expired, delete it and set it to null
-        if (entry && entry.expiresAt < new Date()) {
-            await Cache.delete(key, 'Expired')
-            entry = null
-        }
+        
+        Cache.log(key, CacheLogAction.GET, entry ? CacheLogResult.HIT : CacheLogResult.MISS)
+
         Cache.logger.info(`Returning cache entry for key: ${key}: ${entry ? 'HIT' : 'MISS'}`)
         return entry
     }
@@ -27,17 +25,38 @@ export default class Cache {
     static async set(key: string, value: any, ttl: number): Promise<CacheEntry> {
         const expiresAt = new Date(Date.now() + ttl * 1000)
         Cache.logger.info(`Setting cache entry for key: ${key}, expires at: ${expiresAt}`)
-        return prisma.cacheEntry.upsert({
-            where: { key },
-            update: { value, ttl, expiresAt },
-            create: { key, value, ttl, expiresAt }
-        })
+        try {
+            const result = await prisma.cacheEntry.upsert({
+                where: { key },
+                update: { value, ttl, expiresAt },
+                create: { key, value, ttl, expiresAt }
+            })
+            Cache.log(key, CacheLogAction.SET, CacheLogResult.SUCCESS)
+            return result
+        } catch (error) {
+            Cache.log(key, CacheLogAction.SET, CacheLogResult.FAILURE)
+            throw error
+        }
     }
 
     //Delete the cache entry for the given key
     static async delete(key: string, reason: string | null = null): Promise<CacheEntry> {
         Cache.logger.info(`Deleting cache entry for key: ${key}${reason ? `, reason: ${reason}` : ''}`)
-        return prisma.cacheEntry.delete({where: { key }})
+        try {
+            const result = await prisma.cacheEntry.delete({where: { key }})
+            Cache.log(key, CacheLogAction.DELETE, CacheLogResult.SUCCESS)
+            return result
+        } catch (error) {
+            Cache.log(key, CacheLogAction.DELETE, CacheLogResult.FAILURE)
+            throw error
+        }
+    }
+
+    static async log(key: string, action: CacheLogAction, result: CacheLogResult): Promise<void> {
+        Cache.logger.info(`Logging cache action for key: ${key}, action: ${action}, result: ${result}`)
+        await prisma.cacheLog.create({
+            data: { key, action, result }
+        })
     }
 }
 

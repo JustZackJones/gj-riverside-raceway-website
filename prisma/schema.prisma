@@ -133,3 +133,25 @@ model CacheEntry {
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
 }
+
+model CacheLog {
+  id        Int      @id @default(autoincrement())
+  key       String
+  action    CacheLogAction
+  result    CacheLogResult
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+enum CacheLogAction {
+  GET
+  SET
+  DELETE
+}
+
+enum CacheLogResult {
+  HIT
+  MISS
+  SUCCESS
+  FAILURE
+}
