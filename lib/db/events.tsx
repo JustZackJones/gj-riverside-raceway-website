@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { SortOrder, TrackEventOrderBy, TrackEventWithLiveTime } from './types'
-import { TrackEvent, Prisma } from '@prisma/client'
+import { TrackEvent, Prisma } from '@/generated/prisma/client'
 
 export default class Events {
     static async getMany(sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start', limit?: number, includeType: boolean = true): Promise<TrackEvent[] | TrackEventWithLiveTime[]> {

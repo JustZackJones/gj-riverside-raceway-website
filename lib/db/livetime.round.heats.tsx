@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { LiveTimeEventRoundHeat, Prisma } from '@prisma/client'
+import { LiveTimeEventRoundHeat, Prisma } from '@/generated/prisma/client'
 
 export default class LiveTimeEventRoundHeats {
     static async getByRoundId(roundID: number): Promise<LiveTimeEventRoundHeat[]> {

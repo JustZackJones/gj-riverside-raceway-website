@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { SortOrder } from './types'
-import { CacheEntry, CacheLogAction, CacheLogResult, Prisma } from '@prisma/client'
+import { CacheEntry, CacheLogAction, CacheLogResult, Prisma } from '@/generated/prisma/client'
 import Logger from '@/lib/utils/logger'
 
 export default class Cache {

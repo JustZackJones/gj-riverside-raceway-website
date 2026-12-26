@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { LiveTimeEventRoundResult, Prisma } from '@prisma/client'
+import { LiveTimeEventRoundResult, Prisma } from '@/generated/prisma/client'
 import LiveTimeEvents from './livetime'
 import LiveTimeEventRounds from './livetime.rounds'
 

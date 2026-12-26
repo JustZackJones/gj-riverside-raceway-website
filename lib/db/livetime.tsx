@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { LiveTimeEventOrderBy, SortOrder } from './types'
-import { LiveTimeEvent, Prisma } from '@prisma/client'
+import { LiveTimeEvent, Prisma } from '@/generated/prisma/client'
 
 export default class LiveTimeEvents {
     static async getMany(sort: SortOrder = 'desc', orderBy: LiveTimeEventOrderBy = 'startedAt', limit?: number): Promise<LiveTimeEvent[]> {
