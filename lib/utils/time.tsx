@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { formatInTimeZone } from 'date-fns-tz';
 
 export type TimeFormat = 'hh:mm:ss' | 'mm:ss' | 'ss' | 'h:mma' | string;
 export type DateFormat = 'MM/dd/yyyy' | 'dd/MM/yyyy' | 'yyyy-MM-dd' | 'MMM dd, yyyy' | 'MMM do, yyyy' | string;
@@ -28,22 +28,23 @@ export default class TimeUtils {
         return this.getMidnight(new Date());
     }
 
+    // Return the day of the week. Ex: saturday, sunday, monday, etc
     static getDayOfTheWeek(date: Date, abbreviation: boolean): string {
-        return format(date, abbreviation ? 'EEE' : 'EEEE');
+        return formatInTimeZone(date, 'UTC', abbreviation ? 'EEE' : 'EEEE');
     }
 
     static formatDate(date: Date, formatStr: DateFormat = 'MM/dd/yyyy'): string {
-        return format(date, formatStr);
+        return formatInTimeZone(date, 'UTC', formatStr);
     }
 
     static formatTime(date: Date, formatStr: TimeFormat = 'hh:mm:ss'): string {
-        return format(date, formatStr);
+        return formatInTimeZone(date, 'UTC', formatStr);
     }
 
     static formatTimeFromString(timeStr: string | undefined, formatStr: TimeFormat = 'h:mma'): string {
         let midnight = this.getMidnightToday();
         let dateWithTime = this.getDateWithStringTime(midnight, timeStr);
-        return this.getShortTimeString(dateWithTime);
+        return this.formatTime(dateWithTime, formatStr);
     }
 
     static formatDateTime(date: Date, dateFormat: DateFormat = 'MM/do/yyyy', timeFormat: TimeFormat = 'hh:mm:ss'): string {
