@@ -81,7 +81,7 @@ export default function Home() {
                         </FullWidthRow>
                         {/* Combined classes & Awards Container */}
                         <FullWidthRow className={`race-classes ${getNextRowClass()}`}>
-                            <RaceClasses width="700px" style={{margin: `0px ${withAwards() ? "0px" : "auto"} 0px auto`}}/>
+                            {/* <RaceClasses width="700px" style={{margin: `0px ${withAwards() ? "0px" : "auto"} 0px auto`}}/> */}
                             {withAwards() && (
                             <RaceAwards style={{margin: "0px auto 0px 0px"}}/>
                             )}
@@ -101,10 +101,11 @@ export default function Home() {
                             <RaceAgenda style={{margin: "0px auto"}}/>
                         </FullWidthRow>
 
-                        {/* Classes Container */}
+                        {/* Classes Container 
                         <FullWidthRow className={`race-classes ${getNextRowClass()}`}>
                             <RaceClasses style={{margin: "0px auto"}}/>
                         </FullWidthRow>
+                        */}
 
                         {/* Pricing Container */}
                         <FullWidthRow className={`race-pricing ${getNextRowClass()}`}>
