@@ -121,10 +121,18 @@ export default class ScheduledJobs {
         else {
             const isStartupRun = ScheduledJobs.jobsRun === 0;
             ScheduledJobs.onJobRunStarted(job);
-            await job.run({ fullSync: isStartupRun });
-            ScheduledJobs.onJobRunComplete(job);
+            try {
+                await job.run({ fullSync: isStartupRun });
+                ScheduledJobs.onJobRunComplete(job);
 
-            if (!isStartupRun) await ScheduledJobs.updateIntervalIfEventIsToday();
+                if (!isStartupRun) await ScheduledJobs.updateIntervalIfEventIsToday();
+            } catch (error) {
+                const details = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+                const meta = error && typeof error === 'object' && 'meta' in error
+                    ? ` | meta=${JSON.stringify((error as { meta?: unknown }).meta)}`
+                    : '';
+                ScheduledJobs.logger.error(`Job ${job.name} failed: ${details}${meta}`);
+            }
         }
     }
 }

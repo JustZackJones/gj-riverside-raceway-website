@@ -60,9 +60,13 @@ export default class Cache {
 
     static async log(key: string, action: CacheLogAction, result: CacheLogResult): Promise<void> {
         Cache.logger.info(`Logging cache action for key: ${key}, action: ${action}, result: ${result}`)
-        await prisma.cacheLog.create({
-            data: { key, action, result }
-        })
+        try {
+            await prisma.cacheLog.create({
+                data: { key, action, result }
+            })
+        } catch (error) {
+            Cache.logger.error(`Error logging cache action for key: ${key}: ${error}`)
+        }
     }
 }
 
