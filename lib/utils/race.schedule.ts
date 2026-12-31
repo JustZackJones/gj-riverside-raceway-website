@@ -164,8 +164,12 @@ export function getRaceIcon(profile: RaceProfile): string {
     return profile.session === 'day' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
 }
 
+export function getWeekdayLabel(weekday: Weekday): string {
+    return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)}`;
+}
+
 export function getRaceLabel(schedule: RaceDaySchedule): string {
-    return `${schedule.weekday.charAt(0).toUpperCase()}${schedule.weekday.slice(1)} - ${schedule.profile.venue === 'indoor' ? 'Indoor' : 'Outdoor'}`;
+    return `${getWeekdayLabel(schedule.weekday)} - ${schedule.profile.venue === 'indoor' ? 'Indoor' : 'Outdoor'}`;
 }
 
 export function getRaceDescription(schedule: RaceDaySchedule): string {

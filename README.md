@@ -97,8 +97,9 @@ night setup ($20 first class, $10 additional; doors 4:00PM, racing 6:30PM).
 The sun/moon icon tooltip identifies daytime/night racing and assumed setups;
 it is also accessible by keyboard. Invalid configuration produces an explicit
 error rather than silently using the default.
-Race rows use icons and descriptive text without colored type chips; practice
-and product labels remain unchanged.
+Race rows use standard-width weekday chips with their profile's `chipClass`
+color, followed by plain, regular-weight details. Icons and tooltips convey the
+venue/session. This keeps the same chip-and-text layout as practice and product rows.
 
 ### Adding or changing a race day
 

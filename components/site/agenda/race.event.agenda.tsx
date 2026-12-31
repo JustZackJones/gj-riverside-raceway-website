@@ -1,5 +1,5 @@
 'use client'
-import { getRaceDescription, getRaceIcon, getRaceLabel, RaceDaySchedule } from '@/lib/utils/race.schedule';
+import { getRaceDescription, getRaceIcon, getWeekdayLabel, RaceDaySchedule } from '@/lib/utils/race.schedule';
 import BriefContentRow from '@/components/site/brief/brief.content.row';
 import TimeUtils from '@/lib/utils/time';
 
@@ -12,8 +12,10 @@ export default function RaceEventAgenda({schedule}: {schedule: RaceDaySchedule})
     return (
         <BriefContentRow 
             icon={getRaceIcon(event)} iconDescription={getRaceDescription(schedule)}
+            chipClass={event.chipClass} name={getWeekdayLabel(schedule.weekday)}
+            titleClassName="min-w-0 flex-1 text-sm font-normal"
             subtext={`Opens at ${doorsOpenTime} - Registration closes at ${registrationCloseTime}`}>
-            {getRaceLabel(schedule)}: Racing starts at {racingStartTime}
+            Racing starts at {racingStartTime}
         </BriefContentRow>
 
     )
