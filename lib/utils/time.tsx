@@ -53,11 +53,11 @@ export default class TimeUtils {
         return `${this.formatDate(date, dateFormat)} ${this.formatTime(date, timeFormat)}`;
     }
 
-    static getShortDateString(date: Date, abbreviateDay: boolean = true, abbreviateMonth: boolean = true): string {
+    static getShortDateString(date: Date, abbreviateDay: boolean = true, abbreviateMonth: boolean = true, withDayOfWeek: boolean = false): string {
         let dayOfTheWeek = this.getDayOfTheWeek(date, abbreviateDay);
         let dateStr = this.formatDate(date, abbreviateMonth ? 'MMM do, yyyy' : 'MMMM do, yyyy');
         //return `${dayOfTheWeek}, ${dateStr}`;
-        return `${dateStr}`;
+        return withDayOfWeek ? `${dayOfTheWeek}, ${dateStr}` : `${dateStr}`;
     }
 
     static getShortTimeString(date: Date): string {

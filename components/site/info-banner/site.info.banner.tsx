@@ -47,7 +47,7 @@ export default function SiteInfoBanner() {
     }
 
     function NotTodayEventInfo() {
-        let nextRaceDate = TimeUtils.getShortDateString(nextEvent!.start, false, true)
+        let nextRaceDate = TimeUtils.getShortDateString(nextEvent!.start, false, false, true)
         return <SiteInfoContent aIcon={nextEvent!.statusIcon} aIconDescription={getRaceDescription(nextEvent!.raceSchedule)}
             a={`Next race ${nextRaceDate}`} c={<SiteFacebook/>} />
     }
