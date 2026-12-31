@@ -41,10 +41,13 @@ export default class TimeUtils {
         return formatInTimeZone(date, 'UTC', formatStr);
     }
 
-    static formatTimeFromString(timeStr: string | undefined, formatStr: TimeFormat = 'h:mma'): string {
+    static formatTimeFromString(timeStr: string | undefined, discardZeroMinutes: boolean = true, formatStr: TimeFormat = 'h:mma' ): string {
         // Schedule strings are wall-clock times, not instants to convert between timezones.
         let [hours, minutes] = (timeStr ?? '00:00').split(':').map(Number);
         let dateWithTime = new Date(0);
+        if (discardZeroMinutes && minutes === 0) {
+            formatStr = formatStr.replace(':mm', '');
+        }
         dateWithTime.setUTCHours(hours, minutes);
         return this.formatTime(dateWithTime, formatStr);
     }
