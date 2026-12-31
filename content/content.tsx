@@ -7,7 +7,7 @@ import { facebook } from '@/content/facebook'
 import { youtube } from '@/content/youtube'
 import { livetime } from '@/content/livetime'
 import { about } from '@/content/about';
-import { events, Event } from '@/content/events';
+import { events } from '@/content/events';
 import { products, Product } from '@/content/products';
 import { eventClasses, EventClass, EventClassRule } from './event.classes'
 import { eventAwards, EventAward } from './event.awards'
@@ -27,4 +27,5 @@ export {
     bannerImages
 }
 
-export type { Event, Product, EventClass, EventClassRule, EventAward, BannerImage }
+export type { RaceProfile, Practice, ResolvedRaceSchedule } from '@/lib/utils/race.schedule';
+export type { Product, EventClass, EventClassRule, EventAward, BannerImage }

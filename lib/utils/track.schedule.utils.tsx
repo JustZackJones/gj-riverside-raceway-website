@@ -1,79 +1,81 @@
 import API from "@/lib/api/api"
 import { Event as RBCEvent } from "react-big-calendar"
-import { events, Event, livetime } from "@/content/content"
-import TimeUtils from "@/lib/utils/time"
+import { events } from "@/content/events"
+import { livetime } from "@/content/livetime"
+import { getRaceDate, getRaceIcon, getRaceInstant, getTrackDate, resolveRaceSchedule, ResolvedRaceSchedule } from './race.schedule'
 export type ScheduleEventStatus = 'cancelled' | 'finished' | 'upcoming' | 'registering' | 'running' | 'today';
+type EventTimingInput = {
+    start: Date | string;
+    end: Date | string;
+    cancelled: boolean;
+    raceSchedule?: ResolvedRaceSchedule;
+};
+
+export interface RawScheduleEvent extends EventTimingInput {
+    id: number;
+    name: string;
+    description?: string | null;
+    livetimeID?: number | null;
+    liveTimeEvent?: {
+        id: number;
+        entries?: number | null;
+        drivers?: number | null;
+        laps?: number | null;
+    } | null;
+}
+
 export default class TrackScheduleUtils {
 
-    //Gets the event agenda information based on the event date
-    static getEventAgendaByEvent(event: ScheduleEvent): Event {
-        let dayOfTheWeek = TimeUtils.getDayOfTheWeek(event.start, false);
-        return events[dayOfTheWeek.toLowerCase() as keyof typeof events];
+    static getEventSchedule(event: Pick<EventTimingInput, 'start' | 'raceSchedule'>): ResolvedRaceSchedule {
+        return event.raceSchedule ?? resolveRaceSchedule(getRaceDate(event.start), events);
     }
 
     //Checks if the event was cancelled
-    static eventIsCancelled(event: ScheduleEvent): boolean {
+    static eventIsCancelled(event: EventTimingInput): boolean {
         return event.cancelled === true
     }
     //Checks if the event has finished (based on end date)
-    static eventIsFinished(event: ScheduleEvent): boolean {
-        const endDate = TimeUtils.getMidnight(new Date(event.end));
-        const today = TimeUtils.getMidnightToday();
-        return endDate < today
+    static eventIsFinished(event: EventTimingInput, now: Date = new Date()): boolean {
+        return getRaceDate(event.end) < getTrackDate(now, events.timezone);
     }
 
     //Based on the agenda, check if the event is in the "registering" phase
-    static eventIsRegistering(event: ScheduleEvent): boolean {
-        let eventInfo = TrackScheduleUtils.getEventAgendaByEvent(event);
-        let isRegistering = false;
-        if (eventInfo) {
-            const now = new Date();
-            const startDate = new Date(event.start);
-            const opensAt = TimeUtils.getDateWithStringTime(startDate, eventInfo.doorsOpen);
-            const registeringEnds = TimeUtils.getDateWithStringTime(startDate, eventInfo.racingStart);
-            isRegistering = now >= opensAt && now < registeringEnds;
-        }
-        return isRegistering
+    static eventIsRegistering(event: EventTimingInput, now: Date = new Date()): boolean {
+        const schedule = this.getEventSchedule(event);
+        const opensAt = getRaceInstant(schedule.date, schedule.profile.doorsOpen, events.timezone);
+        const registeringEnds = getRaceInstant(schedule.date, schedule.profile.racingStart, events.timezone);
+        return !event.cancelled && now >= opensAt && now < registeringEnds;
     }
         //Based on the agenda, check if the event is in the "running" phase
-    static eventIsRunning(event: any): boolean {
-        let eventInfo = TrackScheduleUtils.getEventAgendaByEvent(event);
-        let isRunning = false;
-        if (eventInfo) {
-            const now = new Date();
-            const startDate = new Date(event.start);
-            const raceStart = TimeUtils.getDateWithStringTime(startDate, eventInfo.racingStart);
-            const racingEnds = TimeUtils.getMidnight(startDate, 1);
-            isRunning = now >= raceStart && now < racingEnds;
-        }
-        return isRunning
+    static eventIsRunning(event: EventTimingInput, now: Date = new Date()): boolean {
+        const schedule = this.getEventSchedule(event);
+        const raceStart = getRaceInstant(schedule.date, schedule.profile.racingStart, events.timezone);
+        return !event.cancelled && getTrackDate(now, events.timezone) === schedule.date && now >= raceStart;
     }
     //Checks if the event is happening today
-    static eventIsToday(event: any): boolean {
-        return TimeUtils.getMidnightToday().toDateString() === TimeUtils.getMidnight(new Date(event.start)).toDateString()
+    static eventIsToday(event: EventTimingInput, now: Date = new Date()): boolean {
+        return getRaceDate(event.start) === getTrackDate(now, events.timezone);
     }
     //Checks if the event is upcoming (based on start date)
-    static eventIsUpcoming(event: any): boolean {
-        return new Date(event.start) > new Date()
+    static eventIsUpcoming(event: EventTimingInput, now: Date = new Date()): boolean {
+        return getRaceDate(event.start) > getTrackDate(now, events.timezone);
     }
 
-    static getEventStatus(event: any): ScheduleEventStatus {
+    static getEventStatus(event: EventTimingInput, now: Date = new Date()): ScheduleEventStatus {
         if (this.eventIsCancelled(event))       return 'cancelled'
-        else if (this.eventIsFinished(event))   return 'finished'
-        else if (this.eventIsRegistering(event))return 'registering'
-        else if (this.eventIsRunning(event))    return 'running'
-        else if (this.eventIsToday(event))      return 'today'
+        else if (this.eventIsFinished(event, now))   return 'finished'
+        else if (this.eventIsRegistering(event, now))return 'registering'
+        else if (this.eventIsRunning(event, now))    return 'running'
+        else if (this.eventIsToday(event, now))      return 'today'
         else                                    return 'upcoming'
     }
 
-    static getEventStatusText(event: any): string {
+    static getEventStatusText(event: EventTimingInput, now: Date = new Date()): string {
         let status: string;
-        let eventInfo = TrackScheduleUtils.getEventAgendaByEvent(event);
-        //If the event is NOT running today. use the event name from the agenda or day of the week
-        //  I.E. "Tuesday", "Saturday"
-        if (!TrackScheduleUtils.eventIsToday(event)) status = eventInfo.name
+        const eventInfo = this.getEventSchedule(event).profile;
+        if (!TrackScheduleUtils.eventIsToday(event, now)) status = eventInfo.venue === 'indoor' ? 'Indoor' : 'Outdoor'
         else {
-            status = this.getEventStatus(event);
+            status = this.getEventStatus(event, now);
             status = status.charAt(0).toUpperCase() + status.slice(1); // Capitalize first letter
         }
         return status
@@ -107,20 +109,21 @@ export default class TrackScheduleUtils {
         else                                return 'fa-solid fa-calendar-day'
     }
 
-    static getEventStatusClass(event: ScheduleEvent): string {
-        let eventInfo = TrackScheduleUtils.getEventAgendaByEvent(event);
-        //If the event is NOT running today. use the event class from the agenda
-        //  I.E. use the tuesday or saturday class
-        if (!TrackScheduleUtils.eventIsToday(event)) return eventInfo?.chipClass || ""
-        else return this.getEventStatusClassByName(this.getEventStatus(event));
+    static getEventStatusClass(event: EventTimingInput, now: Date = new Date()): string {
+        const eventInfo = this.getEventSchedule(event).profile;
+        if (!TrackScheduleUtils.eventIsToday(event, now)) return eventInfo.chipClass
+        else return this.getEventStatusClassByName(this.getEventStatus(event, now));
     }
 
-    static getEventStatusColor(event: ScheduleEvent): string {
-        return this.getEventStatusColorByName(this.getEventStatus(event));
+    static getEventStatusColor(event: EventTimingInput, now: Date = new Date()): string {
+        return this.getEventStatusColorByName(this.getEventStatus(event, now));
     }
 
-    static getEventStatusIcon(event: ScheduleEvent): string {
-        return this.getEventStatusIconByName(this.getEventStatus(event));
+    static getEventStatusIcon(event: EventTimingInput, now: Date = new Date()): string {
+        const status = this.getEventStatus(event, now);
+        return status === 'upcoming' || status === 'finished' || status === 'today'
+            ? getRaceIcon(this.getEventSchedule(event).profile)
+            : this.getEventStatusIconByName(status);
     }
 
     private static toBriefTitle(title: string): string {
@@ -137,26 +140,34 @@ export default class TrackScheduleUtils {
         return title.substring(0, maxLength - ellipsis.length).trim() + ellipsis;
     }
 
-    static formatEvents(rawEvents: any[]): ScheduleEvent[] {
-        return rawEvents.map((event: any) => ({
-            id: event.id,
-            title: event.name,
-            briefTitle: TrackScheduleUtils.toBriefTitle(event.name),
-            start: new Date(event.start),
-            end: new Date(event.end),
-            cancelled: event.cancelled,
-            description: event.description,
-            status: TrackScheduleUtils.getEventStatus(event),
-            statusText: TrackScheduleUtils.getEventStatusText(event),
-            statusColor: TrackScheduleUtils.getEventStatusColor(event),
-            statusClass: TrackScheduleUtils.getEventStatusClass(event),
-            statusIcon: TrackScheduleUtils.getEventStatusIcon(event),
-            ...event.liveTimeEvent,
-            link: event.livetimeID ? livetime.getResultLink(event.livetimeID) : undefined,
-        }))
+    static formatEvents(rawEvents: RawScheduleEvent[], now: Date = new Date()): ScheduleEvent[] {
+        return rawEvents.map(rawEvent => {
+            const raceSchedule = resolveRaceSchedule(getRaceDate(rawEvent.start), events);
+            const event = { ...rawEvent, raceSchedule };
+            return {
+                id: event.id,
+                title: event.name,
+                briefTitle: TrackScheduleUtils.toBriefTitle(event.name),
+                start: new Date(event.start),
+                end: new Date(event.end),
+                cancelled: event.cancelled,
+                description: event.description ?? undefined,
+                raceSchedule,
+                status: TrackScheduleUtils.getEventStatus(event, now),
+                statusText: TrackScheduleUtils.getEventStatusText(event, now),
+                statusColor: TrackScheduleUtils.getEventStatusColor(event, now),
+                statusClass: TrackScheduleUtils.getEventStatusClass(event, now),
+                statusIcon: TrackScheduleUtils.getEventStatusIcon(event, now),
+                liveTimeId: event.liveTimeEvent?.id ?? event.livetimeID ?? undefined,
+                entries: event.liveTimeEvent?.entries ?? undefined,
+                drivers: event.liveTimeEvent?.drivers ?? undefined,
+                laps: event.liveTimeEvent?.laps ?? undefined,
+                link: event.livetimeID ? livetime.getResultLink(event.livetimeID) : undefined,
+            };
+        })
     }
 
-    static formatAndSetEvents(rawEvents: any[], setterCallback: (events: ScheduleEvent[]) => void): ScheduleEvent[] {
+    static formatAndSetEvents(rawEvents: RawScheduleEvent[], setterCallback: (events: ScheduleEvent[]) => void): ScheduleEvent[] {
         const events = TrackScheduleUtils.formatEvents(rawEvents);
         setterCallback(events);
         return events;
@@ -188,7 +199,8 @@ export interface ScheduleEvent extends RBCEvent {
     statusColor: string
     statusClass: string
     statusIcon: string,
-    liveTimeId: number
+    raceSchedule: ResolvedRaceSchedule
+    liveTimeId?: number
     entries?: number
     drivers?: number
     laps?: number

@@ -5,6 +5,7 @@ import Row from '@/components/ui/row'
 import Card from '@/components//ui/card'
 import { useState, useEffect } from 'react'
 import TrackScheduleUtils, { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
+import TimeUtils from '@/lib/utils/time'
 
 export default function TrackScheduleTable() {
 
@@ -60,9 +61,9 @@ export default function TrackScheduleTable() {
       sortable: true,
       width: '200px',
       sortType: 'date',
-      render: (value) => (
+      render: (value, row) => (
         <span className={`text-sm`}>
-          {new Date(value).toLocaleString()}
+          {TimeUtils.formatDate(row.start)} {TimeUtils.formatTimeFromString(row.raceSchedule.profile.racingStart)}
         </span>
       )
     }

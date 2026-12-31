@@ -6,6 +6,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css'
 import TrackScheduleUtils, { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
 import Row from '@/components/ui/row'
 import Card from '@/components/ui/card'
+import { getRaceDate } from '@/lib/utils/race.schedule'
 
 const locales = {
   'en-US': require('date-fns/locale/en-US')
@@ -19,6 +20,13 @@ export default function TrackScheduleCalendar() {
   const [popupPosition, setPopupPosition] = useState<{ x: number; y: number } | null>(null)
 
   useEffect(TrackScheduleUtils.getAllScheduleEvents.bind(null, setEvents), [])
+
+  // The calendar expects browser-local dates; retain each stored race's canonical date.
+  const calendarEvents = events.map(event => ({
+    ...event,
+    start: parse(event.raceSchedule.date, 'yyyy-MM-dd', new Date()),
+    end: parse(getRaceDate(event.end), 'yyyy-MM-dd', new Date()),
+  }))
 
   const handleSelectEvent = useCallback((event: ScheduleEvent, e: React.SyntheticEvent) => {}, [])
 
@@ -41,7 +49,7 @@ export default function TrackScheduleCalendar() {
     // Check if this date has any events
     const dateStr = format(date, 'yyyy-MM-dd')
     const hasEvent = events.some(event => {
-      const eventDateStr = format(event.start, 'yyyy-MM-dd')
+      const eventDateStr = event.raceSchedule.date
       return eventDateStr === dateStr
     })
 
@@ -58,7 +66,7 @@ export default function TrackScheduleCalendar() {
   const CustomDateCellWrapper = ({ children, value }: any) => {
     const dateStr = format(value, 'yyyy-MM-dd')
     const hasEvent = events.some(event => {
-      const eventDateStr = format(event.start, 'yyyy-MM-dd')
+      const eventDateStr = event.raceSchedule.date
       return eventDateStr === dateStr
     })
 
@@ -92,7 +100,7 @@ export default function TrackScheduleCalendar() {
       <Row fullWidth>
         <Calendar
           localizer={localizer}
-          events={events}
+          events={calendarEvents}
           startAccessor="start"
           endAccessor="end"
           onSelectEvent={handleSelectEvent}

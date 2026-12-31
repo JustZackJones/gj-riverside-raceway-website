@@ -8,6 +8,7 @@ import { SiteFaceBookMessageDisplayForPractice } from '../site.facebook.message.
 import SiteInfoContent from './site.info.content'
 import LiveTimeEventButton from '../buttons/livetime.event.button'
 import { facebook } from '@/content/content'
+import { getRaceDescription } from '@/lib/utils/race.schedule'
 
 export default function SiteInfoBanner() {
     const [loading, setLoading] = useState<boolean>(true);
@@ -21,8 +22,8 @@ export default function SiteInfoBanner() {
 
     function isLoading(): boolean                   { return loading; }
     function hasNextEvent(): boolean                { return nextEvent !== null; }
-    function hasEventToday(): boolean               { return hasNextEvent() && TrackScheduleUtils.eventIsToday(nextEvent);  }
-    function hasUpcomingEventNotToday(): boolean    { return hasNextEvent() && TrackScheduleUtils.eventIsUpcoming(nextEvent); }
+    function hasEventToday(): boolean               { return nextEvent !== null && TrackScheduleUtils.eventIsToday(nextEvent);  }
+    function hasUpcomingEventNotToday(): boolean    { return nextEvent !== null && TrackScheduleUtils.eventIsUpcoming(nextEvent); }
     function hasUpcomingEventToday(): boolean       { return hasEventToday() && nextEvent?.status === 'today'; }
     function hasOpenEventToday(): boolean           { return hasEventToday() && nextEvent?.status === 'running'; }
     function hasRegisteringEventToday(): boolean    { return hasEventToday() && nextEvent?.status === 'registering'; }
@@ -40,14 +41,15 @@ export default function SiteInfoBanner() {
     }
 
     function TodaysEventInfo() {
-        let agendaEvent = TrackScheduleUtils.getEventAgendaByEvent(nextEvent!);
-        let opensAt = TimeUtils.formatTimeFromString(agendaEvent!.doorsOpen);
-        return <SiteInfoContent aIcon={nextEvent!.statusIcon} a={`${nextEvent!.title} today!`} b={`Doors Open at ${opensAt}`} d={<LiveTimeEventButton event={nextEvent!} />} />
+        let opensAt = TimeUtils.formatTimeFromString(nextEvent!.raceSchedule.profile.doorsOpen);
+        return <SiteInfoContent aIcon={nextEvent!.statusIcon} aIconDescription={getRaceDescription(nextEvent!.raceSchedule)}
+            a={`${nextEvent!.title} today!`} b={`Doors Open at ${opensAt}`} d={<LiveTimeEventButton event={nextEvent!} />} />
     }
 
     function NotTodayEventInfo() {
         let nextRaceDate = TimeUtils.getShortDateString(nextEvent!.start, false, true)
-        return <SiteInfoContent aIcon={nextEvent!.statusIcon} a={`Next race ${nextRaceDate}`} c={<SiteFacebook/>} />
+        return <SiteInfoContent aIcon={nextEvent!.statusIcon} aIconDescription={getRaceDescription(nextEvent!.raceSchedule)}
+            a={`Next race ${nextRaceDate}`} c={<SiteFacebook/>} />
     }
 
     function DefaultInfo() {

@@ -75,3 +75,85 @@ Clone this repository onto the server & run the command below:
 ```bash
 build-and-run-prod.sh
 ```
+
+## Race Setups and Scheduling
+
+Edit `content/events.tsx` to manage race details. Database `TrackEvent` records
+still determine which races actually exist and whether they are cancelled.
+Configuration supplies their times, prices, format, and indoor/outdoor setup;
+it does not create races.
+
+- `profiles`: complete, versioned race setups. Venue (`indoor`/`outdoor`) and
+  session (`day`/`night`) are independent; each setup has its own times/prices.
+- `weekdayRules`: weekday-to-profile assignments, starting on `effectiveFrom`.
+- `defaultRules`: dated default profile assignments for unmatched race dates.
+- `dateOverrides`: exact `YYYY-MM-DD` dates selecting a complete profile.
+- `practice`: independent practice price/details.
+- `timezone`: `America/Denver` for track-local current-day and race-status checks.
+
+Resolution order is **date override, then latest applicable weekday rule, then
+latest applicable default**. Unmatched races currently assume the Tuesday indoor
+night setup ($20 first class, $10 additional; doors 4:00PM, racing 6:30PM).
+The sun/moon icon tooltip identifies daytime/night racing and assumed setups;
+it is also accessible by keyboard. Invalid configuration produces an explicit
+error rather than silently using the default.
+Race rows use icons and descriptive text without colored type chips; practice
+and product labels remain unchanged.
+
+### Adding or changing a race day
+
+Add a weekday rule referencing an existing setup, or create a complete profile
+if its times, prices, or format differ. Agenda and Pricing automatically show
+active recurring weekdays, ordered Monday through Sunday.
+
+For a manual Saturday indoor-to-outdoor change:
+
+1. Add a new complete profile, for example `saturday-outdoor-day-v1`, with the
+   actual outdoor times, prices, and format.
+2. Add a Saturday rule selecting that profile, effective on the actual switch
+   date. Keep the prior indoor rule and profile.
+
+For any price/time change, create a new profile version and add a dated rule
+instead of editing a profile already used by older dates. Change default setups
+the same way, using a new dated `defaultRules` entry. Shared profiles only change
+for the weekdays you explicitly assign to the new version.
+
+To stop advertising a recurring day, append a rule with `profileId: null` and
+the effective date. Earlier assignments remain intact. This does not cancel a
+database race; such a race uses its date override or assumed default.
+
+### Special dates
+
+Select a setup directly in `dateOverrides`; for example:
+
+```ts
+dateOverrides: {
+    '2027-01-09': 'indoor-night-v1',
+},
+```
+
+This changes only that date, including if it falls on an unconfigured weekday.
+Overrides are complete-profile selections, not partial field patches.
+Cancellations remain managed by the existing database flag.
+
+### Historical and time guarantees
+
+Baseline rules preserve the previously configured Tuesday/Saturday values.
+Retained profiles and dated assignments preserve recorded history going forward,
+but cannot reconstruct unknown past pricing. Editing an old profile or override
+will intentionally change its historical results. There is no automatic season
+calculation or database configuration management in this version.
+
+Dates use `YYYY-MM-DD`, times use 24-hour `HH:mm`, and times must be ordered within
+the same day. Stored race dates retain their existing UTC calendar-date meaning;
+wall-clock times are formatted without timezone shifts. Race-phase comparisons
+combine that date with the track timezone, independently of the visitor/server
+timezone and with daylight saving time support.
+The calendar retains the canonical race date, and race history displays the
+resolved setup's racing start time rather than the stored date's midnight time.
+
+Run the focused configuration, history, override, and timezone tests with:
+
+```bash
+npx tsx --test lib/utils/race.schedule.test.ts
+```
