@@ -1,5 +1,6 @@
 'use client'
 import { ContentWithIcon } from '@/components/ui/ui'
+import styles from './site.info.content.module.css'
 
 type SiteInfoContentProps = {
     aIcon: string;
@@ -10,15 +11,22 @@ type SiteInfoContentProps = {
     d?: React.JSX.Element | string;
 }
 export default function SiteInfoContent({aIcon, aIconDescription, a, b, c, d}: SiteInfoContentProps) {
-
     return (
-        <>
-            <span className="font-bold text-xl">
-                <ContentWithIcon icon={aIcon} iconDescription={aIconDescription}>{a}</ContentWithIcon>
-            </span>
-            {b && (<span className="font-bold text-lg">{b}</span>)}
-            {c && (<span className="text-md">{c}</span>)}
-            {d && (<span className="text-sm">{d}</span>)}
-        </>
+        <div className={styles.content}>
+            <div className={`${styles.row} font-bold text-xl`}>
+                <ContentWithIcon icon={aIcon} iconDescription={aIconDescription}>
+                    <span tabIndex={0} className={styles.scroll}>{a}</span>
+                </ContentWithIcon>
+            </div>
+            {b && <div className={`${styles.row} font-bold text-lg`}>
+                <div tabIndex={0} className={styles.scroll}>{b}</div>
+            </div>}
+            {c && <div className={`${styles.row} text-md`}>
+                <div tabIndex={0} className={styles.scroll}>{c}</div>
+            </div>}
+            {d && <div className={`${styles.row} text-sm`}>
+                <div tabIndex={0} className={styles.scroll}>{d}</div>
+            </div>}
+        </div>
     )
 }

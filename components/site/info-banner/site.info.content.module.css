@@ -1,0 +1,45 @@
+.content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    min-height: 2rem;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.content :global(.flex-row) {
+    align-items: center;
+}
+
+.content :global(.flex-1) {
+    min-width: 0;
+}
+
+.content :global(.w-6) {
+    flex-shrink: 0;
+}
+
+.scroll {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.scroll::-webkit-scrollbar {
+    display: none;
+}

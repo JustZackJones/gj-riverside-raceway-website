@@ -1,6 +1,5 @@
 'use client'
 
-import { Column, ContentWithIcon, Row } from '@/components/ui/ui'
 import TrackScheduleUtils, { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
 import { useState, useEffect } from 'react'
 import TimeUtils from '@/lib/utils/time'
@@ -65,13 +64,5 @@ export default function SiteInfoBanner() {
         else                                    return DefaultInfo();
     }
 
-    return (
-        <>
-            <Column>
-                <Row collapsible gap={2}>
-                    <SiteInfo/>
-                </Row>
-            </Column>
-        </>
-    )
+    return <SiteInfo/>
 }

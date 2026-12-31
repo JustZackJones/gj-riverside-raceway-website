@@ -158,3 +158,11 @@ Run the focused configuration, history, override, and timezone tests with:
 ```bash
 npx tsx --test lib/utils/race.schedule.test.ts
 ```
+
+## Site Info Banner
+
+The banner centers its single-line content items vertically and horizontally.
+Items share a line when there is room; otherwise whole items move to the next
+line without wrapping their text. An individual item that is wider than the
+screen scrolls horizontally, with keyboard-focusable scrollable content.
+These layout rules are scoped to the banner and do not change other site rows.
