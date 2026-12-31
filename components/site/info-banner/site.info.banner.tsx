@@ -42,7 +42,7 @@ export default function SiteInfoBanner() {
     function TodaysEventInfo() {
         let opensAt = TimeUtils.formatTimeFromString(nextEvent!.raceSchedule.profile.doorsOpen);
         return <SiteInfoContent aIcon={nextEvent!.statusIcon} aIconDescription={getRaceDescription(nextEvent!.raceSchedule)}
-            a={`${nextEvent!.title} today!`} b={`Doors Open at ${opensAt}`} d={<LiveTimeEventButton event={nextEvent!} />} />
+            a={`${nextEvent!.title} today!`} b={`Doors Open@${opensAt}`} d={<LiveTimeEventButton event={nextEvent!} />} />
     }
 
     function NotTodayEventInfo() {
