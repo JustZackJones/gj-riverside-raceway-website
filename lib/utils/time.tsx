@@ -42,8 +42,10 @@ export default class TimeUtils {
     }
 
     static formatTimeFromString(timeStr: string | undefined, formatStr: TimeFormat = 'h:mma'): string {
-        let midnight = this.getMidnightToday();
-        let dateWithTime = this.getDateWithStringTime(midnight, timeStr);
+        // Schedule strings are wall-clock times, not instants to convert between timezones.
+        let [hours, minutes] = (timeStr ?? '00:00').split(':').map(Number);
+        let dateWithTime = new Date(0);
+        dateWithTime.setUTCHours(hours, minutes);
         return this.formatTime(dateWithTime, formatStr);
     }
 
