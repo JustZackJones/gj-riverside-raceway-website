@@ -14,7 +14,7 @@ export default function RaceEventAgenda({schedule}: {schedule: RaceDaySchedule})
             icon={getRaceIcon(event)} iconDescription={getRaceDescription(schedule)}
             chipClass={event.chipClass} name={getWeekdayLabel(schedule.weekday)}
             titleClassName="min-w-0 flex-1 text-sm font-normal"
-            subtext={`Opens@${doorsOpenTime} - Registration closes@${registrationCloseTime}`}>
+            subtext={`Opens at ${doorsOpenTime} - Register by ${registrationCloseTime}`}>
             Racing starts at {racingStartTime}
         </BriefContentRow>
 

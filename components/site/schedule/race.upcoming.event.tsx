@@ -11,7 +11,7 @@ export default function RaceUpcomingEvent({event}: {event: ScheduleEvent}) {
         <BriefContentRow icon={event.statusIcon} iconDescription={getRaceDescription(event.raceSchedule)}
             chipClass={event.raceSchedule.profile.chipClass} name={getWeekdayLabel(event.raceSchedule.weekday)}
             titleClassName="min-w-0 flex-1 text-sm font-normal"
-            subtext={`${dateString} - Doors Open@${opensAt}`}>
+            subtext={`${dateString} - Doors Open at ${opensAt}`}>
             {event.title}
         </BriefContentRow>
     )
