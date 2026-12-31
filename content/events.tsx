@@ -44,7 +44,7 @@ export const events = {
     practice: {
         name: 'Practice',
         icon: 'fa-solid fa-road',
-        chipClass: 'bg-black/70 text-white',
+        chipClass: 'bg-emerald-800 text-white',
         entry: 5,
     },
 } satisfies RaceScheduleConfig<keyof typeof profiles>;
