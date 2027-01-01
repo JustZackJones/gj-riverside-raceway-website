@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import BriefContentHeader from '@/components/site/brief/brief.content.header'
 import RaceEventRoundClassDriverResults, { RaceEventDriverResult } from '@/components/site/results/race.event.round.class.driver.results'
 import { Column, ContentWithIcon, Row } from '@/components/ui/ui'
 

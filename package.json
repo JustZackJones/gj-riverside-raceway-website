@@ -17,9 +17,6 @@
     "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
   },
   "dependencies": {
-    "@fullcalendar/core": "^6.1.10",
-    "@fullcalendar/daygrid": "^6.1.10",
-    "@fullcalendar/react": "^6.1.10",
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "date-fns": "^4.1.0",
@@ -28,7 +25,6 @@
     "next": "^15.1.0",
     "node-html-parser": "^7.0.1",
     "react": "^18.3.1",
-    "react-big-calendar": "^1.19.4",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
@@ -38,7 +34,6 @@
     "@types/luxon": "^3.7.1",
     "@types/node": "^20",
     "@types/react": "^18",
-    "@types/react-big-calendar": "^1.16.3",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.23",
     "eslint": "^8",

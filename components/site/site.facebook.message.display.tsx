@@ -1,7 +1,6 @@
 'use client'
 import React from 'react'
 import { ContentWithIcon } from '@/components/ui/ui'
-import { about } from '@/content/content'
 import { facebook } from '@/content/content'
 
 type SiteFaceBookMessageDisplay = {

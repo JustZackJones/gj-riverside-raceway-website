@@ -1,5 +1,4 @@
 import API from "@/lib/api/api"
-import { Event as RBCEvent } from "react-big-calendar"
 import { events } from "@/content/events"
 import { livetime } from "@/content/livetime"
 import { getRaceDate, getRaceIcon, getRaceInstant, getTrackDate, resolveRaceSchedule, ResolvedRaceSchedule } from './race.schedule'
@@ -173,12 +172,6 @@ export default class TrackScheduleUtils {
         return events;
     }
 
-    static getAllScheduleEvents(setterCallback: (events: ScheduleEvent[]) => void): void {
-        API.getEvents().then((data) => {
-            TrackScheduleUtils.formatAndSetEvents(data, setterCallback);
-        })
-    }
-
     static getUpcomingEventsEvents(setterCallback: (events: ScheduleEvent[]) => void, includeCancelled: boolean = false, limit: number = 4): void {
         API.getUpcomingEvents(includeCancelled, limit).then((data) => {
             TrackScheduleUtils.formatAndSetEvents(data, setterCallback);
@@ -186,7 +179,7 @@ export default class TrackScheduleUtils {
     }
 }
 
-export interface ScheduleEvent extends RBCEvent {
+export interface ScheduleEvent {
     id: number
     title: string
     briefTitle: string

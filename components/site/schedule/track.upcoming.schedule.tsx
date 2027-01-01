@@ -1,7 +1,7 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import TrackScheduleUtils, { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
-import { ContentWithIcon, Column, Row } from '@/components/ui/ui'
+import { ContentWithIcon, Column } from '@/components/ui/ui'
 import BriefContentHeader from '@/components/site/brief/brief.content.header';
 import RaceUpcomingEvent from '@/components/site/schedule/race.upcoming.event';
 import { facebook } from '@/content/content';

@@ -1,5 +1,5 @@
 'use client'
-import { InfoWithSubtext, ContentWithIcon, Row, Chip } from '@/components/ui/ui'
+import { InfoWithSubtext, ContentWithIcon, Chip } from '@/components/ui/ui'
 
 type BriefContentRowProps = {
     icon: string,
