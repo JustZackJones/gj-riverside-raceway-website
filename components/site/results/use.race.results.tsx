@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { RaceEventDriverResult } from '@/components/site/results/race.event.round.class.driver.results'
 import API from '@/lib/api/api'
+import TrackScheduleUtils from '@/lib/utils/track.schedule.utils'
 
 type RaceEventRoundResultsByClass = Record<string, RaceEventDriverResult[]>
 type RaceEventResultsByRound = Record<string, RaceEventRoundResultsByClass>
@@ -9,7 +10,9 @@ export type SelectableEvent = {
 	id: number
 	livetimeID?: number | null
 	name: string
-	start?: string | Date | null
+	start: string
+	end: string
+	cancelled: boolean
 	liveTimeEvent?: {
 		name?: string | null
 	} | null
@@ -55,10 +58,13 @@ export default function useRaceResults(initialEventId?: number) {
 		API.getPreviousEvents(false, 500)
 			.then((data) => {
 				if (!isCurrent) return
-				// Only events synced with LiveTime have results to show
+				// Only events synced with LiveTime have results, and the API can include events that haven't started
 				const nextEvents = ((Array.isArray(data) ? data : []) as SelectableEvent[])
-					.filter((event) => typeof event.livetimeID === 'number')
-				const initialEvent = nextEvents.find((event) => event.livetimeID === initialEventId) ?? nextEvents[0]
+					.filter((event) => typeof event.livetimeID === 'number' && TrackScheduleUtils.eventHasStarted(event))
+				// Newest first. Today's event can be selected once it starts, but isn't the default since its results may not be in yet.
+				const initialEvent = nextEvents.find((event) => event.livetimeID === initialEventId)
+					?? nextEvents.find((event) => TrackScheduleUtils.eventIsFinished(event))
+					?? nextEvents[0]
 				setEvents(nextEvents)
 				setSelectedEventId(initialEvent?.livetimeID ?? null)
 			})

@@ -1,6 +1,13 @@
 import { prisma } from '@/lib/prisma'
 import { SortOrder, TrackEventOrderBy, TrackEventWithLiveTime } from './types'
 import { TrackEvent, Prisma } from '@/generated/prisma/client'
+import { events } from '@/content/events'
+import { getTrackDate } from '@/lib/utils/race.schedule'
+
+// Event dates are stored as midnight UTC, so compare against the track's calendar date rather than the server's local midnight
+function getTrackToday(): Date {
+    return new Date(`${getTrackDate(new Date(), events.timezone)}T00:00:00Z`)
+}
 
 export default class Events {
     static async getMany(sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start', limit?: number, includeType: boolean = true): Promise<TrackEvent[] | TrackEventWithLiveTime[]> {
@@ -43,12 +50,9 @@ export default class Events {
     }
 
     static async getPrevious(includeCancelled: boolean = false, limit: number = 10, sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start'): Promise<TrackEventWithLiveTime[]> {
-        let tomorrowAtMidnight = new Date()
-        tomorrowAtMidnight.setHours(0, 0, 0, 0)
-        tomorrowAtMidnight.setDate(tomorrowAtMidnight.getDate() + 1);
         return prisma.trackEvent.findMany({
             where: {
-                end: { lt: tomorrowAtMidnight },
+                end: { lte: getTrackToday() },
                 visible: true,
                 cancelled: includeCancelled ? undefined : false
             },
@@ -60,11 +64,9 @@ export default class Events {
 
     //Business Logic for events
     static async getUpcoming(includeCancelled: boolean = false, limit: number = 10, sort: SortOrder = 'asc', orderBy: TrackEventOrderBy = 'start'): Promise<TrackEventWithLiveTime[]> {
-        let todayAtMidnight = new Date()
-        todayAtMidnight.setHours(0, 0, 0, 0)
         return prisma.trackEvent.findMany({
             where: {
-                end: { gte: todayAtMidnight },
+                end: { gte: getTrackToday() },
                 visible: true,
                 cancelled: includeCancelled ? undefined : false
             },

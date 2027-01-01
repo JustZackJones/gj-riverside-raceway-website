@@ -51,6 +51,11 @@ export default class TrackScheduleUtils {
         const raceStart = getRaceInstant(schedule.date, schedule.profile.racingStart, events.timezone);
         return !event.cancelled && getTrackDate(now, events.timezone) === schedule.date && now >= raceStart;
     }
+    //Checks if the event's scheduled racing start time has passed
+    static eventHasStarted(event: EventTimingInput, now: Date = new Date()): boolean {
+        const schedule = this.getEventSchedule(event);
+        return now >= getRaceInstant(schedule.date, schedule.profile.racingStart, events.timezone);
+    }
     //Checks if the event is happening today
     static eventIsToday(event: EventTimingInput, now: Date = new Date()): boolean {
         return getRaceDate(event.start) === getTrackDate(now, events.timezone);
