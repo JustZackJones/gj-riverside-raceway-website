@@ -2,6 +2,7 @@
 
 import BriefContentHeader from '@/components/site/brief/brief.content.header'
 import RaceEventRoundClassResults from '@/components/site/results/race.event.round.class.results'
+import RaceResultsSkeleton from '@/components/site/results/race.results.skeleton'
 import RaceResultsSelect from '@/components/site/results/race.results.select'
 import useRaceResults, { SelectableEvent } from '@/components/site/results/use.race.results'
 import { Column, ContentWithIcon } from '@/components/ui/ui'
@@ -34,6 +35,7 @@ export default function RaceEventRoundClassSelector({
 		classes, selectedClass, setSelectedClass,
 		results, isLoadingEvents, isLoadingResults,
 	} = useRaceResults(initialEventId)
+	const isLoading = isLoadingEvents || isLoadingResults
 	const selectedEvent = events.find((event) => event.livetimeID === selectedEventId)
 
 	return (
@@ -46,6 +48,7 @@ export default function RaceEventRoundClassSelector({
 						label="Event"
 						value={String(selectedEventId ?? '')}
 						onChange={(value) => setSelectedEventId(Number(value))}
+						isLoading={isLoadingEvents}
 						disabled={isLoadingEvents || events.length === 0}
 						emptyMessage="No events available"
 						options={events.map((event) => ({ value: String(event.livetimeID), label: getEventLabel(event) }))}
@@ -56,39 +59,29 @@ export default function RaceEventRoundClassSelector({
 						label="Round"
 						value={selectedRound}
 						onChange={setSelectedRound}
-						disabled={isLoadingResults || rounds.length === 0}
+						isLoading={isLoading}
+						disabled={isLoading || rounds.length === 0}
 						emptyMessage="No rounds available"
 						options={toOptions(rounds)}
 						linkHref={livetime.getRoundResultsLink(results[0]?.roundID ?? 0)}
 						linkLabel={`${selectedRound} Results`}
-						showLink={!isLoadingResults}
 					/>
 					<RaceResultsSelect
 						label="Class"
 						value={selectedClass}
 						onChange={setSelectedClass}
-						disabled={isLoadingResults || classes.length === 0}
+						isLoading={isLoading}
+						disabled={isLoading || classes.length === 0}
 						emptyMessage="No classes available"
 						options={toOptions(classes)}
 						linkHref={livetime.getHeatResultsLink(results[0]?.raceResultID ?? 0)}
 						linkLabel={`${selectedClass} Results`}
-						showLink={!isLoadingResults}
 					/>
 				</div>
-
-				{isLoadingEvents && (
-					<ContentWithIcon icon="fa-solid fa-arrows-rotate fa-spin">
-						Loading events...
-					</ContentWithIcon>
-				)}
-				{isLoadingResults && (
-					<ContentWithIcon icon="fa-solid fa-arrows-rotate fa-spin">
-						Loading results...
-					</ContentWithIcon>
-				)}
 			</Column>
 
-			{!isLoadingEvents && !isLoadingResults && (results.length > 0 ? (
+			{isLoading && <RaceResultsSkeleton />}
+			{!isLoading && (results.length > 0 ? (
 				<div className="w-full">
 					<RaceEventRoundClassResults
 						className={selectedClass}

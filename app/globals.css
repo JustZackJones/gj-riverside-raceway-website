@@ -35,6 +35,26 @@ body {
   */
 }
 
+/* Loading placeholder shimmer. Translucent so it shows on any background, and in a layer so utilities can size it. */
+@layer components {
+  .skeleton {
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 0.14) 30%, rgb(0 0 0 / 0.05) 50%, rgb(0 0 0 / 0.14) 70%);
+    background-size: 300% 100%;
+    animation: skeleton-shimmer 1.6s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
 /* Checkerboard background utility */
 .bg-checkerboard {
   background-color: #000;

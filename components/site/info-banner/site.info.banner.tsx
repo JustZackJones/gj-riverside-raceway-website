@@ -7,6 +7,7 @@ import { SiteFaceBookMessageDisplayForPractice } from '../site.facebook.message.
 import SiteInfoContent from './site.info.content'
 import LiveTimeEventButton from '../buttons/livetime.event.button'
 import { facebook } from '@/content/content'
+import { Skeleton, SkeletonGroup } from '@/components/ui/ui'
 import { getRaceDescription } from '@/lib/utils/race.schedule'
 
 export default function SiteInfoBanner() {
@@ -28,7 +29,8 @@ export default function SiteInfoBanner() {
     function hasRegisteringEventToday(): boolean    { return hasEventToday() && nextEvent?.status === 'registering'; }
 
     function loadingEventInfo() {
-        return <SiteInfoContent aIcon={`fa-solid fa-rotate fa-spin`} a={`Loading upcoming race...`} c={<SiteFacebook/>} />
+        return <SiteInfoContent aIcon="skeleton h-5 w-5 rounded" c={<SiteFacebook/>}
+            a={<SkeletonGroup label="Loading upcoming race..."><Skeleton className="h-6 w-72" /></SkeletonGroup>} />
     }
 
     function RegisteringEventInfo() {

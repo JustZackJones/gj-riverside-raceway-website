@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react'
 import { format, parseISO } from 'date-fns'
 import BriefContentHeader from '@/components/site/brief/brief.content.header'
 import TrackRulesSection, { RULE_SHEET_HEIGHT } from '@/components/site/rules/track.rules.section'
+import TrackRulesSkeleton from '@/components/site/rules/track.rules.skeleton'
 import { TrackRulesIcon, TrackRulesIconCredits } from '@/components/site/rules/track.rules.icon'
 import Select from '@/components/ui/select'
 import SidebarTabs from '@/components/ui/sidebar.tabs'
-import { ContentWithIcon } from '@/components/ui/ui'
+import { ContentWithIcon, Skeleton } from '@/components/ui/ui'
 import API from '@/lib/api/api'
 import type { TrackRuleSet, TrackRuleSetSummary } from '@/lib/services/track.rules.service'
 
@@ -104,7 +105,7 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
                         value={selectedId}
                         onChange={setSelectedId}
                         disabled={available.length === 0}
-                        emptyMessage="No rules available"
+                        emptyMessage={isLoading ? 'Loading...' : 'No rules available'}
                         options={available.map(({ id, title }) => ({ value: id, label: title }))}
                     />
                 </div>
@@ -122,15 +123,16 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
 
             {/* Always the same height, so the page doesn't jump while switching */}
             <div style={{ height: RULE_SHEET_HEIGHT }}>
-                {ruleSet ? <RuleSetContent ruleSet={ruleSet} /> : (
-                    <div className="p-3">
-                        {isLoading
-                            ? <ContentWithIcon icon="fa-solid fa-arrows-rotate fa-spin">Loading rules...</ContentWithIcon>
-                            : <ContentWithIcon icon="fa-solid fa-circle-info">These rules are unavailable right now, check back later.</ContentWithIcon>}
-                    </div>
+                {ruleSet && <RuleSetContent ruleSet={ruleSet} />}
+                {!ruleSet && isLoading && <TrackRulesSkeleton />}
+                {!ruleSet && !isLoading && (
+                    <ContentWithIcon icon="fa-solid fa-circle-info" className="p-3">These rules are unavailable right now, check back later.</ContentWithIcon>
                 )}
             </div>
 
+            {!ruleSet && isLoading && (
+                <div className="border-t border-gray-300 px-3 py-2"><Skeleton className="h-4 w-80 sm:h-5" /></div>
+            )}
             {ruleSet && (
                 <div className="flex flex-wrap justify-between gap-x-4 border-t border-gray-300 px-3 py-2 text-xs text-gray-500 sm:text-sm">
                     <span>{getDocumentDetails(ruleSet)}</span>

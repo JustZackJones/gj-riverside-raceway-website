@@ -44,7 +44,9 @@ export default function useRaceResults(initialEventId?: number) {
 	const [selectedRound, setSelectedRound] = useState<string>('')
 	const [selectedClass, setSelectedClass] = useState<string>('')
 	const [isLoadingEvents, setIsLoadingEvents] = useState<boolean>(true)
-	const [isLoadingResults, setIsLoadingResults] = useState<boolean>(false)
+	const [loadedEventId, setLoadedEventId] = useState<number | null>(null)
+	// Derived so that old or empty results never show for a moment after the event changes
+	const isLoadingResults = selectedEventId !== loadedEventId
 
 	useEffect(() => {
 		let isCurrent = true
@@ -73,14 +75,12 @@ export default function useRaceResults(initialEventId?: number) {
 		if (selectedEventId === null) {
 			setResultsByRound({})
 			setSelectedRound('')
-			setIsLoadingResults(false)
+			setLoadedEventId(null)
 			return
 		}
 
 		// Ignore a slow response when another event has been selected since
 		let isCurrent = true
-		setIsLoadingResults(true)
-
 		API.getEventResults(selectedEventId)
 			.then((data) => {
 				if (!isCurrent) return
@@ -93,7 +93,7 @@ export default function useRaceResults(initialEventId?: number) {
 				setResultsByRound({})
 				setSelectedRound('')
 			})
-			.finally(() => { if (isCurrent) setIsLoadingResults(false) })
+			.finally(() => { if (isCurrent) setLoadedEventId(selectedEventId) })
 		return () => { isCurrent = false }
 	}, [selectedEventId])
 
