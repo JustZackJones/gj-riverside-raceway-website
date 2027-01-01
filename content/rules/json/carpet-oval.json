@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-oval",
+  "document": {
+    "title": "2027 (Winter/Spring) Carpet Oval Rule Set",
+    "edition": "2027 (Winter/Spring)",
+    "revision": "Revised 1",
+    "effectiveDate": "2027-01-01",
+    "publishedDate": null,
+    "runningText": ["2027 (Winter/Spring) Carpet Oval Rule Set", "Effective January 1, 2027"]
+  },
+  "source": {
+    "pdfFilename": "Carpet Oval Rules 2027 (Winter&Spring) Revised 1.pdf",
+    "pageCount": 8
+  },
+  "sections": [
+    {
+      "id": "losi-nascar",
+      "number": null,
+      "title": "Losi NASCAR",
+      "subtitle": null,
+      "page": 1,
+      "content": [
+        { "type": "rule", "id": "losi-nascar.1", "number": null, "text": "Losi Nascar Chassis", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.2", "number": null, "text": "Stock equipment must be used and replaced with stock parts unless allowed below", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.3", "number": null, "text": "Stock motor (black wire up, no timing)", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.4", "number": null, "text": "Losi or Proline body made specifically for this chassis/class", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.5", "number": null, "text": "Slick tires Losi (soft, medium), Proline (super soft, soft), BSR (blue, green)", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.6", "number": null, "text": "Battery 2300mAh 35C Max", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.7", "number": null, "text": "No internal shock limiters", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.8", "number": null, "text": "No weight may be added", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.9", "number": null, "text": "Metal diffs allowed", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.10", "number": null, "text": "Open shock oils", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.11", "number": null, "text": "Open diff grease", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.12", "number": null, "text": "Minimum weight 32.8oz", "page": 1 },
+        { "type": "rule", "id": "losi-nascar.13", "number": null, "text": "Minimum ride height 5 mm", "page": 1 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 1 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 1 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "losi-mod-nascar",
+      "number": null,
+      "title": "Losi Mod NASCAR",
+      "subtitle": null,
+      "page": 2,
+      "content": [
+        { "type": "rule", "id": "losi-mod-nascar.1", "number": null, "text": "Losi Nascar Chassis", "page": 2 },
+        { "type": "rule", "id": "losi-mod-nascar.2", "number": null, "text": "Open Tire Foam/Rubber", "page": 2 },
+        { "type": "rule", "id": "losi-mod-nascar.3", "number": null, "text": "Open 2S battery", "page": 2 },
+        { "type": "rule", "id": "losi-mod-nascar.4", "number": null, "text": "Minimum ride height 5 mm", "page": 2 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 2 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 2 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "1rc-8700",
+      "number": null,
+      "title": "1RC 8700",
+      "subtitle": null,
+      "page": 3,
+      "content": [
+        {
+          "type": "rule", "id": "1rc-8700.1", "number": null, "text": "Any car or part available on the 1RC website", "page": 3,
+          "links": [{ "text": "1RC website", "url": "https://1rc-racing.com/" }]
+        },
+        { "type": "rule", "id": "1rc-8700.2", "number": null, "text": "Must use stock radio, receiver and esc", "page": 3 },
+        { "type": "rule", "id": "1rc-8700.3", "number": null, "text": "Open 2S battery", "page": 3 },
+        { "type": "rule", "id": "1rc-8700.4", "number": null, "text": "No added weight", "page": 3 },
+        { "type": "rule", "id": "1rc-8700.5", "number": null, "text": "Minimum ride height 3 mm", "page": 3 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 3 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 3 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "1rc-10k-outlaw",
+      "number": null,
+      "title": "1RC 10k Outlaw",
+      "subtitle": null,
+      "page": 4,
+      "content": [
+        {
+          "type": "rule", "id": "1rc-10k-outlaw.1", "number": null, "text": "Any car or part available on the 1RC website", "page": 4,
+          "links": [{ "text": "1RC website", "url": "https://1rc-racing.com/" }]
+        },
+        { "type": "rule", "id": "1rc-10k-outlaw.2", "number": null, "text": "Open radio", "page": 4 },
+        { "type": "rule", "id": "1rc-10k-outlaw.3", "number": null, "text": "Open receiver", "page": 4 },
+        { "type": "rule", "id": "1rc-10k-outlaw.4", "number": null, "text": "Open ESC", "page": 4 },
+        { "type": "rule", "id": "1rc-10k-outlaw.5", "number": null, "text": "Open 2S battery", "page": 4 },
+        { "type": "rule", "id": "1rc-10k-outlaw.6", "number": null, "text": "Minimum ride height 3 mm", "page": 4 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 4 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 4 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "13-5-super-stock",
+      "number": null,
+      "title": "13.5 Super Stock",
+      "subtitle": "Foam Tire Car/Truck",
+      "page": 5,
+      "content": [
+        { "type": "rule", "id": "13-5-super-stock.1", "number": null, "text": "1/10 pan car chassis", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.2", "number": null, "text": "1S ESC or 2S ESC with DC-DC booster", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.3", "number": null, "text": "Blinky", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.4", "number": null, "text": "BSR Foam Blue Stripe", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.5", "number": null, "text": "1S battery", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.6", "number": null, "text": "13.5 ROAR approved", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.7", "number": null, "text": "Open car/truck oval 1/10 body", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.8", "number": null, "text": "Minimum ride height 4 mm", "page": 5 },
+        { "type": "rule", "id": "13-5-super-stock.9", "number": null, "text": "Minimum weight 36oz", "page": 5 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 5 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 5 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "21-5-1-12-stock",
+      "number": null,
+      "title": "21.5 1/12 Stock",
+      "subtitle": "Foam Tire Car/Truck",
+      "page": 6,
+      "content": [
+        { "type": "rule", "id": "21-5-1-12-stock.1", "number": null, "text": "1/12 pan car chassis", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.2", "number": null, "text": "1S ESC or 2S ESC with DC-DC booster", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.3", "number": null, "text": "Blinky", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.4", "number": null, "text": "BSR Foam Blue Stripe", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.5", "number": null, "text": "1S battery", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.6", "number": null, "text": "21.5 ROAR approved", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.7", "number": null, "text": "Open car/truck oval 1/12 body", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.8", "number": null, "text": "Minimum ride height 3 mm", "page": 6 },
+        { "type": "rule", "id": "21-5-1-12-stock.9", "number": null, "text": "Minimum weight 31oz", "page": 6 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 6 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 6 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "hackfab-late-model",
+      "number": null,
+      "title": "HackFab Late Model",
+      "subtitle": null,
+      "page": 7,
+      "content": [
+        { "type": "rule", "id": "hackfab-late-model.1", "number": null, "text": "Losi Mini B/Mini T 2.0 with HackFab Oval Conversion, Losi Original Mini Late Model & Similar", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.2", "number": null, "text": "2S 2200 mAh 70C max", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.3", "number": null, "text": "HWI30404800 – Hobbywing Quicrun 2030SL G2 Motor; 5000KV motor only", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.4", "number": null, "text": "Boost and timing allowed", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.5", "number": null, "text": "Brushless Motor/ESC – 5,000KV Limit", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.6", "number": null, "text": "Late Model style body", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.7", "number": null, "text": "Minimum ride height 5 mm", "page": 7 },
+        { "type": "rule", "id": "hackfab-late-model.8", "number": null, "text": "Minimum weight 24oz", "page": 7 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 7 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 7 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "street-stock",
+      "number": null,
+      "title": "Street Stock",
+      "subtitle": null,
+      "page": 8,
+      "content": [
+        { "type": "rule", "id": "street-stock.1", "number": null, "text": "No sponsored drivers", "page": 8 },
+        { "type": "rule", "id": "street-stock.2", "number": null, "text": "1/10 buggy chassis", "page": 8 },
+        { "type": "rule", "id": "street-stock.3", "number": null, "text": "No adjustable rear A arms", "page": 8 },
+        { "type": "rule", "id": "street-stock.4", "number": null, "text": "Additional weight allowed and only mounted within the front and rear shock towers and within the chassis plate", "page": 8 },
+        { "type": "rule", "id": "street-stock.5", "number": null, "text": "Blinky ESC", "page": 8 },
+        { "type": "rule", "id": "street-stock.6", "number": null, "text": "Carpet rubber buggy tires", "page": 8 },
+        { "type": "rule", "id": "street-stock.7", "number": null, "text": "Street Stock style body", "page": 8 },
+        { "type": "rule", "id": "street-stock.8", "number": null, "text": "17.5 Hobbywing Justock", "page": 8 },
+        { "type": "rule", "id": "street-stock.9", "number": null, "text": "Minimum ride height 10 mm", "page": 8 },
+        { "type": "rule", "id": "street-stock.10", "number": null, "text": "Minimum weight 55oz", "page": 8 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 8 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 8 }
+      ],
+      "sections": []
+    }
+  ],
+  "reviewNotes": [
+    { "kind": "source", "page": 1, "target": null, "message": "\"Revised 1\" comes from the PDF filename. The document itself does not print a revision or a revision date." },
+    { "kind": "source", "page": 1, "target": null, "message": "Every class refers to \"appearance, radio, general, battery and motor rules\", but no appearance, radio, or motor rule documents were supplied. Confirm whether they exist." },
+    { "kind": "source", "page": 1, "target": "losi-nascar.5", "message": "Worded differently from the same class in the Carpet On-Road rules, which print \"Slick NASCAR tires Losi (soft, medium), Proline (super soft, soft) BSR (blue, green)\". Each is kept as printed. Confirm whether a difference is intended." },
+    { "kind": "source", "page": 7, "target": "hackfab-late-model.3", "message": "This rule names one specific motor as the only one allowed, while hackfab-late-model.5 reads as a general 5,000KV limit on any brushless motor/ESC. Confirm which applies." }
+  ]
+}

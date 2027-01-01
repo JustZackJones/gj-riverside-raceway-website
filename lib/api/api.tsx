@@ -59,4 +59,20 @@ export default class API {
         API.logger.info(`Fetching last finished event winners from API... ${route}`);
         return await HTTP.GET(route)
     }
+
+    static async getTrackRuleSets() {
+        const route = API.route('rules')
+        API.logger.info(`Fetching track rule sets from API... ${route}`);
+        return await HTTP.GET(route)
+    }
+
+    static async getTrackRuleSet(id: string) {
+        const route = API.route(`rules/${id}`)
+        API.logger.info(`Fetching track rule set from API... ${route}`);
+        return await HTTP.GET(route)
+    }
+
+    static trackRuleSetPdfRoute(id: string) {
+        return API.route(`rules/${id}/pdf`)
+    }
 }

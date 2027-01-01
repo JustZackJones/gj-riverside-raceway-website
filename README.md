@@ -70,6 +70,22 @@ Open [http://localhost:3000](http://localhost:3000) to see the Hello World page.
 └── .env.example          # Example environment variables
 ```
 
+## Class Rules
+The Class Rules section is displayed from JSON files in `content/rules/json/`, which Claude Code creates from the PDFs in `content/rules/pdfs/`. No AI service is used while the site is running.
+
+To add or update a rulebook:
+1. Add the PDF to `content/rules/pdfs/`.
+2. In Claude Code, run the import skill. The Facebook post URL is optional:
+   ```
+   /import-track-rules "content/rules/pdfs/<file>.pdf" <facebook post url>
+   ```
+3. Check the JSON against the schema, the source map & the PDFs, and go through any `REVIEW` notes it prints:
+   ```bash
+   npm run rules:validate
+   ```
+
+Names, active/default flags & Facebook post links are set in `content/rules/rule.source.map.tsx`.
+
 ## Build for Production
 Clone this repository onto the server & run the command below:
 ```bash

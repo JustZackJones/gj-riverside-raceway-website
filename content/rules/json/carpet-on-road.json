@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-on-road",
+  "document": {
+    "title": "2027 Carpet On-Road Rule Set",
+    "edition": "2027",
+    "revision": null,
+    "effectiveDate": "2027-01-01",
+    "publishedDate": null,
+    "runningText": ["2027 Carpet On-Road Rule Set", "Effective January 1, 2027"]
+  },
+  "source": {
+    "pdfFilename": "On-road Rules 2027.pdf",
+    "pageCount": 4
+  },
+  "sections": [
+    {
+      "id": "gt12",
+      "number": null,
+      "title": "GT12",
+      "subtitle": null,
+      "page": 1,
+      "content": [
+        { "type": "rule", "id": "gt12.1", "number": null, "text": "1/12th pan car chassis", "page": 1 },
+        { "type": "rule", "id": "gt12.2", "number": null, "text": "1/12 GT bodies (Corvette, Porsche, BMW, McLaren, Aston Martin…) AND 1/12 LMH bodies (Le Mans Hypercar)", "page": 1 },
+        { "type": "rule", "id": "gt12.3", "number": null, "text": "Gravity (GRC142W or GRC142B) OR Excelerate (XCE-3025.2) rubber tires", "page": 1 },
+        { "type": "rule", "id": "gt12.4", "number": null, "text": "1S Blinky ESC", "page": 1 },
+        { "type": "rule", "id": "gt12.5", "number": null, "text": "1s Battery", "page": 1 },
+        { "type": "rule", "id": "gt12.6", "number": null, "text": "Hobbywing Justock 25.5 Fixed Timing", "page": 1 },
+        { "type": "rule", "id": "gt12.7", "number": null, "text": "Fixed gearing (TBD)", "page": 1 },
+        { "type": "rule", "id": "gt12.8", "number": null, "text": "No motor fans", "page": 1 },
+        { "type": "rule", "id": "gt12.9", "number": null, "text": "Minimum ride height 3 mm", "page": 1 },
+        { "type": "rule", "id": "gt12.10", "number": null, "text": "Minimum weight 25.75oz", "page": 1 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 1 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 1 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "lmp12",
+      "number": null,
+      "title": "LMP12",
+      "subtitle": null,
+      "page": 2,
+      "content": [
+        { "type": "rule", "id": "lmp12.1", "number": null, "text": "5 min qual / 8 min race length", "page": 2 },
+        { "type": "rule", "id": "lmp12.2", "number": null, "text": "1/12th pan car chassis", "page": 2 },
+        {
+          "type": "rule", "id": "lmp12.3", "number": null, "text": "LMP 1/12 ROAR approved bodies (https://www.roarracing.com/approved_bodies.php)", "page": 2,
+          "links": [{ "text": "https://www.roarracing.com/approved_bodies.php", "url": "https://www.roarracing.com/approved_bodies.php" }]
+        },
+        { "type": "rule", "id": "lmp12.4", "number": null, "text": "BSR Spec foam tires (blue stripe)", "page": 2 },
+        { "type": "rule", "id": "lmp12.5", "number": null, "text": "1s Blinky ESC", "page": 2 },
+        { "type": "rule", "id": "lmp12.6", "number": null, "text": "1s Battery", "page": 2 },
+        { "type": "rule", "id": "lmp12.7", "number": null, "text": "ROAR approved 21.5", "page": 2 },
+        { "type": "rule", "id": "lmp12.8", "number": null, "text": "Minimum ride height 3 mm", "page": 2 },
+        { "type": "rule", "id": "lmp12.9", "number": null, "text": "Minimum weight 25.75oz", "page": 2 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 2 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 2 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "losi-nascar",
+      "number": null,
+      "title": "Losi NASCAR",
+      "subtitle": null,
+      "page": 3,
+      "content": [
+        { "type": "rule", "id": "losi-nascar.1", "number": null, "text": "Losi Nascar Chassis", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.2", "number": null, "text": "Stock equipment must be used and replaced with stock parts unless allowed below", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.3", "number": null, "text": "Stock motor (black wire up, no timing)", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.4", "number": null, "text": "Losi or Proline body made specifically for this chassis/class", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.5", "number": null, "text": "Slick NASCAR tires Losi (soft, medium), Proline (super soft, soft) BSR (blue, green)", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.6", "number": null, "text": "Battery 2300mAh 35C Max", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.7", "number": null, "text": "No internal shock limiters", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.8", "number": null, "text": "No weight may be added", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.9", "number": null, "text": "Metal diffs allowed", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.10", "number": null, "text": "Open shock oils", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.11", "number": null, "text": "Open diff grease", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.12", "number": null, "text": "Minimum weight 32.8oz", "page": 3 },
+        { "type": "rule", "id": "losi-nascar.13", "number": null, "text": "Minimum ride height 5 mm", "page": 3 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 3 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 3 }
+      ],
+      "sections": []
+    },
+    {
+      "id": "losi-imsa",
+      "number": null,
+      "title": "Losi IMSA",
+      "subtitle": null,
+      "page": 4,
+      "content": [
+        { "type": "rule", "id": "losi-imsa.1", "number": null, "text": "Losi IMSA Chassis", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.2", "number": null, "text": "Losi or Proline body made specifically for this chassis/class", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.3", "number": null, "text": "Losi IMSA tires, BSR (blue, green)", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.4", "number": null, "text": "Battery 2300 mAh 35C Max", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.5", "number": null, "text": "Brushed ESC", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.6", "number": null, "text": "Stock motor", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.7", "number": null, "text": "Minimum weight 32.8oz", "page": 4 },
+        { "type": "rule", "id": "losi-imsa.8", "number": null, "text": "Minimum ride height 5 mm", "page": 4 },
+        { "type": "text", "role": "requirement", "text": "All cars must conform to appearance, radio, general, battery and motor rules and comply with the ‘spirit’ of your class. All decisions of the track/race director organizing a race concerning appearance and 'spirit' are final.", "page": 4 },
+        { "type": "text", "role": "administrative", "text": "Riverside Raceway reserves the right to update these rules.", "page": 4 }
+      ],
+      "sections": []
+    }
+  ],
+  "reviewNotes": [
+    { "kind": "source", "page": 1, "target": "gt12.7", "message": "The fixed gear ratio is printed as \"TBD\", so the rule is unfinished in the source." },
+    { "kind": "source", "page": 1, "target": null, "message": "Every class refers to \"appearance, radio, general, battery and motor rules\", but no appearance, radio, or motor rule documents were supplied. Confirm whether they exist." },
+    { "kind": "source", "page": 3, "target": "losi-nascar.5", "message": "Worded differently from the same class in the Carpet Oval rules, which print \"Slick tires Losi (soft, medium), Proline (super soft, soft), BSR (blue, green)\". Each is kept as printed. Confirm whether a difference is intended." }
+  ]
+}

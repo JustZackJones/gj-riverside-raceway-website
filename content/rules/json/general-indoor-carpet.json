@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "general-indoor-carpet",
+  "document": {
+    "title": "General Track Rules",
+    "edition": "2027 (Indoor Carpet)",
+    "revision": null,
+    "effectiveDate": "2027-01-01",
+    "publishedDate": null,
+    "runningText": ["General Track Rules", "Effective January 1, 2027"]
+  },
+  "source": {
+    "pdfFilename": "General Track Rules 2027 (Indoor Carpet).pdf",
+    "pageCount": 1
+  },
+  "sections": [
+    {
+      "id": "general-track-rules",
+      "number": null,
+      "title": "General Track Rules",
+      "subtitle": null,
+      "page": 1,
+      "content": [
+        { "type": "rule", "id": "general-track-rules.1", "number": null, "text": "1S 4.22v Max anything over is a disqualification for that round", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.2", "number": null, "text": "2S 8.44v Max anything over is a disqualification for that round", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.3", "number": null, "text": "Battery charging/discharging 3C Max (i.e. 1700mAh battery may be charged up to 5.1A, 5000mAh battery may be charged up to 15A, 8000mAh battery may be charged up to 24A)", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.4", "number": null, "text": "95°F Max battery temperature", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.5", "number": null, "text": "Body post may not be more than 5mm above the body", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.6", "number": null, "text": "No gyros or driving assist devices allowed", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.7", "number": null, "text": "Marshalls must wear closed toe shoes", "page": 1 },
+        { "type": "rule", "id": "general-track-rules.8", "number": null, "text": "Racers will marshall the race after theirs or find someone to marshall for them", "page": 1 }
+      ],
+      "sections": [
+        {
+          "id": "3c-charge-rate",
+          "number": null,
+          "title": "HOW TO CALCULATE A 3C CHARGE RATE",
+          "subtitle": null,
+          "page": 1,
+          "fromImage": true,
+          "image": { "src": "/images/rules/3c-charge-rate.jpg", "width": 1408, "height": 768 },
+          "content": [],
+          "sections": [
+            {
+              "id": "3c-battery-capacity",
+              "number": "1.",
+              "title": "BATTERY CAPACITY",
+              "subtitle": null,
+              "page": 1,
+              "fromImage": true,
+              "content": [
+                { "type": "text", "role": "other", "text": "Lithium ion", "page": 1 },
+                { "type": "text", "role": "explanatory", "text": "FIND YOUR BATTERY'S (in mAh or Ah)", "page": 1 },
+                { "type": "text", "role": "explanatory", "text": "FIND YOUR BATTERY'S CAPACITY (in mAh or Ah)", "page": 1 },
+                { "type": "text", "role": "example", "text": "Example: 2000 mAh (or 2.0 Ah)", "page": 1 }
+              ],
+              "sections": []
+            },
+            {
+              "id": "3c-c-rating",
+              "number": "2.",
+              "title": "UNDERSTAND THE “C” RATING",
+              "subtitle": null,
+              "page": 1,
+              "fromImage": true,
+              "content": [
+                { "type": "text", "role": "explanatory", "text": "“C” RATING = CHARGE/DISCHARGE SPEED", "page": 1 },
+                { "type": "text", "role": "explanatory", "text": "“C” MEANS HOW FAST THE CAPACITY IS USED OR REPLACED", "page": 1 },
+                { "type": "text", "role": "explanatory", "text": "“3C” = CHARGE THE BATTERY IN 1/3 OF AN HOUR (20 minutes)", "page": 1 }
+              ],
+              "sections": []
+            },
+            {
+              "id": "3c-charge-current",
+              "number": "3.",
+              "title": "CALCULATE THE CHARGE CURRENT",
+              "subtitle": null,
+              "page": 1,
+              "fromImage": true,
+              "content": [
+                { "type": "text", "role": "explanatory", "text": "FORMULA: Charge Current (Amps) = Capacity (Ah) x ‘C’ Rating", "page": 1 },
+                { "type": "text", "role": "example", "text": "Example: 2.0 Ah x 3 = 6.0 Amps", "page": 1 }
+              ],
+              "sections": []
+            },
+            {
+              "id": "3c-summary",
+              "number": null,
+              "title": "SUMMARY: 3C CHARGE RATE",
+              "subtitle": null,
+              "page": 1,
+              "fromImage": true,
+              "content": [
+                { "type": "text", "role": "example", "text": "For a 2000 mAh (2.0 Ah) battery, a 3C charge rate is 6.0 Amps.", "page": 1 },
+                { "type": "text", "role": "example", "text": "Time: 20 Minutes", "page": 1 },
+                { "type": "text", "role": "note", "text": "NOTE: *Charge Current must not exceed the battery's maximum rated charge current. C-rate is a multiplier of capacity.", "page": 1 }
+              ],
+              "sections": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    { "kind": "source", "page": 1, "target": null, "message": "The edition \"2027 (Indoor Carpet)\" comes from the PDF filename. The document itself only prints \"Effective January 1, 2027\"." },
+    { "kind": "source", "page": 1, "target": "general-track-rules.3", "message": "The rule limits charging and discharging to 3C, but its examples only cover charging, and class rules allow batteries rated 35C and 70C. Confirm whether the 3C limit applies to discharging on a charger only." },
+    { "kind": "source", "page": 1, "target": "3c-summary", "message": "The graphic says charge current must not exceed the battery's maximum rated charge current. This is stricter than the 3C rule and appears only in the graphic. Confirm whether it is a binding rule." },
+    { "kind": "source", "page": 1, "target": "3c-charge-rate", "message": "Transcribed by eye from a picture, so it cannot be checked against the PDF's text layer. The label \"SUMMARY: 3C CHARGE RATE\" is printed twice in the graphic and recorded once. \"Lithium ion\" is the label on the battery drawing. \"FIND YOUR BATTERY'S (in mAh or Ah)\" looks cut off in the graphic itself and is kept as printed." }
+  ]
+}

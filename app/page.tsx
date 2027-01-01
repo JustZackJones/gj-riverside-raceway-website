@@ -11,6 +11,7 @@ import RaceAgenda from '@/components/site/agenda/race.agenda'
 import RaceClasses from '@/components/site/classes/race.classes'
 import SiteInfoBanner from '@/components/site/info-banner/site.info.banner'
 import RaceAwards from '@/components/site/awards/race.awards'
+import TrackRules from '@/components/site/rules/track.rules'
 import RaceEventRoundClassSelector from '@/components/site/results/race.event.round.class.selector'
 
 export default function Home() {
@@ -119,6 +120,11 @@ export default function Home() {
                         </FullWidthRow>
                         )}
                     </div>
+
+                    {/* Class Rules Container is identical for any screen size */}
+                    <FullWidthRow className={`class-rules ${getNextRowClass()}`}>
+                        <TrackRules style={{margin: '0px auto'}}/>
+                    </FullWidthRow>
 
                     <FullWidthRow className={`race-results ${getNextRowClass()}`}>
                         <RaceEventRoundClassSelector
