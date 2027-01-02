@@ -7,7 +7,7 @@ import LinkedSelect from '@/components/ui/linked.select'
 // Both rows use the card's columns, so the dropdowns line up. On small screens everything stacks.
 const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center gap-y-2 px-3'
 
-/** A bordered card for browsing content, with a dropdown in its header that picks what the card shows */
+/** A card for browsing content, with a dropdown in its header that picks what the card shows. On phones it's a full width section, without a border. */
 export default function ExplorerCard({ title, icon, select, toolbar, sidebarWidth, children, className = '', style, width = '1100px' }: {
     title: string
     icon: string
@@ -25,7 +25,7 @@ export default function ExplorerCard({ title, icon, select, toolbar, sidebarWidt
     const titleColumn = sidebarWidth ? { '--title-column': `calc(${sidebarWidth} - 1rem - 1px)` } as CSSProperties : {}
 
     return (
-        <section aria-label={title} className={`grid w-full grid-cols-1 gap-x-4 overflow-hidden rounded border border-gray-300 bg-white sm:grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[var(--title-column,auto)_minmax(0,1fr)] ${className}`}
+        <section aria-label={title} className={`grid w-full grid-cols-1 gap-x-4 overflow-hidden border-gray-300 bg-white md:rounded md:border sm:grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[var(--title-column,auto)_minmax(0,1fr)] ${className}`}
             style={{ maxWidth: width, ...titleColumn, ...style }}>
             <div className={`${ROW_CLASS} border-b-4 border-accent bg-header py-3 text-white`}>
                 <div><BriefContentHeader icon={icon}>{title}</BriefContentHeader></div>

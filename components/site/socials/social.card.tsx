@@ -26,7 +26,7 @@ function driftPicture(event: MouseEvent<HTMLElement>) {
 export default function SocialCard({ social }: { social: Social }) {
     return (
         <a href={social.url} target="_blank" rel="noopener noreferrer" onMouseMove={driftPicture}
-            className="group relative flex h-52 items-end overflow-hidden rounded bg-black text-white shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+            className="group relative flex h-52 items-end overflow-hidden bg-black md:rounded text-white shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
             <Image src={social.image} alt="" fill sizes="(min-width: 1024px) 400px, 100vw"
                 className={`object-cover transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-[var(--drift-x,0)] motion-safe:group-hover:translate-y-[var(--drift-y,0)] motion-safe:group-hover:scale-112 ${social.dimImage ? 'brightness-[0.65]' : ''}`}
                 style={{ objectPosition: social.imagePosition }} />
