@@ -70,6 +70,9 @@ body {
   html { scroll-behavior: smooth; }
 }
 
+/* Keep the page still behind an open pop-up */
+html:has(dialog[open]) { overflow: hidden; }
+
 /* Loading placeholder shimmer. Translucent so it shows on any background, and in a layer so utilities can size it. */
 @layer components {
   .skeleton {

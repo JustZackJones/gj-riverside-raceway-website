@@ -2,6 +2,7 @@
 import BriefContentRow from '@/components/site/brief/brief.content.row'
 import BriefContentSection from '@/components/site/brief/brief.content.section'
 import RaceDay from '@/components/site/race-days/race.day'
+import SiteNewHere from '@/components/site/site.new.here'
 import { events, facebook, products } from '@/content/content'
 import type { RaceDaySchedule } from '@/lib/utils/race.schedule'
 
@@ -20,6 +21,11 @@ export default function RaceDays({ raceDays }: { raceDays: RaceDaySchedule[] }) 
             <BriefContentRow icon={transponder.icon} chipClass={transponder.chipClass} name={transponder.name} subtext={transponder.brief}>
                 ${transponder.price} each
             </BriefContentRow>
+            {/* Phones have this in the quick links bar instead */}
+            <div className="hidden w-full md:block">
+                <SiteNewHere iconClassName="text-gray-500"
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-gray-300 bg-panel text-sm font-semibold hover:bg-gray-200" />
+            </div>
         </BriefContentSection>
     )
 }

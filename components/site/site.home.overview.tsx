@@ -18,8 +18,8 @@ async function getUpcomingEvents() {
 
 /** How many upcoming races are about as tall as the race days card beside them, so that neither card has a big empty space */
 function getUpcomingRowsBeside(raceDayCount: number): number {
-    // In pixels, with the gap below each row. Practice, transponders and the line above them always follow the race days.
-    const RACE_DAY = 76, UPCOMING_RACE = 56, OTHER_ROWS = 129
+    // In pixels, with the gap below each row. Practice, transponders, the line above them and the button below them always follow the race days.
+    const RACE_DAY = 76, UPCOMING_RACE = 56, OTHER_ROWS = 189
     const rows = Math.round((raceDayCount * RACE_DAY + OTHER_ROWS) / UPCOMING_RACE)
     return Math.min(MAX_UPCOMING_EVENTS, Math.max(MIN_UPCOMING_EVENTS, rows))
 }
