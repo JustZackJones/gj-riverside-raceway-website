@@ -82,7 +82,7 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
 
     return (
         <ExplorerCard
-            title="Class Rules"
+            title="Track Rules"
             icon="fa-solid fa-gavel"
             className={className}
             style={style}
