@@ -127,11 +127,7 @@ export default function RaceEventRoundClassSelector({
 			{/* Tall enough for most heats, so the page rarely jumps while switching */}
 			<div className="min-h-48 sm:min-h-72">
 				{isLoading && <RaceResultsSkeleton />}
-				{!isLoading && results.length > 0 && (
-					<div className="divide-y divide-gray-300">
-						{results.map((result) => <RaceEventRoundClassDriverResults key={result.id} result={result} />)}
-					</div>
-				)}
+				{!isLoading && results.length > 0 && <RaceEventRoundClassDriverResults results={results} />}
 				{!isLoading && results.length === 0 && (
 					<ContentWithIcon icon="fa-solid fa-circle-info" className="p-3">
 						No class results available for the current selection.
