@@ -1,6 +1,7 @@
 'use client'
 
 import { ReactNode } from 'react'
+import { Chip } from '@/components/ui/ui'
 import type { DriverResult } from '@/lib/api/types'
 
 function formatSeconds(value: number | null, decimals: number = 2): string {
@@ -35,11 +36,11 @@ const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center px-3'
 
 function Metric({ column, className, children }: { column: keyof typeof COLUMNS, className: string, children: ReactNode }) {
 	return (
-		<span className={`flex items-center justify-center whitespace-nowrap rounded px-(--chip-padding) py-1 font-mono text-xs sm:px-2 sm:text-sm ${className}`}>
+		<Chip numeric className={`px-(--chip-padding) py-1 sm:px-2 ${className}`}>
 			{/* Only the narrowest phones have no room for icons. Font Awesome's own display style would win over hidden, so it goes on a wrapper. */}
 			<span aria-hidden="true" className="mr-0.5 flex items-center text-[10px] max-[350px]:hidden sm:mr-1 sm:text-sm"><i className={COLUMNS[column].icon} /></span>
 			{children}
-		</span>
+		</Chip>
 	)
 }
 
@@ -47,9 +48,7 @@ function DriverResultRow({ result }: { result: DriverResult }) {
 	return (
 		<div className={`${ROW_CLASS} bg-white py-1.5 odd:bg-gray-200`}>
 			<div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-				<span className="min-w-6 shrink-0 rounded bg-header px-1 py-0.5 text-center font-mono text-xs font-semibold text-white sm:min-w-[34px] sm:text-sm">
-					P{result.finishPosition}
-				</span>
+				<Chip numeric className="min-w-6 shrink-0 bg-header px-1 py-0.5 text-white sm:min-w-[34px]">P{result.finishPosition}</Chip>
 
 				<div className="flex min-w-0 flex-1 flex-col items-start">
 					<span className="max-w-full truncate text-[13px] font-semibold leading-tight sm:text-sm">
@@ -62,10 +61,10 @@ function DriverResultRow({ result }: { result: DriverResult }) {
 				</div>
 			</div>
 
-			<Metric column="laps" className="bg-white font-semibold text-black inset-ring inset-ring-gray-400">{result.laps ?? '--'}</Metric>
-			<Metric column="time" className="bg-accent-bright font-semibold text-white">{formatSeconds(result.totalTime)}</Metric>
-			<Metric column="fastest" className="bg-yellow-500 font-semibold text-black">{formatSeconds(result.fastestLap)}</Metric>
-			<Metric column="consistency" className="bg-link font-semibold text-white">{formatConsistency(result.consistency)}</Metric>
+			<Metric column="laps" className="bg-white text-black inset-ring inset-ring-gray-400">{result.laps ?? '--'}</Metric>
+			<Metric column="time" className="bg-accent-bright text-white">{formatSeconds(result.totalTime)}</Metric>
+			<Metric column="fastest" className="bg-yellow-500 text-black">{formatSeconds(result.fastestLap)}</Metric>
+			<Metric column="consistency" className="bg-link text-white">{formatConsistency(result.consistency)}</Metric>
 		</div>
 	)
 }

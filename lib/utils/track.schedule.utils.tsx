@@ -90,14 +90,14 @@ export default class TrackScheduleUtils {
         return status
     }
 
+    /** Colors for a Chip */
     static getEventStatusClassByName(status: ScheduleEventStatus): string {
-        let base = `rounded min-w-[75px] flex items-center justify-center`
-        if (status === 'cancelled')         return `${base} bg-red-100 text-red-800` 
-        else if (status === 'finished')     return `${base} bg-green-100 text-green-800`
-        else if (status === 'registering')  return `${base} chip-checkered text-white font-bold`
-        else if (status === 'running')      return `${base} chip-checkered text-white font-bold`
-        else if (status === 'today')        return `${base} chip-checkered text-white font-bold`
-        else                                return `${base} bg-blue-100 text-blue-800`
+        if (status === 'cancelled')         return 'bg-red-100 text-red-800' 
+        else if (status === 'finished')     return 'bg-green-100 text-green-800'
+        else if (status === 'registering')  return 'chip-checkered text-white font-bold'
+        else if (status === 'running')      return 'chip-checkered text-white font-bold'
+        else if (status === 'today')        return 'chip-checkered text-white font-bold'
+        else                                return 'bg-blue-100 text-blue-800'
     }
 
     static getEventStatusColorByName(status: ScheduleEventStatus): string {

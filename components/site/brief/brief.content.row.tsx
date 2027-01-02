@@ -17,7 +17,7 @@ export default function BriefContentRow({icon, iconDescription, titleClassName, 
         return (
             <ContentWithIcon icon={icon} iconDescription={iconDescription}>
                 <InfoWithSubtext className="flex flex-col min-w-0" style={{width: 'auto'}} subText={subtext}>
-                    {name !== undefined && <Chip className={chipClass} width={chipWidth}>{name}</Chip>}
+                    {name !== undefined && <Chip className={`mr-1 ${chipClass}`} width={chipWidth}>{name}</Chip>}
                     <span className={`truncate ${titleClassName ?? "min-w-0 flex-1 text-sm"}`}>{children}</span>
                 </InfoWithSubtext>
             </ContentWithIcon>
