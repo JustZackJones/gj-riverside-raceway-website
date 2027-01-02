@@ -126,8 +126,8 @@ export default function Home() {
                         />
                     </FullWidthRow>
 
-                    {/* Socials Container is identical for any screen size*/}
-                    <FullWidthRow className="track-socials">
+                    {/* Socials Container is identical for any screen size. Always gray, to stand apart from the white footer */}
+                    <FullWidthRow className={`track-socials ${getNextRowClass(false)}`}>
                         <TrackSocialsContainer />
                     </FullWidthRow>
                 </section>
