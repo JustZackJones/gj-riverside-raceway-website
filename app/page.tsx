@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 import RaceAwards from '@/components/site/awards/race.awards'
+import LapClubs from '@/components/site/lap-clubs/lap.clubs'
 import RaceEventRoundClassSelector from '@/components/site/results/race.event.round.class.selector'
 import TrackRules from '@/components/site/rules/track.rules'
 import SiteHomeBanner from '@/components/site/site.home.banner'
@@ -14,12 +15,13 @@ function Band({ children, className }: { children: ReactNode, className: string 
 const ALTERNATING = 'odd:bg-white even:bg-gray-200'
 
 type HomeProps = {
-    /** ?results=<LiveTime event id> opens the results on that event, and ?awards shows the awards */
+    /** ?results=<LiveTime event id> opens the results on that event, ?awards shows the awards,
+     *  and ?preview shows sections that aren't ready for everyone yet */
     searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 export default async function Home({ searchParams }: HomeProps) {
-    const { results, awards } = await searchParams
+    const { results, awards, preview } = await searchParams
     const resultsEventId = parseInt(String(results), 10) || undefined
 
     return (
@@ -29,6 +31,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 <SiteHomeOverview />
                 <div>
                     {awards !== undefined && <Band className={`race-awards ${ALTERNATING}`}><RaceAwards /></Band>}
+                    {preview !== undefined && <Band className={`lap-clubs ${ALTERNATING}`}><LapClubs /></Band>}
                     <Band className={`class-rules ${ALTERNATING}`}><TrackRules /></Band>
                     <Band className={`race-results ${ALTERNATING}`}><RaceEventRoundClassSelector initialEventId={resultsEventId} /></Band>
                 </div>

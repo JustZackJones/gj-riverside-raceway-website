@@ -6,6 +6,7 @@ import { youtube } from '@/content/youtube'
 import { livetime } from '@/content/livetime'
 import { about } from '@/content/about';
 import { events } from '@/content/events';
+import { lapClubs } from '@/content/lap.clubs';
 import { products, Product } from '@/content/products';
 import { eventAwards, EventAward } from './event.awards'
 import { bannerImages, BannerImage } from './banner.images'
@@ -16,6 +17,7 @@ export {
     facebook, youtube, livetime, 
     about, 
     events,
+    lapClubs,
     products,
     eventAwards,
     bannerImages

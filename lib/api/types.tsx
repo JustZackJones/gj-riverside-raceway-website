@@ -4,6 +4,7 @@ import type { TrackEventWithLiveTime } from '@/lib/db/types'
 import type { EventResultsByRound as DbEventResultsByRound } from '@/lib/db/livetime.round.results'
 
 export type { TrackRuleSet, TrackRuleSetSummary } from '@/lib/services/track.rules.service'
+export type { LapClubMember, LapClubRun, LapClubTrackStandings } from '@/lib/utils/lap.clubs'
 export type { YoutubeLiveStatus } from '@/lib/services/youtube.data.service'
 
 /** What a value looks like after being sent as JSON, where dates become strings */

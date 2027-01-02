@@ -97,6 +97,21 @@ Streams on days without an event, like open practice, aren't linked.
 
 It needs `GOOGLE_API_KEY` and `YOUTUBE_CHANNEL_ID`. `LIVETIME_SYNC=off` turns this off as well.
 
+## Lap Clubs
+A driver gets into a lap club by reaching its lap count once, in any qualifier or main of the season's race length. That also
+puts them in every club below it. Members are worked out from the saved LiveTime results, so there's nothing to keep track of by hand.
+
+For now they only show on the home page when its URL has `?preview`, like `/?preview`.
+
+Everything is set up in `content/lap.clubs.tsx`:
+- `tracks`: each track, and what LiveTime calls it. Tracks without any seasons aren't shown.
+- `seasons`: the dates, race length, and lap counts for each class. Start a new one when the race length changes, or when the
+  track changes enough to reset the clubs. The newest goes first. Remove `placeholder` once the lap counts are the real ones.
+- `trackCorrections`: events that were created on the wrong track on LiveTime.
+
+Race lengths are worked out from when the leader finished: 4:00 to 4:12 is a 4 minute race. Anything in between, like most
+100 lap races, doesn't count.
+
 ## Class Rules
 The Class Rules section is displayed from JSON files in `content/rules/json/`, which Claude Code creates from the PDFs in `content/rules/pdfs/`. No AI service is used while the site is running.
 

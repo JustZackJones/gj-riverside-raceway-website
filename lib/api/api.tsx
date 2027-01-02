@@ -1,6 +1,6 @@
 import HTTP from "@/lib/api/http";
 import Logger from "@/lib/utils/logger";
-import type { EventResultsByRound, TrackEvent, TrackRuleSet, TrackRuleSetSummary, YoutubeLiveStatus } from "@/lib/api/types";
+import type { EventResultsByRound, LapClubTrackStandings, TrackEvent, TrackRuleSet, TrackRuleSetSummary, YoutubeLiveStatus } from "@/lib/api/types";
 
 export default class API {
     static logger: Logger = new Logger('API');
@@ -47,6 +47,12 @@ export default class API {
         const route = API.eventRoute(`results/${eventId}`)
         API.logger.info(`Fetching event results from API... ${route}`);
         return await HTTP.GET<EventResultsByRound>(route)
+    }
+
+    static async getLapClubs() {
+        const route = API.route('lap-clubs')
+        API.logger.info(`Fetching lap clubs from API... ${route}`);
+        return await HTTP.GET<LapClubTrackStandings[]>(route)
     }
 
     static async getTrackRuleSets() {
