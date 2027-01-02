@@ -126,14 +126,6 @@ export function getTrackDate(now: Date, timezone: string): string {
     return formatInTimeZone(now, timezone, 'yyyy-MM-dd');
 }
 
-/** True from the race date through the end of the next day at the track, and for dates still to come */
-export function isRaceDateRecent(raceDate: string, now: Date, timezone: string): boolean {
-    validateDate(raceDate, 'isRaceDateRecent.raceDate');
-    const yesterday = new Date(`${getTrackDate(now, timezone)}T00:00:00Z`);
-    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
-    return raceDate >= yesterday.toISOString().slice(0, 10);
-}
-
 export function getRaceInstant(date: string, time: string, timezone: string): Date {
     validateDate(date, 'raceInstant.date');
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error(`Invalid race time: ${time}`);

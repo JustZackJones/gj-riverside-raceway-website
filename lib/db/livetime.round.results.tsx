@@ -36,13 +36,15 @@ export default class LiveTimeEventRoundResults {
         return Object.fromEntries(resultsByClass);
     }
     
-    static async replaceForRound(roundID: number, data: Prisma.LiveTimeEventRoundResultCreateManyInput[]): Promise<void> {
-        await prisma.$transaction(async (tx) => {
-            await tx.liveTimeEventRoundResult.deleteMany({ where: { roundID } })
+    /** Swaps one race's results in a single step, so visitors never see them missing */
+    static async replaceForRace(raceResultID: number, data: Prisma.LiveTimeEventRoundResultCreateManyInput[]): Promise<void> {
+        await prisma.$transaction([
+            prisma.liveTimeEventRoundResult.deleteMany({ where: { raceResultID } }),
+            prisma.liveTimeEventRoundResult.createMany({ data }),
+        ])
+    }
 
-            if (data.length > 0) {
-                await tx.liveTimeEventRoundResult.createMany({ data })
-            }
-        })
+    static async deleteRaces(raceResultIDs: number[]): Promise<void> {
+        await prisma.liveTimeEventRoundResult.deleteMany({ where: { raceResultID: { in: raceResultIDs } } })
     }
 }

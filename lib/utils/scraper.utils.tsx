@@ -1,31 +1,21 @@
-import Logger from "@/lib/utils/logger";
 import { parse, HTMLElement } from 'node-html-parser';
 
-export class ScraperUtils {
-    static logger: Logger = new Logger('ScraperUtils');
+const TIMEOUT_MS = 30 * 1000;
 
-    static scrape(url: string): Promise<string> {
-        return new Promise((resolve, reject) => {
-            fetch(url).then(response => {
-                if (!response.ok) {
-                    let msg = `Failed to fetch ${url}: ${response.statusText}`;
-                    ScraperUtils.logger.warn(msg); reject(msg);
-                } else {
-                    ScraperUtils.logger.info(`Successfully fetched ${url}`);
-                }
-                return response.text();
-            })
-            .then(data => resolve(data))
-            .catch(error => reject(error));
-        });
+export class HttpError extends Error {
+    /** @param retryAfter How many milliseconds the site asked to wait, or 0 */
+    constructor(url: string, public status: number, public retryAfter: number) {
+        super(`${url} responded with status ${status}`);
     }
+}
 
-    static scrapeAsHTML(url: string): Promise<HTMLElement> {
-        return new Promise((resolve, reject) => {
-            ScraperUtils.scrape(url).then(html => {
-                const root = parse(html);
-                resolve(root);
-            }).catch(error => reject(error));
-        });
+export class ScraperUtils {
+    static async scrapeAsHTML(url: string): Promise<HTMLElement> {
+        const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), cache: 'no-store' });
+        if (!response.ok) {
+            const retryAfterSeconds = Number(response.headers.get('retry-after')) || 0;
+            throw new HttpError(url, response.status, retryAfterSeconds * 1000);
+        }
+        return parse(await response.text());
     }
 }

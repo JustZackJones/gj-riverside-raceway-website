@@ -35,6 +35,8 @@ model LiveTimeEvent {
     drivers     Int?
     laps        Int?
     startedAt   DateTime?
+    // When everything on LiveTime for this event was last known to be saved here
+    syncedAt    DateTime?
     rounds      LiveTimeEventRound[]
   eventEntries LiveTimeEventEntry[]
     createdAt   DateTime        @default(now())
@@ -98,6 +100,8 @@ model LiveTimeEventRoundResult {
   roundID             Int
   round               LiveTimeEventRound @relation(fields: [roundID], references: [roundID])
   raceResultID        Int
+  // When the race finished. If LiveTime's time differs from this, the race is fetched again.
+  completedAt         DateTime?
   driverLapDataID     Int?
   className           String
   raceNumber          Int?

@@ -70,6 +70,21 @@ Open [http://localhost:3000](http://localhost:3000) to see the Hello World page.
 └── .env.example          # Example environment variables
 ```
 
+## LiveTime Sync
+Races and results come from [LiveTime RC](https://jjsraceway.liverc.com). `lib/jobs/livetime/` keeps the database matching it:
+
+- On startup, and about every 30 minutes, it reads the list of events and requests only what's missing or has changed.
+- On race day it checks that day's event about every 5 minutes, starting when doors open.
+- Around noon the day after a race it checks the event one last time. After that it only looks again if the event's name, date or entries change.
+
+Requests go through a queue, one at a time, with a random wait in between. It works from an empty database too: all events
+show up right away, and results then fill in over several hours, starting with the most recent race. Restarting is safe, since it
+picks up where it left off.
+
+Set `LIVETIME_SYNC=off` in `.env` to turn it off, such as when developing against the live database, which the live server already keeps in sync.
+
+Run `npm test` after changing anything here. The tests read trimmed copies of real LiveTime pages in `lib/jobs/livetime/fixtures/`.
+
 ## Class Rules
 The Class Rules section is displayed from JSON files in `content/rules/json/`, which Claude Code creates from the PDFs in `content/rules/pdfs/`. No AI service is used while the site is running.
 

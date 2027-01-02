@@ -14,6 +14,21 @@ export default class LiveTimeEvents {
             where: { id },
         })
     }
+    /** What's saved for an event, for comparing against LiveTime */
+    static async getSavedState(id: number) {
+        return prisma.liveTimeEvent.findUniqueOrThrow({
+            where: { id },
+            include: {
+                _count: { select: { eventEntries: true } },
+                rounds: {
+                    include: {
+                        heats: { select: { raceResultID: true } },
+                        results: { select: { raceResultID: true, completedAt: true, laps: true } },
+                    }
+                },
+            },
+        })
+    }
     static async getFirstEventBefore(date?: Date | null): Promise<LiveTimeEvent | null> {
         return prisma.liveTimeEvent.findFirst({
             where: { startedAt: { lt: date ? date : new Date() } },

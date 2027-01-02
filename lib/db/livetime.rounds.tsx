@@ -26,24 +26,20 @@ export default class LiveTimeEventRounds {
         return rounds.filter(round => round.type === 'qualifier');
     }
 
-    static async replaceForEvent(liveTimeEventID: number, data: Prisma.LiveTimeEventRoundCreateManyInput[]): Promise<void> {
-        await prisma.$transaction(async (tx) => {
-            const existingRounds = await tx.liveTimeEventRound.findMany({
-                where: { liveTimeEventID },
-                select: { roundID: true },
-            })
-            const roundIDs = existingRounds.map((round) => round.roundID)
+    /** Adds or updates rounds. What's saved under them is left alone. */
+    static async save(rounds: Prisma.LiveTimeEventRoundCreateManyInput[]): Promise<void> {
+        await prisma.$transaction(rounds.map((round) => (
+            prisma.liveTimeEventRound.upsert({ where: { roundID: round.roundID }, create: round, update: round })
+        )))
+    }
 
-            if (roundIDs.length > 0) {
-                await tx.liveTimeEventRoundHeat.deleteMany({ where: { roundID: { in: roundIDs } } })
-                await tx.liveTimeEventRoundResult.deleteMany({ where: { roundID: { in: roundIDs } } })
-            }
-
-            await tx.liveTimeEventRound.deleteMany({ where: { liveTimeEventID } })
-
-            if (data.length > 0) {
-                await tx.liveTimeEventRound.createMany({ data })
-            }
-        })
+    /** Deletes rounds along with their lineups and results */
+    static async delete(roundIDs: number[]): Promise<void> {
+        const where = { roundID: { in: roundIDs } }
+        await prisma.$transaction([
+            prisma.liveTimeEventRoundHeat.deleteMany({ where }),
+            prisma.liveTimeEventRoundResult.deleteMany({ where }),
+            prisma.liveTimeEventRound.deleteMany({ where }),
+        ])
     }
 }

@@ -8,6 +8,12 @@ import { getTrackDate } from '@/lib/utils/race.schedule'
 function getTrackToday(): Date {
     return new Date(`${getTrackDate(new Date(), events.timezone)}T00:00:00Z`)
 }
+// Some events have a time of day as well, so "up to and including today" has to mean "before tomorrow"
+function getTrackTomorrow(): Date {
+    const tomorrow = getTrackToday()
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1)
+    return tomorrow
+}
 
 export default class Events {
     static async getMany(sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start', limit?: number, includeType: boolean = true): Promise<TrackEvent[] | TrackEventWithLiveTime[]> {
@@ -38,7 +44,7 @@ export default class Events {
     static async upsert(id: number, data: Prisma.TrackEventCreateInput): Promise<TrackEvent> {
         return prisma.trackEvent.upsert({ where: { id }, create: data, update: data })
     }
-    static async upsertByLiveTimeId(livetimeID: number, data: Prisma.TrackEventCreateInput): Promise<TrackEvent> {
+    static async upsertByLiveTimeId(livetimeID: number, data: Prisma.TrackEventUncheckedCreateInput): Promise<TrackEvent> {
         return prisma.trackEvent.upsert({
             where: { livetimeID },
             create: data,
@@ -52,7 +58,7 @@ export default class Events {
     static async getPrevious(includeCancelled: boolean = false, limit: number = 10, sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start'): Promise<TrackEventWithLiveTime[]> {
         return prisma.trackEvent.findMany({
             where: {
-                end: { lte: getTrackToday() },
+                end: { lt: getTrackTomorrow() },
                 visible: true,
                 cancelled: includeCancelled ? undefined : false
             },
@@ -72,6 +78,12 @@ export default class Events {
             },
             orderBy: { [orderBy]: sort },
             take: limit,
+            include: { liveTimeEvent: true }
+        })
+    }
+    static async getToday(): Promise<TrackEventWithLiveTime[]> {
+        return prisma.trackEvent.findMany({
+            where: { start: { gte: getTrackToday(), lt: getTrackTomorrow() }, cancelled: false },
             include: { liveTimeEvent: true }
         })
     }
