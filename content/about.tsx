@@ -4,6 +4,10 @@ export const about = {
     phone: "(970) 243-2305",
     address: "801 Kimball Ave, Grand Junction, CO 81501",
     websiteBy: "Zack Jones",
+    /** Opens directions from wherever the visitor is, in the maps app if they have it */
+    get directionsUrl() {
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(about.address)}`
+    },
     getPhoneAnchorTag: () => {
         return (
             <a href={about.phoneUrl} className="text-link hover:underline">{about.phone}</a>

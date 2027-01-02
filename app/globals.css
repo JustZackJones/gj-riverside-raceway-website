@@ -65,6 +65,11 @@ body {
   */
 }
 
+/* Glide to the section when a quick link is tapped */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 /* Loading placeholder shimmer. Translucent so it shows on any background, and in a layer so utilities can size it. */
 @layer components {
   .skeleton {

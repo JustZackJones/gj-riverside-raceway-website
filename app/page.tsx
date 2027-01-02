@@ -3,10 +3,11 @@ import RaceEventRoundClassSelector from '@/components/site/results/race.event.ro
 import TrackRules from '@/components/site/rules/track.rules'
 import SiteHomeBanner from '@/components/site/site.home.banner'
 import SiteHomeOverview from '@/components/site/site.home.overview'
+import SiteQuickLinks from '@/components/site/site.quick.links'
 import TrackSocialsContainer from '@/components/site/socials/track.socials.container'
 
-function Band({ children, className }: { children: ReactNode, className: string }) {
-    return <div className={`flex w-full flex-col items-center ${className}`}>{children}</div>
+function Band({ children, className, id }: { children: ReactNode, className: string, id?: string }) {
+    return <div id={id} className={`flex w-full flex-col items-center ${className}`}>{children}</div>
 }
 
 type HomeProps = {
@@ -25,11 +26,12 @@ export default async function Home({ searchParams }: HomeProps) {
                 <SiteHomeOverview />
                 {/* On phones the cards are full width with no gaps, since their dark title bars show where each one starts */}
                 <div className="flex flex-col bg-gray-200 md:gap-4 md:p-4">
-                    <Band className="class-rules"><TrackRules /></Band>
-                    <Band className="race-results"><RaceEventRoundClassSelector initialEventId={resultsEventId} /></Band>
+                    <Band id="rules" className="class-rules"><TrackRules /></Band>
+                    <Band id="results" className="race-results"><RaceEventRoundClassSelector initialEventId={resultsEventId} /></Band>
                     <Band className="track-socials"><TrackSocialsContainer /></Band>
                 </div>
             </section>
+            <SiteQuickLinks />
         </>
     )
 }

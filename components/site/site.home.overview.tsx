@@ -39,7 +39,7 @@ export default function SiteHomeOverview() {
         <>
             <SiteInfoBanner event={getEventToAnnounce(events)} isLoading={isLoading} />
             {/* Side by side from tablets up, as wide as the cards below */}
-            <div className="bg-gray-200 md:px-4 md:pt-4">
+            <div id="schedule" className="bg-gray-200 md:px-4 md:pt-4">
                 <div className="mx-auto grid max-w-[1100px] md:grid-cols-2 md:gap-4">
                     <TrackUpcomingSchedule events={events} isLoading={isLoading}
                         rows={MIN_UPCOMING_EVENTS} rowsWhenWide={getUpcomingRowsBeside(raceDays.length)} />
