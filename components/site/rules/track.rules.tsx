@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { format, parseISO } from 'date-fns'
-import BriefContentHeader from '@/components/site/brief/brief.content.header'
+import ExplorerCard from '@/components/site/explorer.card'
 import TrackRulesSection, { RULE_SHEET_HEIGHT } from '@/components/site/rules/track.rules.section'
 import TrackRulesSkeleton from '@/components/site/rules/track.rules.skeleton'
 import { TrackRulesIcon, TrackRulesIconCredits } from '@/components/site/rules/track.rules.icon'
-import Select from '@/components/ui/select'
-import SidebarTabs from '@/components/ui/sidebar.tabs'
+import type { SelectLink } from '@/components/ui/linked.select'
+import SidebarTabs, { SIDEBAR_WIDTH } from '@/components/ui/sidebar.tabs'
 import { ContentWithIcon, Skeleton } from '@/components/ui/ui'
 import API from '@/lib/api/api'
 import type { TrackRuleSet, TrackRuleSetSummary } from '@/lib/services/track.rules.service'
@@ -28,13 +28,11 @@ function getDocumentDetails({ document }: TrackRuleSet): string {
     ].filter(Boolean).join(' · ')
 }
 
-function SourceLink({ href, label, icon }: { href: string, label: string, icon: string }) {
-    return (
-        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-2xl transition-colors hover:bg-gray-100">
-            <i aria-hidden="true" className={icon} />
-        </a>
-    )
+/** Not every rule set has a Facebook post, but space is kept for one until that's known */
+function getSourceLinks(ruleSet: TrackRuleSet | null): SelectLink[] {
+    const pdf = { href: ruleSet ? API.trackRuleSetPdfRoute(ruleSet.id) : undefined, label: 'Open the original PDF', icon: 'fa-solid fa-file-pdf' }
+    const post = { href: ruleSet?.sourceUrl ?? undefined, label: 'Open the original Facebook post', icon: 'fa-brands fa-facebook' }
+    return !ruleSet || ruleSet.sourceUrl ? [pdf, post] : [pdf]
 }
 
 /** A lone section fills the sheet, several get a sidebar to switch between them */
@@ -90,31 +88,23 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
     }, [selectedId])
 
     return (
-        <section aria-label="Class Rules" className={`w-full overflow-hidden rounded border border-gray-300 bg-white ${className}`}
-            style={{ maxWidth: width, ...style }}>
-            {/* One row on larger screens. On small screens the dropdown drops below the title and links. */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gray-300 p-3">
-                <div><BriefContentHeader icon="fa-solid fa-gavel">Class Rules</BriefContentHeader></div>
-                {/* Offsets the space Select leaves for a visible label */}
-                <div className="order-last -mt-2 w-full sm:order-none sm:w-auto sm:min-w-0 sm:flex-1">
-                    <Select
-                        label="Rule Set"
-                        labelClassName="sr-only"
-                        selectClassName="w-full rounded border border-gray-300 bg-white px-2 py-2.5 text-sm"
-                        showNavigation
-                        value={selectedId}
-                        onChange={setSelectedId}
-                        disabled={available.length === 0}
-                        emptyMessage={isLoading ? 'Loading...' : 'No rules available'}
-                        options={available.map(({ id, title }) => ({ value: id, label: title }))}
-                    />
-                </div>
-                <div className="ml-auto flex gap-1">
-                    {ruleSet && <SourceLink href={API.trackRuleSetPdfRoute(ruleSet.id)} label="Open the original PDF" icon="fa-solid fa-file-pdf" />}
-                    {ruleSet?.sourceUrl && <SourceLink href={ruleSet.sourceUrl} label="Open the original Facebook post" icon="fa-brands fa-facebook" />}
-                </div>
-            </div>
-
+        <ExplorerCard
+            title="Class Rules"
+            icon="fa-solid fa-gavel"
+            className={className}
+            style={style}
+            width={width}
+            sidebarWidth={SIDEBAR_WIDTH}
+            select={{
+                label: 'Rule Set',
+                value: selectedId,
+                onChange: setSelectedId,
+                disabled: available.length === 0,
+                emptyMessage: isLoading ? 'Loading...' : 'No rules available',
+                options: available.map(({ id, title }) => ({ value: id, label: title })),
+                links: getSourceLinks(ruleSet),
+            }}
+        >
             {ruleSet?.reviewNotes.map((note, index) => (
                 <ContentWithIcon key={index} icon="fa-solid fa-warning" className="border-b border-gray-300 px-3 py-2 text-sm">
                     Check PDF page {note.page}: {note.message}
@@ -139,6 +129,6 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
                     {ruleSet.sections.length > 1 && <TrackRulesIconCredits sectionIds={ruleSet.sections.map(({ id }) => id)} />}
                 </div>
             )}
-        </section>
+        </ExplorerCard>
     )
 }

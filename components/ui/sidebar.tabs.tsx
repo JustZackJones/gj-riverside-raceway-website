@@ -1,5 +1,8 @@
 'use client'
-import { KeyboardEvent, ReactNode, useId, useRef, useState } from 'react'
+import { CSSProperties, KeyboardEvent, ReactNode, useId, useRef, useState } from 'react'
+
+/** On medium screens and up, where the sidebar is always open. Lets other content line up with its edge. */
+export const SIDEBAR_WIDTH = '13rem'
 
 export type SidebarTab = {
     id: string
@@ -43,7 +46,8 @@ export default function SidebarTabs({ tabs, label }: {
             {isDrawerOpen && <div aria-hidden="true" className="absolute inset-0 z-10 bg-black/30 md:hidden" onClick={() => setIsDrawerOpen(false)} />}
 
             <div className={`absolute inset-y-0 left-0 z-20 flex flex-col overflow-hidden border-r border-gray-300 bg-gray-100 transition-[width] duration-200`
-                + ` md:static md:w-52 md:shrink-0 ${isDrawerOpen ? 'w-56 shadow-lg' : 'w-14'}`}>
+                + ` md:static md:w-(--sidebar-width) md:shrink-0 ${isDrawerOpen ? 'w-56 shadow-lg' : 'w-14'}`}
+                style={{ '--sidebar-width': SIDEBAR_WIDTH } as CSSProperties}>
                 <button type="button" onClick={() => setIsDrawerOpen((open) => !open)}
                     aria-expanded={isDrawerOpen} aria-controls={`${baseId}-tabs`} aria-label={`${isDrawerOpen ? 'Close' : 'Open'} ${label}`}
                     className="flex h-10 shrink-0 cursor-pointer items-center border-b border-gray-300 pl-5 text-gray-700 hover:bg-gray-200 md:hidden">

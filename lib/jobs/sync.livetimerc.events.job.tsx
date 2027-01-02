@@ -6,6 +6,8 @@ import LiveTimeEventRoundResults from "@/lib/db/livetime.round.results";
 import LiveTimeEventRounds from "@/lib/db/livetime.rounds";
 import Logger from "@/lib/utils/logger";
 import { livetime } from "@/content/content";
+import { events } from "@/content/events";
+import { isRaceDateRecent } from "@/lib/utils/race.schedule";
 import { HTMLElement } from 'node-html-parser';
 import { ScraperUtils } from "../utils/scraper.utils";
 import { ScrapedLiveTimeEvent } from "@/lib/jobs/models/scraped.livetime.event";
@@ -16,16 +18,17 @@ type SyncLiveTimeEventsJobOptions = {
     fullSync?: boolean;
 };
 
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-
 export default async function SyncLiveTimeEventsJob(options: SyncLiveTimeEventsJobOptions = {}) {
     const logger: Logger = new Logger('SyncLiveTimeEventsJob');
     const fullSync = options.fullSync ?? true;
 
-    function isEventLessThanOneDayOld(event: ScrapedLiveTimeEvent): boolean {
-        const startedAt = new Date(event.date).getTime();
-        if (Number.isNaN(startedAt)) return true;
-        return startedAt >= (Date.now() - ONE_DAY_MS);
+    // LiveTime gives a calendar date at the track with a midnight time, like "2025-12-02 00:00:00".
+    // Compare it as a date, since as a timestamp it would depend on the server's timezone and could expire before racing starts.
+    // Runs through the next day, so results posted late on race night are still picked up.
+    function isEventRecent(event: ScrapedLiveTimeEvent): boolean {
+        const raceDate = event.date.slice(0, 10);
+        if (Number.isNaN(Date.parse(raceDate))) return true;
+        return isRaceDateRecent(raceDate, new Date(), events.timezone);
     }
 
     async function upsertTrackEvent(event: ScrapedLiveTimeEvent): Promise<void> {
@@ -372,7 +375,7 @@ export default async function SyncLiveTimeEventsJob(options: SyncLiveTimeEventsJ
         let shallowSyncCount = 0;
 
         for (const event of events) {
-            const shouldRunFullSync = fullSync || isEventLessThanOneDayOld(event);
+            const shouldRunFullSync = fullSync || isEventRecent(event);
             if (shouldRunFullSync) {
                 await hydrateEventFromEventPage(event);
                 await upsertLiveTimeEvent(event);
@@ -404,7 +407,7 @@ export default async function SyncLiveTimeEventsJob(options: SyncLiveTimeEventsJ
             if (fullSync) {
                 logger.info(`Full sync enabled for startup run. Syncing all ${events.length} events.`);
             } else {
-                logger.info(`Incremental sync enabled. All events will be discovered; full sync runs only for events less than 24 hours old.`);
+                logger.info(`Incremental sync enabled. All events will be discovered; full sync runs only for upcoming events and those raced today or yesterday.`);
             }
 
             //2. Upsert each event into the relevant tables

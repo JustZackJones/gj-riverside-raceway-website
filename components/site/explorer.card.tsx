@@ -1,0 +1,38 @@
+'use client'
+
+import { ComponentProps, CSSProperties, ReactNode } from 'react'
+import BriefContentHeader from '@/components/site/brief/brief.content.header'
+import LinkedSelect from '@/components/ui/linked.select'
+
+// Both rows use the card's columns, so the dropdowns line up. On small screens everything stacks.
+const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center gap-y-2 border-b border-gray-300 px-3'
+
+/** A bordered card for browsing content, with a dropdown in its header that picks what the card shows */
+export default function ExplorerCard({ title, icon, select, toolbar, sidebarWidth, children, className = '', style, width = '1100px' }: {
+    title: string
+    icon: string
+    select: ComponentProps<typeof LinkedSelect>
+    /** Two items for a second row, placed below the title and below the dropdown */
+    toolbar?: ReactNode
+    /** Lines the dropdown up with the edge of a sidebar this wide in the content, on screens where the sidebar is open */
+    sidebarWidth?: string
+    children: ReactNode
+    className?: string
+    style?: CSSProperties
+    width?: string
+}) {
+    // Less the column gap, and the sidebar's border so that the two borders form one line
+    const titleColumn = sidebarWidth ? { '--title-column': `calc(${sidebarWidth} - 1rem - 1px)` } as CSSProperties : {}
+
+    return (
+        <section aria-label={title} className={`grid w-full grid-cols-1 gap-x-4 overflow-hidden rounded border border-gray-300 bg-white sm:grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[var(--title-column,auto)_minmax(0,1fr)] ${className}`}
+            style={{ maxWidth: width, ...titleColumn, ...style }}>
+            <div className={`${ROW_CLASS} py-3`}>
+                <div><BriefContentHeader icon={icon}>{title}</BriefContentHeader></div>
+                <LinkedSelect {...select} />
+            </div>
+            {toolbar && <div className={`${ROW_CLASS} bg-gray-50 py-2`}>{toolbar}</div>}
+            <div className="col-span-full min-w-0">{children}</div>
+        </section>
+    )
+}

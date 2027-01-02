@@ -29,14 +29,31 @@ function getRoundPriority(roundName: string): number {
 	return -1
 }
 
-/** Main events first, then the latest qualifier to the earliest */
+/** The order they're raced in: qualifiers from first to last, then the main events */
 function sortRoundNames(roundNames: string[]): string[] {
-	return [...roundNames].sort((leftName, rightName) => getRoundPriority(rightName) - getRoundPriority(leftName))
+	return [...roundNames].sort((leftName, rightName) => getRoundPriority(leftName) - getRoundPriority(rightName))
 }
 
 /** Keeps the current selection when it's still available, otherwise falls back to the first option */
 function keepOrFirst(current: string, options: string[]): string {
 	return current && options.includes(current) ? current : (options[0] || '')
+}
+
+/** An event's results, without rounds that are listed on LiveTime but haven't been raced yet */
+async function getRacedRounds(eventId: number): Promise<RaceEventResultsByRound> {
+	const resultsByRound = ((await API.getEventResults(eventId)) || {}) as RaceEventResultsByRound
+	return Object.fromEntries(Object.entries(resultsByRound)
+		.filter(([, resultsByClass]) => Object.values(resultsByClass).some((results) => results.length > 0)))
+}
+
+/** Today's event once it has results, otherwise the last finished one. Expects the newest event first. */
+async function getDefaultEvent(events: SelectableEvent[]): Promise<SelectableEvent | undefined> {
+	for (const event of events) {
+		if (TrackScheduleUtils.eventIsFinished(event)) return event
+		const rounds = await getRacedRounds(event.livetimeID!).catch(() => ({}))
+		if (Object.keys(rounds).length > 0) return event
+	}
+	return events[0]
 }
 
 /** Loads past events and their results, and tracks the selected event, round, and class */
@@ -56,15 +73,13 @@ export default function useRaceResults(initialEventId?: number) {
 		setIsLoadingEvents(true)
 
 		API.getPreviousEvents(false, 500)
-			.then((data) => {
-				if (!isCurrent) return
+			.then(async (data) => {
 				// Only events synced with LiveTime have results, and the API can include events that haven't started
 				const nextEvents = ((Array.isArray(data) ? data : []) as SelectableEvent[])
 					.filter((event) => typeof event.livetimeID === 'number' && TrackScheduleUtils.eventHasStarted(event))
-				// Newest first. Today's event can be selected once it starts, but isn't the default since its results may not be in yet.
 				const initialEvent = nextEvents.find((event) => event.livetimeID === initialEventId)
-					?? nextEvents.find((event) => TrackScheduleUtils.eventIsFinished(event))
-					?? nextEvents[0]
+					?? await getDefaultEvent(nextEvents)
+				if (!isCurrent) return
 				setEvents(nextEvents)
 				setSelectedEventId(initialEvent?.livetimeID ?? null)
 			})
@@ -87,12 +102,12 @@ export default function useRaceResults(initialEventId?: number) {
 
 		// Ignore a slow response when another event has been selected since
 		let isCurrent = true
-		API.getEventResults(selectedEventId)
-			.then((data) => {
+		getRacedRounds(selectedEventId)
+			.then((nextResults) => {
 				if (!isCurrent) return
-				const nextResults = (data || {}) as RaceEventResultsByRound
 				setResultsByRound(nextResults)
-				setSelectedRound((current) => keepOrFirst(current, sortRoundNames(Object.keys(nextResults))))
+				// Start on the latest round raced so far, which is the main events once they're in
+				setSelectedRound(sortRoundNames(Object.keys(nextResults)).at(-1) ?? '')
 			})
 			.catch(() => {
 				if (!isCurrent) return

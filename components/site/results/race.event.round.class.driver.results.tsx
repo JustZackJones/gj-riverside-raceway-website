@@ -58,7 +58,7 @@ function formatLaps(value: number | null, compact: boolean): string {
 	return compact ? `${value}L` : `${value} laps`
 }
 
-const desktopMetricChipWidth = 'unset'
+// Metric chips pass an empty width so their responsive min-w classes apply, which keeps them in columns
 const driverInfoWidthClass = 'w-[78px] sm:w-[180px]'
 
 function ResponsiveMetricText({
@@ -86,7 +86,7 @@ export default function RaceEventRoundClassDriverResults({
 			fullWidth
 			align="center"
 			justify="between"
-			className="rounded border border-gray-300 bg-white px-1.5 py-1.5"
+			className="px-3 py-1.5"
 		>
 			<Row align="center" gap={1} className="min-w-0 flex-1 sm:gap-1">
 				<Chip className="bg-black px-1 py-0.5 text-[10px] sm:text-sm font-mono font-semibold text-white" width="34px">
@@ -105,28 +105,28 @@ export default function RaceEventRoundClassDriverResults({
 			</Row>
 
 			<Row align="center" justify="end" gap={0} className="flex-wrap sm:gap-1">
-				<Chip className="min-w-[58px] sm:min-w-[110px] bg-gray-200 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono text-black" width={desktopMetricChipWidth}>
+				<Chip className="min-w-[50px] sm:min-w-[110px] bg-gray-200 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono text-black" width="">
 					<i className="fa-solid fa-road mr-1" />
 					<ResponsiveMetricText
 						mobile={formatLaps(result.laps, true)}
 						desktop={formatLaps(result.laps, false)}
 					/>
 				</Chip>
-				<Chip className="min-w-[58px] sm:min-w-[110px] bg-red-600 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-white" width={desktopMetricChipWidth}>
+				<Chip className="min-w-[50px] sm:min-w-[110px] bg-red-600 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-white" width="">
 					<i className="fa-solid fa-stopwatch mr-1" />
 					<ResponsiveMetricText
 						mobile={formatSeconds(result.totalTime, 2)}
 						desktop={formatSeconds(result.totalTime)}
 					/>
 				</Chip>
-				<Chip className="min-w-[58px] sm:min-w-[110px] bg-yellow-500 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-black" width={desktopMetricChipWidth}>
+				<Chip className="min-w-[50px] sm:min-w-[110px] bg-yellow-500 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-black" width="">
 					<i className="fa-solid fa-bolt mr-1" />
 					<ResponsiveMetricText
 						mobile={formatSeconds(result.fastestLap, 2)}
 						desktop={formatSeconds(result.fastestLap)}
 					/>
 				</Chip>
-				<Chip className="min-w-[58px] sm:min-w-[110px] bg-blue-600 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-white" width={desktopMetricChipWidth}>
+				<Chip className="min-w-[50px] sm:min-w-[110px] bg-blue-600 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-white" width="">
 					<i className="fa-solid fa-chart-line mr-1" />
 					<ResponsiveMetricText
 						mobile={formatConsistency(result.consistency)}
