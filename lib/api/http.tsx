@@ -42,7 +42,7 @@ export default class HTTP {
     }
 
     //GET route
-    static async GET(route: string) {
+    static async GET<T>(route: string): Promise<T> {
         const response = await HTTP.doFetch(route, { method: 'GET' })
         return await HTTP.handleResponse(route, 'GET', response)
     }

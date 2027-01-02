@@ -6,9 +6,11 @@ export default abstract class ApiClient {
     abstract baseUrl(path?: string): string;
 
     private async request(method: string, url: string, options: RequestInit): Promise<any> {
-        ApiClient.logger.info(`${method}: ${url}, Options:` + JSON.stringify(options))
+        // Google API keys are sent in the URL, so keep them out of the logs
+        const loggedUrl = url.replace(/([?&]key=)[^&#]*/gi, '$1REDACTED')
+        ApiClient.logger.info(`${method}: ${loggedUrl}, Options:` + JSON.stringify(options))
         const response = await fetch(url, { ...options, method })
-        ApiClient.logger.info(`${method}: ${url} response status: ${response.status}`)
+        ApiClient.logger.info(`${method}: ${loggedUrl} response status: ${response.status}`)
         if (!response.ok) {
             throw new Error(`Request failed with status ${response.status}`)
         }

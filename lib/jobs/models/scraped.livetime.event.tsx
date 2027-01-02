@@ -1,6 +1,6 @@
 import { HTMLElement } from 'node-html-parser';
 import { livetime } from "@/content/content";
-import { Prisma }  from "@prisma/client";
+import { Prisma }  from "@/generated/prisma/client";
 import { ScrapedLiveTimeEventEntry } from './scraped.livetime.event.entry';
 import { ScrapedLiveTimeEventRound } from './scraped.livetime.event.round';
 

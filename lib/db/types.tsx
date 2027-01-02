@@ -1,7 +1,7 @@
 //Bunch of different types to help with database queries.
 //  Use prisma generated types where possible.
 
-import { Prisma } from "@prisma/client"
+import { Prisma } from "@/generated/prisma/client"
 
 //Sort order type
 export type SortOrder = 'asc' | 'desc'

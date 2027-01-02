@@ -1,4 +1,3 @@
-import API from "@/lib/api/api"
 import { events } from "@/content/events"
 import { livetime } from "@/content/livetime"
 import { getRaceDate, getRaceIcon, getRaceInstant, getTrackDate, resolveRaceSchedule, ResolvedRaceSchedule } from './race.schedule'
@@ -177,17 +176,6 @@ export default class TrackScheduleUtils {
         })
     }
 
-    static formatAndSetEvents(rawEvents: RawScheduleEvent[], setterCallback: (events: ScheduleEvent[]) => void): ScheduleEvent[] {
-        const events = TrackScheduleUtils.formatEvents(rawEvents);
-        setterCallback(events);
-        return events;
-    }
-
-    static getUpcomingEventsEvents(setterCallback: (events: ScheduleEvent[]) => void, includeCancelled: boolean = false, limit: number = 4): void {
-        API.getUpcomingEvents(includeCancelled, limit).then((data) => {
-            TrackScheduleUtils.formatAndSetEvents(data, setterCallback);
-        })
-    }
 }
 
 export interface ScheduleEvent {
