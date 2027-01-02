@@ -23,6 +23,15 @@ export default function Home() {
         )    
     }
 
+    //A cell of the schedule, agenda & pricing grid. On phones it is a full width band with centered content
+    function OverviewSection({children, className}: {children: React.ReactNode, className?: string}) {
+        return (
+            <div className={`min-w-0 px-3 py-4 md:p-0 ${className}`}>
+                <div className='mx-auto max-w-[350px]'>{children}</div>
+            </div>
+        )
+    }
+
     function checkQueryParam(param: string, readValue: boolean): string | boolean | null {
         if (typeof window !== 'undefined') {
             const params = new URLSearchParams(window.location.search);
@@ -69,47 +78,26 @@ export default function Home() {
                     {/* Dynamic Info Row is identical for any screen size */}
                     <SiteInfoBanner/>
 
-                    {/* Large Screen */}
-                    <div className='hidden lg:block'>
-                        {/* Combined schedule & pricing for large screens only */}
-                        <FullWidthRow className={`race-schedule race-agenda race-pricing ${getNextRowClass(false)}`}>
-                            <TrackUpcomingSchedule className='px-1' style={{margin: "0px 0px auto auto"}}/>
-                            <RaceAgenda className='px-1' style={{margin: "0px 0px auto 0px"}}/>
-                            <RacePricing  className='px-1' style={{margin: "0px auto auto 0px"}}/>
-                        </FullWidthRow>
-                        {/* Awards Container */}
-                        <FullWidthRow className={`race-classes ${getNextRowClass()}`}>
-                            {withAwards() && (
-                            <RaceAwards style={{margin: "0px auto 0px 0px"}}/>
-                            )}
-                        </FullWidthRow>
-
+                    {/* Schedule, agenda & pricing: full width bands on phones, two columns on tablets, three on larger screens.
+                        The columns shrink to fit rather than wrapping */}
+                    <div className={`grid grid-cols-1 justify-center md:grid-cols-[repeat(2,minmax(0,350px))] md:gap-x-8 md:gap-y-6 md:px-4 md:py-4 lg:grid-cols-[repeat(3,minmax(0,350px))] lg:gap-x-4 ${getNextRowClass(false)}`}>
+                        <OverviewSection className='track-schedule md:row-span-2 lg:row-span-1'>
+                            <TrackUpcomingSchedule width='100%'/>
+                        </OverviewSection>
+                        <OverviewSection className='race-agenda bg-white md:bg-transparent'>
+                            <RaceAgenda width='100%'/>
+                        </OverviewSection>
+                        <OverviewSection className='race-pricing'>
+                            <RacePricing width='100%'/>
+                        </OverviewSection>
                     </div>
 
-                    {/* Non-Large Screens */}
-                    <div className='block lg:hidden'>
-                        {/* Upcoming Events Container */}
-                        <FullWidthRow className={`track-schedule ${getNextRowClass(false)}`}>
-                            <TrackUpcomingSchedule style={{margin: "0px auto"}}/>
-                        </FullWidthRow>
-
-                        {/* Race Agenda Container */}
-                        <FullWidthRow className={`race-agenda ${getNextRowClass()}`}>
-                            <RaceAgenda style={{margin: "0px auto"}}/>
-                        </FullWidthRow>
-
-                        {/* Pricing Container */}
-                        <FullWidthRow className={`race-pricing ${getNextRowClass()}`}>
-                            <RacePricing style={{margin: "0px auto"}}/>
-                        </FullWidthRow>
-
-                        {/* Awards Container */}
-                        {withAwards() && (
-                        <FullWidthRow className={`race-awards ${getNextRowClass()}`}>
-                            <RaceAwards style={{margin: "0px auto"}}/>
-                        </FullWidthRow>
-                        )}
-                    </div>
+                    {/* Awards Container */}
+                    {withAwards() && (
+                    <FullWidthRow className={`race-awards ${getNextRowClass()}`}>
+                        <RaceAwards style={{margin: "0px auto"}}/>
+                    </FullWidthRow>
+                    )}
 
                     {/* Class Rules Container is identical for any screen size */}
                     <FullWidthRow className={`class-rules ${getNextRowClass()}`}>
