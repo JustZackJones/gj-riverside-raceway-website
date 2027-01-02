@@ -81,6 +81,8 @@ Requests go through a queue, one at a time, with a random wait in between. It wo
 show up right away, and results then fill in over several hours, starting with the most recent race. Restarting is safe, since it
 picks up where it left off.
 
+Every request adds a row to the `ScrapeLog` table: when it ran, which page, and whether it worked. They show up in the server log too.
+
 Set `LIVETIME_SYNC=off` in `.env` to turn it off, such as when developing against the live database, which the live server already keeps in sync.
 
 Run `npm test` after changing anything here. The tests read trimmed copies of real LiveTime pages in `lib/jobs/livetime/fixtures/`.

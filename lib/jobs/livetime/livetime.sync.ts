@@ -1,3 +1,4 @@
+import type { HTMLElement } from 'node-html-parser'
 import { events as eventConfig } from '@/content/events'
 import { livetime } from '@/content/livetime'
 import Events from '@/lib/db/events'
@@ -6,6 +7,8 @@ import LiveTimeEventEntries from '@/lib/db/livetime.entries'
 import LiveTimeEventRoundHeats from '@/lib/db/livetime.round.heats'
 import LiveTimeEventRoundResults from '@/lib/db/livetime.round.results'
 import LiveTimeEventRounds from '@/lib/db/livetime.rounds'
+import ScrapeLogs from '@/lib/db/scrape.logs'
+import type { ScrapePageType } from '@/generated/prisma/client'
 import { EventPage, ListedEvent, ListedRace, parseEntryList, parseEventList, parseEventPage, parseHeatSheet, parseRaceResult } from '@/lib/jobs/livetime/livetime.pages'
 import RequestQueue, { RequestQueueOptions } from '@/lib/jobs/livetime/request.queue'
 import { getFinalCheckTime, needsCheck } from '@/lib/jobs/livetime/sync.rules'
@@ -29,7 +32,7 @@ const QUEUE_OPTIONS: RequestQueueOptions = {
 /** How long to leave an event alone after part of it couldn't be fetched. Doesn't apply on race day. */
 const FAILED_EVENT_DELAY = 6 * HOUR
 
-type PageTask = { key: string, path: string, save: (page: Awaited<ReturnType<typeof ScraperUtils.scrapeAsHTML>>) => Promise<void> }
+type PageTask = { key: string, type: ScrapePageType, path: string, save: (html: HTMLElement) => Promise<void> }
 
 /**
  * Keeps the database matching LiveTime RC, requesting only what's missing or has changed:
@@ -67,8 +70,28 @@ export default class LiveTimeSync {
         }, interval + (Math.random() * 2 - 1) * jitter)
     }
 
+    /** Requests a page and saves what's on it, and adds it to the server log and the ScrapeLog table */
+    private async scrape(type: ScrapePageType, path: string, eventID: number | null, save: (html: HTMLElement) => Promise<void>): Promise<void> {
+        const url = livetime.getLink(path)
+        const startedAt = Date.now()
+        const log = async (error?: string) => {
+            const durationMs = Date.now() - startedAt
+            this.logger.info(`Scraped ${type} ${url} in ${durationMs}ms${error ? `, but it failed: ${error}` : ''}`)
+            await ScrapeLogs.create({ type, url, liveTimeEventID: eventID, succeeded: !error, error, durationMs })
+                .catch((logError) => this.logger.error(`Logging ${url} failed: ${logError}`))
+        }
+
+        try {
+            await save(await ScraperUtils.scrapeAsHTML(url))
+        } catch (error) {
+            await log(String(error))
+            throw error
+        }
+        await log()
+    }
+
     queueEventList(): void {
-        this.queue.add({ key: 'event list', urgent: true, order: Infinity, run: () => this.syncEventList() })
+        this.queue.add({ key: 'event list', urgent: true, order: Infinity, run: () => this.scrape('EVENT_LIST', livetime.eventsPath, null, (html) => this.syncEventList(html)) })
     }
 
     /** Today's events, from when doors open. Just one page each, unless a race has finished since the last time. */
@@ -80,8 +103,8 @@ export default class LiveTimeSync {
         }
     }
 
-    private async syncEventList(): Promise<void> {
-        const listedEvents = parseEventList(await ScraperUtils.scrapeAsHTML(livetime.getLink(livetime.eventsPath)))
+    private async syncEventList(html: HTMLElement): Promise<void> {
+        const listedEvents = parseEventList(html)
         const savedEvents = new Map((await Events.getMany() as Awaited<ReturnType<typeof Events.getVisible>>).map((event) => [event.livetimeID, event]))
         const now = new Date()
 
@@ -120,15 +143,15 @@ export default class LiveTimeSync {
             key: `event ${id}`,
             urgent: isToday,
             order: date.getTime(),
-            run: () => this.syncEvent(id, date, isToday),
+            run: () => this.scrape('EVENT', `${livetime.resultsPath}${id}`, id, (html) => this.syncEvent(html, id, date, isToday)),
             onDone: (succeeded) => { if (!succeeded) this.failedUntil.set(id, Date.now() + FAILED_EVENT_DELAY) },
         })
         return true
     }
 
-    private async syncEvent(id: number, date: Date, urgent: boolean): Promise<void> {
+    private async syncEvent(html: HTMLElement, id: number, date: Date, urgent: boolean): Promise<void> {
         const checkedAt = new Date()
-        const page = parseEventPage(await ScraperUtils.scrapeAsHTML(livetime.getLink(`${livetime.resultsPath}${id}`)), id, eventConfig.timezone)
+        const page = parseEventPage(html, id, eventConfig.timezone)
         const saved = await LiveTimeEvents.getSavedState(id)
 
         await LiveTimeEvents.update(id, { track: page.track, laps: page.laps })
@@ -140,11 +163,11 @@ export default class LiveTimeSync {
         this.logger.info(`Event ${id} has ${tasks.length} pages to fetch`)
         const progress = { count: tasks.length, failed: false }
         this.pagesLeft.set(id, progress)
-        for (const { key, path, save } of tasks) {
+        for (const { key, type, path, save } of tasks) {
             this.queue.add({
                 key, urgent,
                 order: date.getTime(),
-                run: async () => save(await ScraperUtils.scrapeAsHTML(livetime.getLink(path))),
+                run: () => this.scrape(type, path, id, save),
                 onDone: async (succeeded) => {
                     progress.count--
                     progress.failed ||= !succeeded
@@ -176,12 +199,12 @@ export default class LiveTimeSync {
 
         const tasks: PageTask[] = [
             ...races.map((race) => ({
-                key: `race ${race.id}`, path: `results/?p=view_race_result&id=${race.id}`,
-                save: async (html: Parameters<PageTask['save']>[0]) => this.saveRace(race, parseRaceResult(html, race), savedTimes.has(race.id)),
+                key: `race ${race.id}`, type: 'RACE_RESULT' as const, path: `results/?p=view_race_result&id=${race.id}`,
+                save: (html: HTMLElement) => this.saveRace(race, parseRaceResult(html, race), savedTimes.has(race.id)),
             })),
             ...rounds.map(({ roundID }) => ({
-                key: `round ${roundID}`, path: `results/?p=view_heat_sheet&id=${roundID}`,
-                save: async (html: Parameters<PageTask['save']>[0]) => {
+                key: `round ${roundID}`, type: 'HEAT_SHEET' as const, path: `results/?p=view_heat_sheet&id=${roundID}`,
+                save: async (html: HTMLElement) => {
                     const heats = parseHeatSheet(html, roundID)
                     if (heats.length > 0) await LiveTimeEventRoundHeats.replaceForRound(roundID, heats)
                 },
@@ -189,7 +212,7 @@ export default class LiveTimeSync {
         ]
         if (page.entryListPath && saved._count.eventEntries !== saved.entries) {
             tasks.push({
-                key: `entries ${id}`, path: page.entryListPath,
+                key: `entries ${id}`, type: 'ENTRY_LIST', path: page.entryListPath,
                 save: async (html) => {
                     const entries = parseEntryList(html, id)
                     if (entries.length > 0 || saved.entries === 0) await LiveTimeEventEntries.replaceForEvent(id, entries)
