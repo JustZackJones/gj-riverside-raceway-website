@@ -9,6 +9,9 @@
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
   --text-outline-size: 1px;
+  /* Checkered flag pattern, shared by the race chips and the site info banner */
+  --checker-dark: #14171c;
+  --checkerboard: repeating-conic-gradient(#fff 0 25%, var(--checker-dark) 0 50%);
 }
 
 /*
@@ -57,12 +60,7 @@ body {
 
 /* Checkerboard background utility */
 .bg-checkerboard {
-  background-color: #000;
-  background-image:
-    linear-gradient(45deg, #fff 25%, transparent 25%, transparent 75%, #fff 75%, #fff),
-    linear-gradient(45deg, #fff 25%, #000 25%, #000 75%, #fff 75%, #fff);
-  background-size: 20px 20px;
-  background-position: 0 0, 10px 10px;
+  background: var(--checkerboard) 0 0 / 20px 20px;
 }
 
 /* Text outline utility */

@@ -1,5 +1,5 @@
 .ribbon {
-    --strip: #14171c;
+    --strip: var(--checker-dark);
     --slant: 18px;
     --accent: #2f5bd0;
     /* Sizes grow with the screen from tablet width up */
@@ -56,7 +56,7 @@
 
 .ribbon[data-stage='today'] .end,
 .ribbon[data-stage='live'] .end {
-    background: repeating-conic-gradient(#fff 0 25%, var(--strip) 0 50%) 0 0 / 10px 10px;
+    background: var(--checkerboard) 0 0 / 10px 10px;
 }
 
 /* Larger screens: slanted ends, with the checkers sitting on top of the accent */
@@ -88,7 +88,7 @@
         top: 0;
         bottom: 0;
         width: var(--checker-width);
-        background: repeating-conic-gradient(#fff 0 25%, var(--strip) 0 50%) 0 0 / 20px 20px;
+        background: var(--checkerboard) 0 0 / 20px 20px;
     }
 
     .left::after {
