@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { linkPreview } from '@/content/content'
 import RaceEventRoundClassSelector from '@/components/site/results/race.event.round.class.selector'
 import TrackRules from '@/components/site/rules/track.rules'
 import SiteHomeBanner from '@/components/site/site.home.banner'
@@ -21,6 +22,8 @@ export default async function Home({ searchParams }: HomeProps) {
 
     return (
         <>
+            {/* The logos say this to visitors, and this says it to search engines and screen readers */}
+            <h1 className="sr-only">{linkPreview.title}</h1>
             <SiteHomeBanner />
             <section>
                 <SiteHomeOverview />

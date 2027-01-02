@@ -117,10 +117,10 @@ function SectionContent({ section }: { section: RuleSection }) {
             {section.sections.map((child) => (
                 <div key={child.id} className={child.image ? '' : 'space-y-2 border-l-2 border-accent pl-3'}>
                     {/* A picture already shows its own title */}
-                    <h3 className={child.image ? 'sr-only' : 'font-bold'}>
+                    <h4 className={child.image ? 'sr-only' : 'font-bold'}>
                         {child.number && `${child.number} `}{child.title}
                         {child.page !== section.page && <> <PageReference page={child.page} /></>}
-                    </h3>
+                    </h4>
                     {child.fromImage && !child.image && !section.fromImage && (
                         <p className="text-xs text-gray-500">Transcribed from an image in the PDF</p>
                     )}
@@ -139,9 +139,9 @@ export default function TrackRulesSection({ section }: { section: RuleSection })
     return (
         <div className="flex h-full w-full flex-col bg-white">
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-300 bg-panel px-4 py-2">
-                <h2 className="min-w-0 flex-1 text-base font-bold text-accent sm:text-lg">
+                <h3 className="min-w-0 flex-1 text-base font-bold text-accent sm:text-lg">
                     {section.number && `${section.number} `}{section.title}
-                </h2>
+                </h3>
                 <PageReference page={section.page} />
             </div>
             {/* Focusable so it can be scrolled with the keyboard */}

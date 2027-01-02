@@ -19,9 +19,9 @@ export default function SectionCard({ title, icon, headerContent, headerClassNam
             {/* Rounded on its own, since the card can't clip its corners without also cutting off the icon tooltips */}
             <div className={`border-b-4 border-accent bg-header px-3 text-white md:rounded-t-[3px] ${headerClassName}`}>
                 {/* The icon is as wide as the ones in BriefContentRow, so that titles line up with the rows below them */}
-                <h1 className="flex w-full items-center gap-2 text-2xl font-bold">
+                <h2 className="flex w-full items-center gap-2 text-2xl font-bold">
                     <i aria-hidden="true" className={`${icon} w-6 shrink-0 text-center`} />{title}
-                </h1>
+                </h2>
                 {headerContent}
             </div>
             {children}
