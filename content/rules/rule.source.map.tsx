@@ -20,19 +20,19 @@ export const TrackRulesSourceMap = {
         active: true,
         default: true
     },
-    "Carpet On Road Track Rules": {
-        id: "carpet-on-road",
-        pdfFilename: "pdfs/On-road Rules 2027.pdf",
-        jsonFilename: "json/carpet-on-road.json",
-        sourceUrl: "https://www.facebook.com/groups/961239392247400/permalink/1483507003353967",
-        active: true,
-        default: false
-    },
     "Carpet Oval Track Rules": {
         id: "carpet-oval",
         pdfFilename: "pdfs/Carpet Oval Rules 2027 (Winter&Spring) Revised 1.pdf",
         jsonFilename: "json/carpet-oval.json",
         sourceUrl: "https://www.facebook.com/groups/961239392247400/permalink/1477947583909909",
+        active: true,
+        default: false
+    },
+    "Carpet On Road Track Rules": {
+        id: "carpet-on-road",
+        pdfFilename: "pdfs/On-road Rules 2027.pdf",
+        jsonFilename: "json/carpet-on-road.json",
+        sourceUrl: "https://www.facebook.com/groups/961239392247400/permalink/1483507003353967",
         active: true,
         default: false
     }
