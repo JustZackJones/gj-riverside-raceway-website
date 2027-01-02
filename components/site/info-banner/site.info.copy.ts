@@ -25,6 +25,11 @@ function raceDay(event: ScheduleEvent, now: Date): string {
 
 /** Wording for the next race, based on how close it is. Null when there is nothing to announce */
 export function getSiteInfoCopy(next: ScheduleEvent, now: Date = new Date()): SiteInfoCopy | null {
+    if (next.cancelled) {
+        if (TrackScheduleUtils.eventIsToday(next, now)) return { stage: 'upcoming', headline: `Today's race is cancelled` };
+        if (TrackScheduleUtils.eventIsTomorrow(next, now)) return { stage: 'upcoming', headline: `Tomorrow's race, ${monthDay(next)}, is cancelled` };
+        return null;
+    }
     const { profile } = next.raceSchedule;
     const doorsOpen = `Doors open at ${TimeUtils.formatTimeFromString(profile.doorsOpen)}`;
     if (TrackScheduleUtils.eventIsToday(next, now)) {

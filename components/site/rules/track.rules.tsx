@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { format, parseISO } from 'date-fns'
 import ExplorerCard from '@/components/site/explorer.card'
 import TrackRulesSection, { RULE_SHEET_HEIGHT } from '@/components/site/rules/track.rules.section'
@@ -10,7 +10,8 @@ import type { SelectLink } from '@/components/ui/linked.select'
 import SidebarTabs, { SIDEBAR_WIDTH } from '@/components/ui/sidebar.tabs'
 import { ContentWithIcon, Skeleton } from '@/components/ui/ui'
 import API from '@/lib/api/api'
-import type { TrackRuleSet, TrackRuleSetSummary } from '@/lib/services/track.rules.service'
+import type { TrackRuleSet } from '@/lib/api/types'
+import useApi from '@/lib/api/use.api'
 
 function formatDate(date: string): string {
     return format(parseISO(date), 'MMMM d, yyyy')
@@ -57,35 +58,15 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
     style?: React.CSSProperties
     width?: string
 }) {
-    const [available, setAvailable] = useState<TrackRuleSetSummary[]>([])
-    const [selectedId, setSelectedId] = useState<string>('')
-    const [ruleSet, setRuleSet] = useState<TrackRuleSet | null>(null)
-    const [isLoading, setIsLoading] = useState<boolean>(true)
+    const [pickedId, setPickedId] = useState<string | null>(null)
 
-    useEffect(() => {
-        API.getTrackRuleSets()
-            .then((data: TrackRuleSetSummary[]) => {
-                const initial = data.find((summary) => summary.default) ?? data[0]
-                setAvailable(data)
-                setSelectedId(initial?.id ?? '')
-                if (!initial) setIsLoading(false)
-            })
-            .catch(() => setIsLoading(false))
-    }, [])
+    const ruleSets = useApi('rules', () => API.getTrackRuleSets())
+    const available = ruleSets.data ?? []
+    const selectedId = pickedId ?? (available.find((summary) => summary.default) ?? available[0])?.id ?? null
 
-    useEffect(() => {
-        if (!selectedId) return
-
-        // Ignore a slow response when another rule set has been selected since
-        let isCurrent = true
-        setIsLoading(true)
-        setRuleSet(null)
-        API.getTrackRuleSet(selectedId)
-            .then((data: TrackRuleSet) => { if (isCurrent) setRuleSet(data) })
-            .catch(() => { if (isCurrent) setRuleSet(null) })
-            .finally(() => { if (isCurrent) setIsLoading(false) })
-        return () => { isCurrent = false }
-    }, [selectedId])
+    const selected = useApi(selectedId && `rules/${selectedId}`, () => API.getTrackRuleSet(selectedId!))
+    const isLoading = ruleSets.isLoading || selected.isLoading
+    const ruleSet = isLoading ? null : selected.data
 
     return (
         <ExplorerCard
@@ -97,8 +78,8 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
             sidebarWidth={SIDEBAR_WIDTH}
             select={{
                 label: 'Rule Set',
-                value: selectedId,
-                onChange: setSelectedId,
+                value: selectedId ?? '',
+                onChange: setPickedId,
                 disabled: available.length === 0,
                 emptyMessage: isLoading ? 'Loading...' : 'No rules available',
                 options: available.map(({ id, title }) => ({ value: id, label: title })),

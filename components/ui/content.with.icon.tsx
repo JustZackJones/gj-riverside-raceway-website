@@ -1,6 +1,5 @@
 'use client'
 import React, { useId, useState } from 'react';
-import { Row } from '@/components/ui/ui';
 
 interface ContentWithIconProps {
     children: React.ReactNode;
@@ -14,7 +13,7 @@ export default function ContentWithIcon({ children, icon, iconDescription, class
     const tooltipId = useId();
     const [showTooltip, setShowTooltip] = useState(false);
     return (
-        <Row className={`flex items-center justify-between gap-2 w-full ${className}`} gap={1} style={style}>
+        <div className={`flex w-full flex-row items-start gap-2 ${className}`} style={style}>
             <span className="relative flex items-center justify-center w-6 h-6"
                 onMouseEnter={() => setShowTooltip(true)} onMouseLeave={() => setShowTooltip(false)}>
                 {iconDescription ? (
@@ -34,6 +33,6 @@ export default function ContentWithIcon({ children, icon, iconDescription, class
                 ) : <i className={icon}/>}
             </span>
             <span className="flex-1">{children}</span>
-        </Row>
+        </div>
     );
 }

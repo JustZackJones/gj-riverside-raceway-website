@@ -1,24 +1,16 @@
 'use client'
 
-import { ContentWithIcon, Row, Column } from '@/components/ui/ui'
+import { ContentWithIcon } from '@/components/ui/ui'
 import { footer } from '@/content/content'
 
 export default function SiteFooter() {
-    function renderFooterColumn(items: { icon: string; content: string | React.JSX.Element;}[]) {
-        return items.map((item, index) => (
-            <ContentWithIcon key={index} icon={item.icon}>
-                {item.content}
-            </ContentWithIcon>
-        ))
-    }
-
     return (
-        <Row collapsible fullWidth shadowTop justify="center" align="center" className="py-8" style={{ backgroundColor: "#ffffff" }}>
-            {footer.map((footerItems, index) => (
-                <Column className="px-2" key={index} align="center" style={{width: '375px' }}>
-                    {renderFooterColumn(footerItems.items)}
-                </Column>
+        <div className="flex w-full flex-col items-center justify-center gap-4 bg-white py-8 shadow-[0_-8px_16px_-8px_rgba(0,0,0,0.15)] md:flex-row md:flex-wrap">
+            {footer.map(({ items }, index) => (
+                <div key={index} className="flex w-[375px] flex-col items-start justify-center gap-4 px-2">
+                    {items.map(({ icon, content }) => <ContentWithIcon key={icon} icon={icon}>{content}</ContentWithIcon>)}
+                </div>
             ))}
-        </Row>
+        </div>
     )
 }

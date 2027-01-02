@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ContentWithIcon, Row } from '@/components/ui/ui'
+import { ContentWithIcon } from '@/components/ui/ui'
 import { RuleContent, RuleItem, RuleLink, RuleSection, RuleTable } from '@/content/rules/rule.schema'
 
 function PageReference({ page, pageEnd }: { page: number, pageEnd?: number }) {
@@ -138,12 +138,12 @@ export const RULE_SHEET_HEIGHT = 'min(36rem, 70vh)'
 export default function TrackRulesSection({ section }: { section: RuleSection }) {
     return (
         <div className="flex h-full w-full flex-col bg-white">
-            <Row justify="between" align="center" gap={2} className="shrink-0 border-b border-gray-300 px-4 py-2">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-300 px-4 py-2">
                 <h2 className="min-w-0 flex-1 text-base font-bold sm:text-lg">
                     {section.number && `${section.number} `}{section.title}
                 </h2>
                 <PageReference page={section.page} />
-            </Row>
+            </div>
             {/* Focusable so it can be scrolled with the keyboard */}
             <div tabIndex={0} role="region" aria-label={`${section.title} rules`} className="min-h-0 overflow-y-auto px-4 py-3">
                 {section.fromImage && !section.image && (

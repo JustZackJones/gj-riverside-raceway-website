@@ -3,13 +3,14 @@
 import ExplorerCard from '@/components/site/explorer.card'
 import RaceEventRoundClassDriverResults from '@/components/site/results/race.event.round.class.driver.results'
 import RaceResultsSkeleton from '@/components/site/results/race.results.skeleton'
-import useRaceResults, { SelectableEvent } from '@/components/site/results/use.race.results'
+import useRaceResults from '@/components/site/results/use.race.results'
 import ButtonGroup from '@/components/ui/button.group'
 import LinkedSelect, { SelectLink, SelectLinks } from '@/components/ui/linked.select'
 import { ContentWithIcon, Skeleton } from '@/components/ui/ui'
 import { livetime } from '@/content/content'
+import type { TrackEvent } from '@/lib/api/types'
 
-function getEventLabel(event?: SelectableEvent): string {
+function getEventLabel(event?: TrackEvent): string {
 	return event?.name || event?.liveTimeEvent?.name || `Event #${event?.id ?? 'Unknown'}`
 }
 

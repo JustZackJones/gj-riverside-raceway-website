@@ -15,7 +15,7 @@ export default function SiteHomeBanner() {
     useEffect(() => {
         async function updateLiveStream() {
             try {
-                const stream = await API.checkIfStreamIsLive() as { liveVideoId: string | null };
+                const stream = await API.checkIfStreamIsLive();
                 setLiveVideoId(stream.liveVideoId);
                 //For testing, force the live video ID to a known live stream
                 //setLiveVideoId("gBcNYp-EBmQ");

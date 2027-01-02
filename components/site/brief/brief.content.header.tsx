@@ -1,17 +1,9 @@
-'use client'
-import { Row } from '@/components/ui/ui'
+import { ReactNode } from 'react'
 
-
-type BriefContentHeaderProps = {
-    icon: string,
-    children?: React.ReactNode,
-}
-export default function BriefContentHeader({icon, children}: BriefContentHeaderProps) {
+export default function BriefContentHeader({ icon, children }: { icon: string, children?: ReactNode }) {
     return (
-        <Row className="flex items-center justify-between gap-2 w-full" gap={1}>
-            <h1 className="text-2xl font-bold text-center underline">
-                <i className={`${icon} mr-4`}></i>{children}
-            </h1>
-        </Row>
+        <h1 className="w-full text-2xl font-bold underline">
+            <i className={`${icon} mr-4`}></i>{children}
+        </h1>
     )
 }

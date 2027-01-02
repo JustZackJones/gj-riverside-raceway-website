@@ -1,33 +1,7 @@
 'use client'
 
-import { Chip, Column, Row } from '@/components/ui/ui'
-
-export type RaceEventDriverResult = {
-	id: number
-	roundID: number
-	raceResultID: number
-	driverLapDataID: number | null
-	className: string | null
-	raceNumber: number | null
-	finishPosition: number
-	carNumber: number | null
-	driverName: string | null
-	qualifyingPosition: number | null
-	laps: number | null
-	totalTime: number | null
-	behind: string | null
-	fastestLap: number | null
-	fastestLapNumber: number | null
-	avgLap: number | null
-	avgTop5: number | null
-	avgTop10: number | null
-	avgTop15: number | null
-	top3Consecutive: number | null
-	stdDeviation: number | null
-	consistency: number | null
-	createdAt: string
-	updatedAt: string
-}
+import { Chip } from '@/components/ui/ui'
+import type { DriverResult } from '@/lib/api/types'
 
 function formatSeconds(value: number | null, decimals: number = 2): string {
 	if (value === null || Number.isNaN(value)) {
@@ -58,9 +32,6 @@ function formatLaps(value: number | null, compact: boolean): string {
 	return compact ? `${value}L` : `${value} laps`
 }
 
-// Metric chips pass an empty width so their responsive min-w classes apply, which keeps them in columns
-const driverInfoWidthClass = 'w-[78px] sm:w-[180px]'
-
 function ResponsiveMetricText({
 	mobile,
 	desktop,
@@ -79,21 +50,16 @@ function ResponsiveMetricText({
 export default function RaceEventRoundClassDriverResults({
 	result,
 }: {
-	result: RaceEventDriverResult
+	result: DriverResult
 }) {
 	return (
-		<Row
-			fullWidth
-			align="center"
-			justify="between"
-			className="px-3 py-1.5"
-		>
-			<Row align="center" gap={1} className="min-w-0 flex-1 sm:gap-1">
+		<div className="flex w-full items-center justify-between gap-4 px-3 py-1.5">
+			<div className="flex min-w-0 flex-1 items-center gap-1">
 				<Chip className="bg-black px-1 py-0.5 text-[10px] sm:text-sm font-mono font-semibold text-white" width="34px">
 					P{result.finishPosition}
 				</Chip>
 
-				<Column className={`min-w-0 ${driverInfoWidthClass}`} gap={0}>
+				<div className="flex w-[78px] min-w-0 flex-col items-start sm:w-[180px]">
 					<span className="truncate text-[10px] leading-tight sm:text-sm font-semibold">
 						{result.driverName || 'Unknown Driver'}
 					</span>
@@ -101,10 +67,11 @@ export default function RaceEventRoundClassDriverResults({
 						Qual: {result.qualifyingPosition ?? '--'}
 						{result.behind ? ` | Behind: ${result.behind}` : ''}
 					</span>
-				</Column>
-			</Row>
+				</div>
+			</div>
 
-			<Row align="center" justify="end" gap={0} className="flex-wrap sm:gap-1">
+			{/* The chips pass an empty width so their responsive min-w classes apply, which keeps them in columns */}
+			<div className="flex flex-wrap items-center justify-end sm:gap-1">
 				<Chip className="min-w-[50px] sm:min-w-[110px] bg-gray-200 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono text-black" width="">
 					<i className="fa-solid fa-road mr-1" />
 					<ResponsiveMetricText
@@ -133,7 +100,7 @@ export default function RaceEventRoundClassDriverResults({
 						desktop={formatConsistency(result.consistency)}
 					/>
 				</Chip>
-			</Row>
-		</Row>
+			</div>
+		</div>
 	)
 }

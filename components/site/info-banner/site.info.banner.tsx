@@ -1,7 +1,6 @@
 'use client'
 
-import TrackScheduleUtils, { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
-import { useState, useEffect } from 'react'
+import type { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
 import { SiteFaceBookMessageDisplayForPractice } from '../site.facebook.message.display'
 import SiteInfoContent from './site.info.content'
 import { getSiteInfoCopy } from './site.info.copy'
@@ -47,14 +46,7 @@ export function RaceInfo({event, now}: {event: ScheduleEvent, now?: Date}) {
     )
 }
 
-export default function SiteInfoBanner() {
-    const [loading, setLoading] = useState<boolean>(true);
-    const [nextEvent, setNextEvent] = useState<ScheduleEvent | null>(null);
-    useEffect(TrackScheduleUtils.getUpcomingEventsEvents.bind(null, (event: ScheduleEvent[]) => {
-        setNextEvent(event[0] || null);
-        setLoading(false);
-    }, true, 1), []);
-
-    if (loading) return <LoadingInfo/>;
-    return nextEvent ? <RaceInfo event={nextEvent}/> : <DefaultInfo/>;
+export default function SiteInfoBanner({event, isLoading}: {event?: ScheduleEvent, isLoading: boolean}) {
+    if (isLoading) return <LoadingInfo/>;
+    return event ? <RaceInfo event={event}/> : <DefaultInfo/>;
 }

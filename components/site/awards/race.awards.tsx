@@ -1,13 +1,10 @@
 'use client'
 import { eventAwards } from '@/content/content';
-import { Column, ContentWithIcon, InfoWithSubtext } from '@/components/ui/ui'
-import BriefContentHeader from '@/components/site/brief/brief.content.header';
+import { ContentWithIcon, InfoWithSubtext } from '@/components/ui/ui'
+import BriefContentSection from '@/components/site/brief/brief.content.section';
 import RaceEventAwards from './race.award';
 
-export default function RaceAwards({className, style, width = "350px"}: {className?: string, style?: React.CSSProperties, width?: string}) {
-    // Find the maximum number of placement awards for column alignment
-    const maxPlacements = Math.max(...eventAwards.map(a => a.placementAwards.length));
-    
+export default function RaceAwards() {
     function RaceAwardHeaderColumn(title: string, icon: string, color: string) {
         return (
             <th style={{ padding: '0.1rem 0.25rem' }}>
@@ -32,8 +29,7 @@ export default function RaceAwards({className, style, width = "350px"}: {classNa
         )
     }
     return (
-        <Column className={className} style={{ maxWidth: width, width, ...style}}>
-            <BriefContentHeader icon="fa-solid fa-award">Awards</BriefContentHeader>
+        <BriefContentSection title="Awards" icon="fa-solid fa-award">
             <table style={{ width: '100%' }}>
                 <RaceAwardsHeaderRow/>
                 <tbody>
@@ -47,6 +43,6 @@ export default function RaceAwards({className, style, width = "350px"}: {classNa
                     <span className='font-semibold truncate'>Three or more entries are required for awards.</span>
                 </InfoWithSubtext>
             </ContentWithIcon>
-        </Column>
+        </BriefContentSection>
     )
 }
