@@ -60,6 +60,12 @@ export default class TrackScheduleUtils {
     static eventIsToday(event: EventTimingInput, now: Date = new Date()): boolean {
         return getRaceDate(event.start) === getTrackDate(now, events.timezone);
     }
+    //Checks if the event is happening tomorrow, by the track's calendar date
+    static eventIsTomorrow(event: EventTimingInput, now: Date = new Date()): boolean {
+        const tomorrow = new Date(`${getTrackDate(now, events.timezone)}T00:00:00Z`);
+        tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+        return getRaceDate(event.start) === getRaceDate(tomorrow);
+    }
     //Checks if the event is upcoming (based on start date)
     static eventIsUpcoming(event: EventTimingInput, now: Date = new Date()): boolean {
         return getRaceDate(event.start) > getTrackDate(now, events.timezone);

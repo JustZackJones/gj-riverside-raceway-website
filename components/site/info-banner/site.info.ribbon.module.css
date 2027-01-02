@@ -1,0 +1,134 @@
+.ribbon {
+    --strip: #14171c;
+    --slant: 18px;
+    --accent: #2f5bd0;
+    /* Sizes grow with the screen from tablet width up */
+    --checker-size: clamp(70px, 16vw - 53px, 240px);
+    --band: clamp(18px, 3vw - 5px, 44px);
+    --accent-width: clamp(26px, 5vw - 12px, 80px);
+    --checker-width: 0px;
+    --mobile-strip: 4px;
+    position: relative;
+    width: 100%;
+    background: var(--strip);
+    color: #fff;
+}
+
+/* Brighter takes on the race chip colors, which are too dark to show on the strip */
+.ribbon[data-session='day'] { --accent: #c81e1e; }
+
+.ribbon[data-stage='tomorrow'] {
+    --accent-width: clamp(56px, 10vw - 21px, 160px);
+    --mobile-strip: 8px;
+}
+
+.ribbon[data-stage='today'],
+.ribbon[data-stage='live'] {
+    --checker-width: var(--checker-size);
+    --accent-width: calc(var(--checker-size) + var(--band));
+    --mobile-strip: 10px;
+}
+
+/* Only the decoration is clipped, so the icon tooltip can still overflow the strip */
+.decoration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.body {
+    position: relative;
+    padding: 1.5rem 0.75rem 1rem;
+}
+
+/* Small screens: a single strip along the top edge */
+.end {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-strip);
+    background: var(--accent);
+}
+
+.right { display: none; }
+
+.ribbon[data-stage='today'] .end,
+.ribbon[data-stage='live'] .end {
+    background: repeating-conic-gradient(#fff 0 25%, var(--strip) 0 50%) 0 0 / 10px 10px;
+}
+
+/* Larger screens: slanted ends, with the checkers sitting on top of the accent */
+@media (min-width: 768px) {
+    .body { padding: 1rem calc(var(--checker-size) + var(--band) + 1rem); }
+
+    .ribbon .end,
+    .ribbon[data-stage] .end {
+        height: auto;
+        bottom: 0;
+        width: var(--accent-width);
+        background: var(--accent);
+    }
+
+    .left {
+        right: auto;
+        clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    }
+
+    .right {
+        display: block;
+        left: auto;
+        clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .end::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: var(--checker-width);
+        background: repeating-conic-gradient(#fff 0 25%, var(--strip) 0 50%) 0 0 / 20px 20px;
+    }
+
+    .left::after {
+        left: 0;
+        clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    }
+
+    .right::after {
+        right: 0;
+        clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* Shared content is styled for white rows, so lighten it here */
+.body a { color: #7db0ff; }
+
+.body :global(.skeleton) {
+    background-image: linear-gradient(90deg, rgb(255 255 255 / 0.2) 30%, rgb(255 255 255 / 0.08) 50%, rgb(255 255 255 / 0.2) 70%);
+}
+
+.live {
+    margin-right: 0.75rem;
+}
+
+.live::before {
+    content: '';
+    display: inline-block;
+    margin-right: 0.4rem;
+    vertical-align: 0.05em;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #ff3b3b;
+    animation: live-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live::before { animation: none; }
+}

@@ -2,13 +2,50 @@
 
 import TrackScheduleUtils, { ScheduleEvent } from '@/lib/utils/track.schedule.utils'
 import { useState, useEffect } from 'react'
-import TimeUtils from '@/lib/utils/time'
 import { SiteFaceBookMessageDisplayForPractice } from '../site.facebook.message.display'
 import SiteInfoContent from './site.info.content'
+import { getSiteInfoCopy } from './site.info.copy'
+import SiteInfoRibbon, { LiveBadge } from './site.info.ribbon'
 import LiveTimeEventButton from '../buttons/livetime.event.button'
 import { facebook } from '@/content/content'
 import { Skeleton, SkeletonGroup } from '@/components/ui/ui'
 import { getRaceDescription } from '@/lib/utils/race.schedule'
+
+function SiteFacebook() { return (<SiteFaceBookMessageDisplayForPractice className="px-4"/>) }
+
+function LoadingInfo() {
+    return (
+        <SiteInfoRibbon>
+            <SiteInfoContent aIcon="skeleton h-5 w-5 rounded" c={<SiteFacebook/>}
+                a={<SkeletonGroup label="Loading upcoming race..."><Skeleton className="h-6 w-72" /></SkeletonGroup>} />
+        </SiteInfoRibbon>
+    )
+}
+
+function DefaultInfo() {
+    return (
+        <SiteInfoRibbon>
+            <SiteInfoContent aIcon="fa-brands fa-facebook" a={facebook.checkMeContent()} c={<SiteFacebook/>} />
+        </SiteInfoRibbon>
+    )
+}
+
+export function RaceInfo({event, now}: {event: ScheduleEvent, now?: Date}) {
+    const copy = getSiteInfoCopy(event, now);
+    if (!copy) return <DefaultInfo/>;
+
+    const { stage, headline, detail } = copy;
+    const isLive = stage === 'live';
+    const isRaceDay = isLive || stage === 'today';
+    return (
+        <SiteInfoRibbon stage={stage} session={event.raceSchedule.profile.session}>
+            <SiteInfoContent aIcon={isLive ? undefined : event.statusIcon} aIconDescription={getRaceDescription(event.raceSchedule)}
+                a={isLive ? <><LiveBadge/>{headline}</> : headline} b={detail}
+                c={isRaceDay ? undefined : <SiteFacebook/>}
+                d={isRaceDay ? <LiveTimeEventButton event={event} /> : undefined} />
+        </SiteInfoRibbon>
+    )
+}
 
 export default function SiteInfoBanner() {
     const [loading, setLoading] = useState<boolean>(true);
@@ -18,53 +55,6 @@ export default function SiteInfoBanner() {
         setLoading(false);
     }, true, 1), []);
 
-    function SiteFacebook() { return (<SiteFaceBookMessageDisplayForPractice className="px-4"/>) }
-
-    function isLoading(): boolean                   { return loading; }
-    function hasNextEvent(): boolean                { return nextEvent !== null; }
-    function hasEventToday(): boolean               { return nextEvent !== null && TrackScheduleUtils.eventIsToday(nextEvent);  }
-    function hasUpcomingEventNotToday(): boolean    { return nextEvent !== null && TrackScheduleUtils.eventIsUpcoming(nextEvent); }
-    function hasUpcomingEventToday(): boolean       { return hasEventToday() && nextEvent?.status === 'today'; }
-    function hasOpenEventToday(): boolean           { return hasEventToday() && nextEvent?.status === 'running'; }
-    function hasRegisteringEventToday(): boolean    { return hasEventToday() && nextEvent?.status === 'registering'; }
-
-    function loadingEventInfo() {
-        return <SiteInfoContent aIcon="skeleton h-5 w-5 rounded" c={<SiteFacebook/>}
-            a={<SkeletonGroup label="Loading upcoming race..."><Skeleton className="h-6 w-72" /></SkeletonGroup>} />
-    }
-
-    function RegisteringEventInfo() {
-        return <SiteInfoContent aIcon={nextEvent!.statusIcon} a={`Registration open for todays race!`} d={<LiveTimeEventButton event={nextEvent!} />} />
-    }
-        
-    function RunningEventInfo() {
-        return <SiteInfoContent aIcon={nextEvent!.statusIcon} a={`${nextEvent!.briefTitle} in progress!`} d={<LiveTimeEventButton event={nextEvent!} />} />
-    }
-
-    function TodaysEventInfo() {
-        let opensAt = TimeUtils.formatTimeFromString(nextEvent!.raceSchedule.profile.doorsOpen);
-        return <SiteInfoContent aIcon={nextEvent!.statusIcon} aIconDescription={getRaceDescription(nextEvent!.raceSchedule)}
-            a={`${nextEvent!.title} today!`} b={`Doors Open at ${opensAt}`} d={<LiveTimeEventButton event={nextEvent!} />} />
-    }
-
-    function NotTodayEventInfo() {
-        let nextRaceDate = TimeUtils.getShortDateString(nextEvent!.start, false, true, true)
-        return <SiteInfoContent aIcon={nextEvent!.statusIcon} aIconDescription={getRaceDescription(nextEvent!.raceSchedule)}
-            a={`Next race ${nextRaceDate}`} c={<SiteFacebook/>} />
-    }
-
-    function DefaultInfo() {
-        return <SiteInfoContent aIcon={`fa-brands fa-facebook`} a={facebook.checkMeContent()} c={<SiteFacebook/>} />
-    }
-
-    function SiteInfo() {
-        if (isLoading())                        return loadingEventInfo();
-        else if (hasRegisteringEventToday())    return RegisteringEventInfo();
-        else if (hasOpenEventToday())           return RunningEventInfo();
-        else if (hasUpcomingEventToday())       return TodaysEventInfo();
-        else if (hasUpcomingEventNotToday())    return NotTodayEventInfo();
-        else                                    return DefaultInfo();
-    }
-
-    return <SiteInfo/>
+    if (loading) return <LoadingInfo/>;
+    return nextEvent ? <RaceInfo event={nextEvent}/> : <DefaultInfo/>;
 }

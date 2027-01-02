@@ -3,7 +3,7 @@ import { ContentWithIcon } from '@/components/ui/ui'
 import styles from './site.info.content.module.css'
 
 type SiteInfoContentProps = {
-    aIcon: string;
+    aIcon?: string;
     aIconDescription?: string;
     a: React.JSX.Element | string;
     b?: React.JSX.Element | string;
@@ -14,9 +14,9 @@ export default function SiteInfoContent({aIcon, aIconDescription, a, b, c, d}: S
     return (
         <div className={styles.content}>
             <div className={`${styles.row} font-bold text-xl`}>
-                <ContentWithIcon icon={aIcon} iconDescription={aIconDescription}>
+                {aIcon ? <ContentWithIcon icon={aIcon} iconDescription={aIconDescription}>
                     <span tabIndex={0} className={styles.scroll}>{a}</span>
-                </ContentWithIcon>
+                </ContentWithIcon> : <span tabIndex={0} className={styles.scroll}>{a}</span>}
             </div>
             {b && <div className={`${styles.row} font-bold text-lg`}>
                 <div tabIndex={0} className={styles.scroll}>{b}</div>

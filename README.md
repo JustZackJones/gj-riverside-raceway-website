@@ -182,3 +182,8 @@ Items share a line when there is room; otherwise whole items move to the next
 line without wrapping their text. An individual item that is wider than the
 screen scrolls horizontally, with keyboard-focusable scrollable content.
 These layout rules are scoped to the banner and do not change other site rows.
+
+The banner sits on a dark ribbon whose decoration builds as the race gets
+closer: a thin accent for later races, a wider one the day before, checkered
+ends on race day, and a pulsing Live badge while racing. The accent is red for
+day races and blue for night races. Small screens show it along the top edge.

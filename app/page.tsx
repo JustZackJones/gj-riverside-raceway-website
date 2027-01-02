@@ -67,9 +67,7 @@ export default function Home() {
                 <SiteHomeBanner />
                 <section>
                     {/* Dynamic Info Row is identical for any screen size */}
-                    <FullWidthRow className={`track-info ${getNextRowClass(true)}`}>
-                        <SiteInfoBanner/>
-                    </FullWidthRow>
+                    <SiteInfoBanner/>
 
                     {/* Large Screen */}
                     <div className='hidden lg:block'>
