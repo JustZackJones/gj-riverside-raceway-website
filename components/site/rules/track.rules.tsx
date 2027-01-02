@@ -29,11 +29,23 @@ function getDocumentDetails({ document }: TrackRuleSet): string {
     ].filter(Boolean).join(' · ')
 }
 
-/** Not every rule set has a Facebook post, but space is kept for one until that's known */
-function getSourceLinks(ruleSet: TrackRuleSet | null): SelectLink[] {
-    const pdf = { href: ruleSet ? API.trackRuleSetPdfRoute(ruleSet.id) : undefined, label: 'Open the original PDF', icon: 'fa-solid fa-file-pdf' }
-    const post = { href: ruleSet?.sourceUrl ?? undefined, label: 'Open the original Facebook post', icon: 'fa-brands fa-facebook' }
-    return !ruleSet || ruleSet.sourceUrl ? [pdf, post] : [pdf]
+/** The original PDF. Becomes a list when there's a Facebook post too, so it always takes up the same space. */
+function getSourceLink(ruleSet: TrackRuleSet | null): SelectLink {
+    const link = { label: 'Open the original PDF', icon: 'fa-solid fa-arrow-up-right-from-square', className: 'text-base' }
+    if (!ruleSet) return link
+
+    const facebookIcon = 'fa-brands fa-facebook text-blue-600'
+    const pdfHref = API.trackRuleSetPdfRoute(ruleSet.id)
+    if (!ruleSet.sourceUrl) return { ...link, href: pdfHref }
+    return {
+        ...link,
+        label: 'Original PDF and Facebook post',
+        badge: facebookIcon,
+        items: [
+            { href: pdfHref, label: 'Original PDF', icon: 'fa-solid fa-file-pdf text-red-600' },
+            { href: ruleSet.sourceUrl, label: 'Facebook post', icon: facebookIcon },
+        ],
+    }
 }
 
 /** A lone section fills the sheet, several get a sidebar to switch between them */
@@ -83,7 +95,7 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
                 disabled: available.length === 0,
                 emptyMessage: isLoading ? 'Loading...' : 'No rules available',
                 options: available.map(({ id, title }) => ({ value: id, label: title })),
-                links: getSourceLinks(ruleSet),
+                links: [getSourceLink(ruleSet)],
             }}
         >
             {ruleSet?.reviewNotes.map((note, index) => (
