@@ -36,12 +36,18 @@ function useCurrentSection(): string | undefined {
  */
 export default function SiteQuickLinks() {
     const currentSection = useCurrentSection()
+    // Only known in the browser, so until then every link is the regular one
+    const [userAgent, setUserAgent] = useState('')
+    useEffect(() => setUserAgent(navigator.userAgent), [])
+
     return (
         <nav aria-label="Quick links" className="sticky bottom-0 z-40 grid grid-cols-5 border-t-4 border-accent bg-header text-white md:hidden">
-            {quickLinks.map(({ label, icon, href }) => {
-                const isExternal = !href.startsWith('#')
+            {quickLinks.map(({ label, icon, href, getAppHref }) => {
+                const appHref = getAppHref?.(userAgent)
+                // Links to apps stay out of a new tab, since that would leave an empty one behind
+                const opensNewTab = !appHref && !href.startsWith('#')
                 return (
-                    <a key={label} href={href} {...(isExternal && { target: '_blank', rel: 'noreferrer' })}
+                    <a key={label} href={appHref ?? href} {...(opensNewTab && { target: '_blank', rel: 'noreferrer' })}
                         aria-current={href === currentSection ? 'location' : undefined} className={ITEM}>
                         <i aria-hidden="true" className={`${icon} ${ICON}`} />{label}
                     </a>
