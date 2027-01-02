@@ -45,7 +45,7 @@ export default function SidebarTabs({ tabs, label }: {
             onKeyDown={(event) => { if (event.key === 'Escape') setIsDrawerOpen(false) }}>
             {isDrawerOpen && <div aria-hidden="true" className="absolute inset-0 z-10 bg-black/30 md:hidden" onClick={() => setIsDrawerOpen(false)} />}
 
-            <div className={`absolute inset-y-0 left-0 z-20 flex flex-col overflow-hidden border-r border-gray-300 bg-gray-100 transition-[width] duration-200`
+            <div className={`absolute inset-y-0 left-0 z-20 flex flex-col overflow-hidden border-r border-gray-300 bg-panel transition-[width] duration-200`
                 + ` md:static md:w-(--sidebar-width) md:shrink-0 ${isDrawerOpen ? 'w-56 shadow-lg' : 'w-14'}`}
                 style={{ '--sidebar-width': SIDEBAR_WIDTH } as CSSProperties}>
                 <button type="button" onClick={() => setIsDrawerOpen((open) => !open)}
@@ -68,7 +68,7 @@ export default function SidebarTabs({ tabs, label }: {
                             onClick={() => { setSelected(index); setIsDrawerOpen(false) }}
                             className={`flex w-full cursor-pointer items-center gap-2 border-l-4 py-1.5 pl-1.5 pr-2 text-left text-sm transition-colors`
                                 + ` focus-visible:outline-2 focus-visible:-outline-offset-2 `
-                                + (index === selected ? 'border-red-800 bg-white font-semibold' : 'border-transparent hover:bg-gray-200')}
+                                + (index === selected ? 'border-accent-dark bg-accent font-semibold text-white' : 'border-transparent hover:border-accent hover:bg-gray-200')}
                         >
                             <span className="flex h-[30px] w-10 shrink-0 items-center justify-center overflow-hidden rounded bg-gray-300 text-gray-700">{icon}</span>
                             <span className={`min-w-0 truncate md:inline ${isDrawerOpen ? '' : 'max-md:sr-only'}`}>{tabLabel}</span>

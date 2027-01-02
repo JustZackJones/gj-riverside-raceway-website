@@ -114,10 +114,10 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
             </div>
 
             {!ruleSet && isLoading && (
-                <div className="border-t border-gray-300 px-3 py-2"><Skeleton className="h-4 w-80 sm:h-5" /></div>
+                <div className="border-t border-gray-300 bg-panel px-3 py-2"><Skeleton className="h-4 w-80 sm:h-5" /></div>
             )}
             {ruleSet && (
-                <div className="flex flex-wrap justify-between gap-x-4 border-t border-gray-300 px-3 py-2 text-xs text-gray-500 sm:text-sm">
+                <div className="flex flex-wrap justify-between gap-x-4 border-t border-gray-300 bg-panel px-3 py-2 text-xs text-gray-600 sm:text-sm">
                     <span>{getDocumentDetails(ruleSet)}</span>
                     {ruleSet.sections.length > 1 && <TrackRulesIconCredits sectionIds={ruleSet.sections.map(({ id }) => id)} />}
                 </div>

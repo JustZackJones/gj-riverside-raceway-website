@@ -29,7 +29,7 @@ export default function ButtonGroup({ label, value, onChange, options, disabled 
                         onClick={() => onChange(option.value)}
                         className={`min-w-0 flex-1 cursor-pointer truncate px-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40`
                             + ` focus-visible:outline-2 focus-visible:-outline-offset-4 `
-                            + (isSelected ? 'bg-red-800 font-semibold text-white' : 'text-gray-700 hover:bg-gray-100')}
+                            + (isSelected ? 'bg-accent font-semibold text-white' : 'text-gray-700 hover:bg-gray-100')}
                     >
                         {option.label}
                     </button>

@@ -5,7 +5,7 @@ import BriefContentHeader from '@/components/site/brief/brief.content.header'
 import LinkedSelect from '@/components/ui/linked.select'
 
 // Both rows use the card's columns, so the dropdowns line up. On small screens everything stacks.
-const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center gap-y-2 border-b border-gray-300 px-3'
+const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center gap-y-2 px-3'
 
 /** A bordered card for browsing content, with a dropdown in its header that picks what the card shows */
 export default function ExplorerCard({ title, icon, select, toolbar, sidebarWidth, children, className = '', style, width = '1100px' }: {
@@ -27,11 +27,11 @@ export default function ExplorerCard({ title, icon, select, toolbar, sidebarWidt
     return (
         <section aria-label={title} className={`grid w-full grid-cols-1 gap-x-4 overflow-hidden rounded border border-gray-300 bg-white sm:grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[var(--title-column,auto)_minmax(0,1fr)] ${className}`}
             style={{ maxWidth: width, ...titleColumn, ...style }}>
-            <div className={`${ROW_CLASS} py-3`}>
+            <div className={`${ROW_CLASS} border-b-4 border-accent bg-header py-3 text-white`}>
                 <div><BriefContentHeader icon={icon}>{title}</BriefContentHeader></div>
                 <LinkedSelect {...select} />
             </div>
-            {toolbar && <div className={`${ROW_CLASS} bg-gray-50 py-2`}>{toolbar}</div>}
+            {toolbar && <div className={`${ROW_CLASS} border-b border-gray-300 bg-panel py-2`}>{toolbar}</div>}
             <div className="col-span-full min-w-0">{children}</div>
         </section>
     )

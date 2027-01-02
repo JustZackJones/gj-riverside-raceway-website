@@ -31,7 +31,7 @@ export default function LinkedSelect({ links, ...selectProps }: Omit<ComponentPr
                 <Select
                     showNavigation
                     labelClassName="sr-only"
-                    selectClassName="w-full rounded border border-gray-300 bg-white px-2 py-2.5 text-sm"
+                    selectClassName="w-full rounded border border-gray-300 bg-white px-2 py-2.5 text-sm text-black"
                     {...selectProps}
                 />
             </div>

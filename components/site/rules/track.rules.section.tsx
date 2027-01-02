@@ -36,10 +36,10 @@ function ContentPageReference({ item, sectionPage }: { item: RuleContent, sectio
 
 function RuleList({ rules, sectionPage }: { rules: RuleItem[], sectionPage: number }) {
     return (
-        <ul className="list-disc space-y-1 pl-6">
+        <ul className="list-disc space-y-1 pl-6 marker:text-accent">
             {rules.map((rule) => (
                 <li key={rule.id} className={rule.number ? 'list-none' : ''}>
-                    {rule.number && <span className="font-semibold">{rule.number} </span>}
+                    {rule.number && <span className="font-semibold text-accent">{rule.number} </span>}
                     <LinkedText text={rule.text} links={rule.links} />
                     <ContentPageReference item={rule} sectionPage={sectionPage} />
                     {rule.rules && rule.rules.length > 0 && <RuleList rules={rule.rules} sectionPage={sectionPage} />}
@@ -57,12 +57,12 @@ function RuleContentTable({ table, sectionPage }: { table: RuleTable, sectionPag
                 <caption className="text-left font-semibold">
                     {table.caption}<ContentPageReference item={table} sectionPage={sectionPage} />
                 </caption>
-                <thead>
+                <thead className="bg-gray-200">
                     <tr>{table.headers.map((header, index) => <th key={index} scope="col" className="border border-gray-300 px-2 py-1">{header}</th>)}</tr>
                 </thead>
                 <tbody>
                     {table.rows.map((row, rowIndex) => (
-                        <tr key={rowIndex}>{row.map((cell, index) => <td key={index} className="border border-gray-300 px-2 py-1">{cell}</td>)}</tr>
+                        <tr key={rowIndex} className="even:bg-gray-50">{row.map((cell, index) => <td key={index} className="border border-gray-300 px-2 py-1">{cell}</td>)}</tr>
                     ))}
                 </tbody>
             </table>
@@ -115,7 +115,7 @@ function SectionContent({ section }: { section: RuleSection }) {
                 )
             })}
             {section.sections.map((child) => (
-                <div key={child.id} className={child.image ? '' : 'space-y-2 border-l-2 border-gray-300 pl-3'}>
+                <div key={child.id} className={child.image ? '' : 'space-y-2 border-l-2 border-accent pl-3'}>
                     {/* A picture already shows its own title */}
                     <h3 className={child.image ? 'sr-only' : 'font-bold'}>
                         {child.number && `${child.number} `}{child.title}
@@ -138,8 +138,8 @@ export const RULE_SHEET_HEIGHT = 'min(36rem, 70vh)'
 export default function TrackRulesSection({ section }: { section: RuleSection }) {
     return (
         <div className="flex h-full w-full flex-col bg-white">
-            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-300 px-4 py-2">
-                <h2 className="min-w-0 flex-1 text-base font-bold sm:text-lg">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-300 bg-panel px-4 py-2">
+                <h2 className="min-w-0 flex-1 text-base font-bold text-accent sm:text-lg">
                     {section.number && `${section.number} `}{section.title}
                 </h2>
                 <PageReference page={section.page} />

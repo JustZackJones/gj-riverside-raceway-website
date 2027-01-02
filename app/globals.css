@@ -4,6 +4,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  The site's colors. Each one works in any Tailwind class: --color-accent is bg-accent, text-accent, border-accent...
+  Change a color here and it changes everywhere.
+*/
+@theme {
+  /* Selected items, titles and highlights */
+  --color-accent: var(--color-red-800);
+  /* The edge of something that is already the accent color */
+  --color-accent-dark: var(--color-red-950);
+  /* Dark card headers, with white text. Same as the race banner. */
+  --color-header: var(--checker-dark);
+  /* Light gray bars and sidebars around white content */
+  --color-panel: var(--color-gray-100);
+}
+
 :root {
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;

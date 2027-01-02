@@ -33,12 +33,13 @@ export default function IconLinkMenu({ items, label, icon, badge, className = 't
     return (
         <div ref={container} className="relative h-9 w-9 shrink-0">
             <button type="button" aria-label={label} title={label} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}
-                className={`flex h-full w-full items-center justify-center rounded transition-colors hover:bg-gray-100 ${className}`}>
+                className={`flex h-full w-full items-center justify-center rounded transition-colors hover:bg-gray-500/30 ${className}`}>
                 <i aria-hidden="true" className={icon} />
-                {badge && <i aria-hidden="true" className={`absolute right-0 top-0.5 rounded bg-white text-xs ${badge}`} />}
+                {/* Brand icons have see-through symbols. The white behind them is smaller than the icon, so it never shows around the edges. Facebook's "f" reaches the edge, so it needs more. */}
+                {badge && <i aria-hidden="true" className={`absolute right-0 top-0.5 bg-[radial-gradient(closest-side,white_95%,transparent)] bg-[length:60%_70%] [&.fa-facebook]:bg-[length:98%_98%] bg-center bg-no-repeat text-xs ${badge}`} />}
             </button>
             {isOpen && (
-                <ul className="absolute right-0 top-full z-20 mt-1 overflow-hidden whitespace-nowrap rounded border border-gray-300 bg-white text-sm shadow-lg">
+                <ul className="absolute right-0 top-full z-20 mt-1 overflow-hidden whitespace-nowrap rounded border border-gray-300 bg-white text-sm text-black shadow-lg">
                     {items.map((item) => (
                         <li key={item.href} className="border-b border-gray-200 last:border-b-0">
                             <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}
