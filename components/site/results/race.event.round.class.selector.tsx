@@ -1,5 +1,6 @@
 'use client'
 
+import { formatInTimeZone } from 'date-fns-tz'
 import ExplorerCard from '@/components/site/explorer.card'
 import RaceEventRoundClassDriverResults from '@/components/site/results/race.event.round.class.driver.results'
 import RaceResultsSkeleton from '@/components/site/results/race.results.skeleton'
@@ -7,7 +8,8 @@ import useRaceResults from '@/components/site/results/use.race.results'
 import ButtonGroup from '@/components/ui/button.group'
 import LinkedSelect, { SelectLink, SelectLinks } from '@/components/ui/linked.select'
 import { ContentWithIcon, Skeleton } from '@/components/ui/ui'
-import { livetime } from '@/content/content'
+import { livetime, youtube } from '@/content/content'
+import { events as eventConfig } from '@/content/events'
 import type { TrackEvent } from '@/lib/api/types'
 
 function getEventLabel(event?: TrackEvent): string {
@@ -29,6 +31,29 @@ function getResultsLink(name: string, href?: string | false): SelectLink {
 		label: `Open ${name} results on LiveTime`,
 		icon: 'fa-solid fa-arrow-up-right-from-square',
 		className: 'text-base',
+	}
+}
+
+/** The event's results on LiveTime. Becomes a list when there are live videos too, so it always takes up the same space. */
+function getEventLink(event?: TrackEvent): SelectLink {
+	const resultsLink = getResultsLink(getEventLabel(event), event?.livetimeID != null && livetime.getEventResultsLink(event.livetimeID))
+	if (!event?.liveVideos.length || !resultsLink.href) return resultsLink
+
+	const youtubeIcon = 'fa-brands fa-youtube text-red-600'
+	return {
+		...resultsLink,
+		label: `${getEventLabel(event)} live stream and results`,
+		badge: youtubeIcon,
+		items: [
+			// There's more than one video when the stream was restarted during the event
+			...event.liveVideos.map(({ videoID, startedAt }, index) => ({
+				href: youtube.getVideoLink(videoID),
+				label: event.liveVideos.length === 1 ? 'Watch live stream'
+					: `Watch part ${index + 1} - ${formatInTimeZone(startedAt, eventConfig.timezone, 'h:mm a')}`,
+				icon: youtubeIcon,
+			})),
+			{ href: resultsLink.href, label: 'Results on LiveTime', icon: 'fa-solid fa-clock' },
+		],
 	}
 }
 
@@ -68,7 +93,7 @@ export default function RaceEventRoundClassSelector({
 				disabled: isLoadingEvents || events.length === 0,
 				emptyMessage: isLoadingEvents ? 'Loading...' : 'No events available',
 				options: events.map((event) => ({ value: String(event.livetimeID), label: getEventLabel(event) })),
-				links: [getResultsLink(getEventLabel(selectedEvent), selectedEventId !== null && livetime.getEventResultsLink(selectedEventId))],
+				links: [getEventLink(selectedEvent)],
 			}}
 			toolbar={<>
 				<div className="flex w-full min-w-0 items-center gap-1">

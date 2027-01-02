@@ -18,11 +18,25 @@ model TrackEvent {
     description String?
     livetimeID  Int?              @unique
     liveTimeEvent LiveTimeEvent?  @relation(fields: [livetimeID], references: [id])
-    youtubeID   String?
+    liveVideos  LiveVideo[]
     visible     Boolean           @default(true)
     cancelled   Boolean           @default(false)
     createdAt   DateTime          @default(now())
     updatedAt   DateTime          @default(now()) @updatedAt
+}
+
+// A live stream of an event on YouTube. An event has several when the stream was restarted.
+model LiveVideo {
+    videoID      String     @id
+    trackEventID Int
+    trackEvent   TrackEvent @relation(fields: [trackEventID], references: [id], onDelete: Cascade)
+    startedAt    DateTime
+    // Empty while it's still live
+    endedAt      DateTime?
+    createdAt    DateTime   @default(now())
+    updatedAt    DateTime   @default(now()) @updatedAt
+
+    @@index([trackEventID])
 }
 
 //Live Time Data represents data scraped from Live Time

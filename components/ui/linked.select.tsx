@@ -1,17 +1,21 @@
 import { ComponentProps } from 'react'
 import IconLink from '@/components/ui/icon.link'
+import IconLinkMenu from '@/components/ui/icon.link.menu'
 import Select from '@/components/ui/select'
 
 export type SelectLink = Omit<ComponentProps<typeof IconLink>, 'href'> & {
     /** Left out while there is nothing to link to. The link keeps its space, so the dropdown doesn't change size. */
     href?: string
+    /** Several links to choose from, instead of the one. Takes up the same space. */
+    items?: ComponentProps<typeof IconLinkMenu>['items']
+    badge?: string
 }
 
 /** Icon links for the selected item, to go beside whatever selects it */
 export function SelectLinks({ links }: { links: SelectLink[] }) {
-    return links.map(({ href, ...link }) => (
-        <div key={link.icon} className="h-9 w-9 shrink-0">
-            {href && <IconLink href={href} {...link} />}
+    return links.map(({ href, items, badge, ...link }) => (
+        <div key={link.label} className="h-9 w-9 shrink-0">
+            {items ? <IconLinkMenu items={items} badge={badge} {...link} /> : href && <IconLink href={href} {...link} />}
         </div>
     ))
 }

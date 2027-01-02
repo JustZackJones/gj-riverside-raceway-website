@@ -11,7 +11,13 @@ export type LiveTimeEventOrderBy = 'id' | 'name' | 'entries' | 'drivers' | 'laps
 //Possible fields to order TrackEvent by
 export type TrackEventOrderBy = 'id' | 'typeId' | 'name' | 'createdAt' | 'updatedAt' | 'start' | 'end'
 
-// Type for event with its type relation included
+// What to load along with an event. Live videos are in the order they were streamed.
+export const trackEventInclude = {
+    liveTimeEvent: true,
+    liveVideos: { orderBy: { startedAt: 'asc' } },
+} as const satisfies Prisma.TrackEventInclude
+
+// Type for event with its relations included
 export type TrackEventWithLiveTime = Prisma.TrackEventGetPayload<{
-    include: { liveTimeEvent: true }
+    include: typeof trackEventInclude
 }>

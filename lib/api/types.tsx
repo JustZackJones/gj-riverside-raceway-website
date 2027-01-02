@@ -1,6 +1,6 @@
 // Types for API responses, derived from what the backend returns so that a database change shows up as a type error in the UI.
 // Everything here is a type-only import, so no backend code ends up in the browser.
-import type { Prisma } from '@/generated/prisma/client'
+import type { TrackEventWithLiveTime } from '@/lib/db/types'
 import type { EventResultsByRound as DbEventResultsByRound } from '@/lib/db/livetime.round.results'
 
 export type { TrackRuleSet, TrackRuleSetSummary } from '@/lib/services/track.rules.service'
@@ -13,7 +13,7 @@ type Serialized<T> =
     T extends object ? { [Key in keyof T]: Serialized<T[Key]> } :
     T
 
-export type TrackEvent = Serialized<Prisma.TrackEventGetPayload<{ include: { liveTimeEvent: true } }>>
+export type TrackEvent = Serialized<TrackEventWithLiveTime>
 
 /** Results keyed by round name, then by class name */
 export type EventResultsByRound = Serialized<DbEventResultsByRound>

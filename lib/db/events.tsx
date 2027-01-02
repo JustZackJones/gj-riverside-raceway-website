@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { SortOrder, TrackEventOrderBy, TrackEventWithLiveTime } from './types'
+import { SortOrder, trackEventInclude, TrackEventOrderBy, TrackEventWithLiveTime } from './types'
 import { TrackEvent, Prisma } from '@/generated/prisma/client'
 import { events } from '@/content/events'
 import { getTrackDate } from '@/lib/utils/race.schedule'
@@ -20,13 +20,13 @@ export default class Events {
         return prisma.trackEvent.findMany({ 
             orderBy: { [orderBy]: sort }, 
             take: limit,
-            include: includeType ? { liveTimeEvent: true } : undefined
+            include: includeType ? trackEventInclude : undefined
         })
     }
     static async getById(id: number, includeType: boolean = true): Promise<TrackEvent | TrackEventWithLiveTime | null> {
         return prisma.trackEvent.findUnique({ 
             where: { id },
-            include: includeType ? { liveTimeEvent: true } : undefined
+            include: includeType ? trackEventInclude : undefined
         })
     }
     static async create(data: Prisma.TrackEventCreateInput): Promise<TrackEvent> {
@@ -64,7 +64,7 @@ export default class Events {
             },
             orderBy: { [orderBy]: sort },
             take: limit,
-            include: { liveTimeEvent: true }
+            include: trackEventInclude
         })
     }
 
@@ -78,27 +78,27 @@ export default class Events {
             },
             orderBy: { [orderBy]: sort },
             take: limit,
-            include: { liveTimeEvent: true }
+            include: trackEventInclude
         })
     }
     static async getToday(): Promise<TrackEventWithLiveTime[]> {
         return prisma.trackEvent.findMany({
             where: { start: { gte: getTrackToday(), lt: getTrackTomorrow() }, cancelled: false },
-            include: { liveTimeEvent: true }
+            include: trackEventInclude
         })
     }
     static async getVisible(sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start'): Promise<TrackEventWithLiveTime[]> {
         return prisma.trackEvent.findMany({
             where: { visible: true, cancelled: false },
             orderBy: { [orderBy]: sort },
-            include: { liveTimeEvent: true }
+            include: trackEventInclude
         })
     }
     static async getCancelled(sort: SortOrder = 'desc', orderBy: TrackEventOrderBy = 'start'): Promise<TrackEventWithLiveTime[]> {
         return prisma.trackEvent.findMany({
             where: { cancelled: true },
             orderBy: { [orderBy]: sort },
-            include: { liveTimeEvent: true }
+            include: trackEventInclude
         })
     }
 

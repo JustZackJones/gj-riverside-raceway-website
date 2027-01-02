@@ -87,6 +87,16 @@ Set `LIVETIME_SYNC=off` in `.env` to turn it off, such as when developing agains
 
 Run `npm test` after changing anything here. The tests read trimmed copies of real LiveTime pages in `lib/jobs/livetime/fixtures/`.
 
+## YouTube Live Videos
+Every 30 minutes, `lib/jobs/youtube/` goes through the channel's videos and links each live stream to its event in the `LiveVideo`
+table. An event can have several, such as when OBS crashes. Regular uploads are ignored, and so are streams under 5 minutes.
+
+Streams are matched by the day they started, never by any title. If there's no event that day, the one from the day before is used,
+as long as nothing was streamed on its own day, since LiveTime sometimes has an event a day early.
+Streams on days without an event, like open practice, aren't linked.
+
+It needs `GOOGLE_API_KEY` and `YOUTUBE_CHANNEL_ID`. `LIVETIME_SYNC=off` turns this off as well.
+
 ## Class Rules
 The Class Rules section is displayed from JSON files in `content/rules/json/`, which Claude Code creates from the PDFs in `content/rules/pdfs/`. No AI service is used while the site is running.
 

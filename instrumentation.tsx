@@ -7,5 +7,8 @@ export async function register() {
 
         const { default: LiveTimeSync } = await import('@/lib/jobs/livetime/livetime.sync')
         new LiveTimeSync().start()
+
+        const { default: YoutubeSync } = await import('@/lib/jobs/youtube/youtube.sync')
+        new YoutubeSync().start()
     }
 }

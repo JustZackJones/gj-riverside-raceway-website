@@ -4,4 +4,5 @@ export const youtube = {
     channelHandle: '@GJRiversideRaceway',
     channelName: 'GJ Riverside Raceway',
     getChannelLink: () => `${youtube.baseUrl}${youtube.channel}`,
+    getVideoLink: (videoId: string) => `${youtube.baseUrl}watch?v=${videoId}`,
 }
