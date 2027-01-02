@@ -22,7 +22,7 @@ function LinkedText({ text, links = [] }: { text: string, links?: RuleLink[] }) 
     return (
         <>
             <LinkedText text={text.slice(0, start)} links={otherLinks} />
-            <a href={link.url} target="_blank" rel="noopener noreferrer" className="break-words text-blue-800 underline">{link.text}</a>
+            <a href={link.url} target="_blank" rel="noopener noreferrer" className="break-words text-link underline">{link.text}</a>
             <LinkedText text={text.slice(start + link.text.length)} links={otherLinks} />
         </>
     )

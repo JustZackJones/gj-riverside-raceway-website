@@ -8,11 +8,18 @@
   The site's colors. Each one works in any Tailwind class: --color-accent is bg-accent, text-accent, border-accent...
   Change a color here and it changes everywhere.
 */
-@theme {
+@theme static {
   /* Selected items, titles and highlights */
   --color-accent: var(--color-red-800);
   /* The edge of something that is already the accent color */
   --color-accent-dark: var(--color-red-950);
+  /* The accent color on dark backgrounds, where the regular one is hard to see, and the race time chip in the results */
+  --color-accent-bright: var(--color-red-700);
+  /* Daytime and night races */
+  --color-race-day: var(--color-accent);
+  --color-race-night: var(--color-blue-900);
+  /* Links on light backgrounds, and the consistency chip in the race results */
+  --color-link: var(--color-blue-700);
   /* Dark card headers, with white text. Same as the race banner. */
   --color-header: var(--checker-dark);
   /* Light gray bars and sidebars around white content */

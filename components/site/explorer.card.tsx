@@ -1,13 +1,13 @@
 'use client'
 
 import { ComponentProps, CSSProperties, ReactNode } from 'react'
-import BriefContentHeader from '@/components/site/brief/brief.content.header'
+import SectionCard from '@/components/site/section.card'
 import LinkedSelect from '@/components/ui/linked.select'
 
 // Both rows use the card's columns, so the dropdowns line up. On small screens everything stacks.
-const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center gap-y-2 px-3'
+const ROW_CLASS = 'col-span-full grid grid-cols-subgrid items-center gap-y-2'
 
-/** A card for browsing content, with a dropdown in its header that picks what the card shows. On phones it's a full width section, without a border. */
+/** A card for browsing content, with a dropdown in its header that picks what the card shows */
 export default function ExplorerCard({ title, icon, select, toolbar, titleWidth, sidebarWidth, children, className = '', style, width = '1100px' }: {
     title: string
     icon: string
@@ -30,14 +30,11 @@ export default function ExplorerCard({ title, icon, select, toolbar, titleWidth,
     } as CSSProperties
 
     return (
-        <section aria-label={title} className={`grid w-full grid-cols-1 gap-x-4 overflow-hidden border-gray-300 bg-white md:rounded md:border sm:grid-cols-[var(--title-width,auto)_minmax(0,1fr)] md:grid-cols-[var(--title-column,var(--title-width,auto))_minmax(0,1fr)] ${className}`}
+        <SectionCard title={title} icon={icon} headerContent={<LinkedSelect {...select} />} headerClassName={`${ROW_CLASS} py-3`}
+            className={`grid grid-cols-1 gap-x-4 overflow-hidden sm:grid-cols-[var(--title-width,auto)_minmax(0,1fr)] md:grid-cols-[var(--title-column,var(--title-width,auto))_minmax(0,1fr)] ${className}`}
             style={{ maxWidth: width, ...titleColumn, ...style }}>
-            <div className={`${ROW_CLASS} border-b-4 border-accent bg-header py-3 text-white`}>
-                <div><BriefContentHeader icon={icon}>{title}</BriefContentHeader></div>
-                <LinkedSelect {...select} />
-            </div>
-            {toolbar && <div className={`${ROW_CLASS} border-b border-gray-300 bg-panel py-2`}>{toolbar}</div>}
+            {toolbar && <div className={`${ROW_CLASS} border-b border-gray-300 bg-panel px-3 py-2`}>{toolbar}</div>}
             <div className="col-span-full min-w-0">{children}</div>
-        </section>
+        </SectionCard>
     )
 }

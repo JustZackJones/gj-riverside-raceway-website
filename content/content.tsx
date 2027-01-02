@@ -7,7 +7,6 @@ import { livetime } from '@/content/livetime'
 import { about } from '@/content/about';
 import { events } from '@/content/events';
 import { products, Product } from '@/content/products';
-import { eventAwards, EventAward } from './event.awards'
 import { bannerImages, BannerImage } from './banner.images'
 
 export { 
@@ -17,9 +16,8 @@ export {
     about, 
     events,
     products,
-    eventAwards,
     bannerImages
 }
 
 export type { RaceProfile, Practice, ResolvedRaceSchedule } from '@/lib/utils/race.schedule';
-export type { Product, EventAward, BannerImage }
+export type { Product, BannerImage }

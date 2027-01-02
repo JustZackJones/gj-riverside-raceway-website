@@ -20,7 +20,6 @@ export default function RaceUpcomingEvent({event}: {event: ScheduleEvent}) {
     return (
         <BriefContentRow icon={event.statusIcon} iconDescription={getRaceDescription(event.raceSchedule)}
             chipClass={chipClass} name={name}
-            titleClassName="min-w-0 flex-1 text-sm font-normal"
             subtext={event.cancelled ? dateString : `${dateString} - Doors Open at ${opensAt}`}>
             {event.title}
         </BriefContentRow>

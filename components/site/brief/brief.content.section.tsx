@@ -1,12 +1,11 @@
 import { ReactNode } from 'react'
-import BriefContentHeader from '@/components/site/brief/brief.content.header'
+import SectionCard from '@/components/site/section.card'
 
-/** A narrow, centered column of brief content with a title, like the agenda or pricing */
+/** A card with a list of brief content rows, like the upcoming races */
 export default function BriefContentSection({ title, icon, children }: { title: string, icon: string, children: ReactNode }) {
     return (
-        <div className="mx-auto flex w-full max-w-[350px] flex-col items-start gap-4">
-            <BriefContentHeader icon={icon}>{title}</BriefContentHeader>
-            {children}
-        </div>
+        <SectionCard title={title} icon={icon}>
+            <div className="flex flex-col items-start gap-4 px-3 py-4">{children}</div>
+        </SectionCard>
     )
 }

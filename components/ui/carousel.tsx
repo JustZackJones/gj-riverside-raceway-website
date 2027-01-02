@@ -26,6 +26,8 @@ export function Carousel({
   style = {},
 }: CarouselProps) {
   const [current, setCurrent] = useState(0);
+  // The furthest slide shown so far. Slides are only added one ahead of it, so their images don't all load at once.
+  const [furthest, setFurthest] = useState(0);
   const [isSliding, setIsSliding] = useState(false);
   const [direction, setDirection] = useState<'left' | 'right'>('left');
   const [remainingMs, setRemainingMs] = useState(interval);
@@ -57,6 +59,8 @@ export function Carousel({
     return () => clearInterval(timer);
   }, [showTimeLeft, count, isSliding, current, slideIntervalMs]);
 
+  useEffect(() => setFurthest((previous) => Math.max(previous, current)), [current]);
+
   // Handle transition
   useEffect(() => {
     if (isSliding) {
@@ -74,8 +78,8 @@ export function Carousel({
   const getSlides = () => {
     if (count <= 1) return children;
     // [last, 0, 1, ..., n-1, 0]
-    const slides = [children[count - 1], ...children, children[0]];
-    return slides;
+    const loaded = children.map((child, i) => (i <= furthest + 1 ? child : null));
+    return [loaded[count - 1], ...loaded, loaded[0]];
   };
 
   // Calculate translateX

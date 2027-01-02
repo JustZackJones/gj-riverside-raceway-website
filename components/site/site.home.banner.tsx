@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { Banner } from '@/components/ui/ui'
 import { Carousel } from '@/components/ui/carousel'
 import { bannerImages, BannerImage } from '@/content/content';
@@ -29,73 +30,22 @@ export default function SiteHomeBanner() {
         return () => window.clearInterval(interval);
     }, []);
 
-    const sideContent = {
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        borderColor: 'rgba(0, 0, 0, 1)',
-        textColor: 'white'
-    }
-
-    function onBannerClick(img: BannerImage) {
-        if (img.link) window.location.href = img.link;
-    }
-
-    //The standard banner image style, based on the image's properties
-    function bannerStyle(img: BannerImage): React.CSSProperties {
-        return {
-            width: "100%",
-            height: "100%",
-            objectFit: img.objectFit,
-            objectPosition: img.objectPosition,
-            display: "block",
-            cursor: img.link ? "pointer" : "default",
-            position: "relative",
-            zIndex: 1
-        }
-    }
-
-    //Only used for blurred/contain images
-    function blurredBannerStyle(img: BannerImage): React.CSSProperties {
-        return {
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: img.objectPosition,
-            filter: "blur(2px) brightness(0.6)",
-            zIndex: 0,
-            pointerEvents: "none",
-            userSelect: "none"
-        }
-    }
-
-    //Standard banner image display, with click handling if a link is provided
-    function BannerImageDisplay({ img }: { img: BannerImage }) {
+    /** Fills the banner. Goes through next/image, so that phones get a photo sized for their screen instead of the original. */
+    function BannerImageDisplay({ img, isFirst }: { img: BannerImage, isFirst: boolean }) {
+        const isContain = img.objectFit === 'contain';
+        const photo = { src: img.src, alt: '', fill: true, sizes: '100vw' };
         return (
-            <img src={img.src} style={bannerStyle(img)} 
-                onClick={() => onBannerClick(img)}
-            />
+            <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', cursor: img.link ? 'pointer' : 'default' }}
+                onClick={() => { if (img.link) window.location.href = img.link; }}>
+                {/* Photos that don't fill the banner get a blurred copy behind them */}
+                {isContain && <Image {...photo} alt="" loading="eager"
+                    style={{ objectFit: 'cover', objectPosition: img.objectPosition, filter: 'blur(2px) brightness(0.6)' }} />}
+                {/* The carousel only adds a photo shortly before it's needed, so it should load right away */}
+                <Image {...photo} alt="" priority={isFirst} loading={isFirst ? undefined : 'eager'}
+                    style={{ objectFit: img.objectFit, objectPosition: img.objectPosition }} />
+            </div>
         );
     }
-
-
-    function BannerImageWithOptionalBlur({ img }: { img: BannerImage }, key: string) {
-        const isContain = img.objectFit === "contain";
-        if (isContain) {
-            return (
-                <div style={{ position: "relative", width: "100%", height: "100%" }}>
-                    {/* Blurred background */}
-                    <img src={img.src} style={blurredBannerStyle(img)} />
-                    {/* Main image, clickable if link exists */}
-                    <BannerImageDisplay img={img} />
-                </div>
-            );
-        } else {
-            return <BannerImageDisplay img={img} />;
-        }
-    }
-
 
     function getActiveBannerImages() {
         const activeImages = bannerImages.filter(img => img.active);
@@ -118,7 +68,7 @@ export default function SiteHomeBanner() {
             ) : (
                 <Carousel interval={defaultDisplayTimeMs} intervals={bannerIntervals} transitionDuration={1500} timeLeftVariant={'clock'}>
                     {activeBannerImages.map((img, i) =>
-                        <BannerImageWithOptionalBlur img={img} key={String(i)} />
+                        <BannerImageDisplay img={img} isFirst={i === 0} key={img.src} />
                     )}
                 </Carousel>
             )}

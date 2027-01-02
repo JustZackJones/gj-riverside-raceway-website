@@ -17,33 +17,22 @@ function formatSeconds(value: number | null, decimals: number = 2): string {
 	return seconds.toFixed(decimals)
 }
 
-function formatMetric(value: number | null, formatter?: (input: number) => string): string {
-	if (value === null || Number.isNaN(value)) return '--.--'
-	return formatter ? formatter(value) : String(value)
-}
-
 function formatConsistency(value: number | null): string {
 	if (value === null || Number.isNaN(value)) return '--.-%'
 	return `${value.toFixed(1)}%`
 }
 
-function formatLaps(value: number | null, compact: boolean): string {
-	if (value === null) return compact ? '--L' : '-- laps'
-	return compact ? `${value}L` : `${value} laps`
+function formatLaps(value: number | null): string {
+	return `${value ?? '--'} laps`
 }
 
-function ResponsiveMetricText({
-	mobile,
-	desktop,
-}: {
-	mobile: string
-	desktop: string
-}) {
+/** One of a driver's numbers. All the same width, which keeps them in columns. */
+function Metric({ icon, className, children }: { icon: string, className: string, children: string }) {
 	return (
-		<>
-			<span className="sm:hidden">{mobile}</span>
-			<span className="hidden sm:inline">{desktop}</span>
-		</>
+		<span className={`flex items-center justify-center whitespace-nowrap rounded py-1 font-mono text-[clamp(11px,3.5vw,13px)] sm:min-w-[110px] sm:px-2 sm:text-sm ${className}`}>
+			<i aria-hidden="true" className={`${icon} mr-1`} />
+			{children}
+		</span>
 	)
 }
 
@@ -53,53 +42,30 @@ export default function RaceEventRoundClassDriverResults({
 	result: DriverResult
 }) {
 	return (
-		<div className="flex w-full items-center justify-between gap-4 px-3 py-1.5">
+		<div className="flex w-full flex-col gap-1.5 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-1.5">
 			<div className="flex min-w-0 flex-1 items-center gap-1">
-				<Chip className="bg-black px-1 py-0.5 text-[10px] sm:text-sm font-mono font-semibold text-white" width="34px">
+				<Chip className="bg-header px-1 py-0.5 font-mono font-semibold text-white" width="34px">
 					P{result.finishPosition}
 				</Chip>
 
-				<div className="flex w-[78px] min-w-0 flex-col items-start sm:w-[180px]">
-					<span className="truncate text-[10px] leading-tight sm:text-sm font-semibold">
+				{/* On phones the details go across from the name instead of below it */}
+				<div className="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:flex-col sm:items-start sm:gap-0">
+					<span className="min-w-0 max-w-full truncate text-base font-semibold leading-tight sm:text-sm">
 						{result.driverName || 'Unknown Driver'}
 					</span>
-					<span className="hidden text-xs text-gray-500 sm:inline">
+					<span className="shrink-0 text-xs text-gray-500">
 						Qual: {result.qualifyingPosition ?? '--'}
 						{result.behind ? ` | Behind: ${result.behind}` : ''}
 					</span>
 				</div>
 			</div>
 
-			{/* The chips pass an empty width so their responsive min-w classes apply, which keeps them in columns */}
-			<div className="flex flex-wrap items-center justify-end sm:gap-1">
-				<Chip className="min-w-[50px] sm:min-w-[110px] bg-gray-200 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono text-black" width="">
-					<i className="fa-solid fa-road mr-1" />
-					<ResponsiveMetricText
-						mobile={formatLaps(result.laps, true)}
-						desktop={formatLaps(result.laps, false)}
-					/>
-				</Chip>
-				<Chip className="min-w-[50px] sm:min-w-[110px] bg-red-600 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-white" width="">
-					<i className="fa-solid fa-stopwatch mr-1" />
-					<ResponsiveMetricText
-						mobile={formatSeconds(result.totalTime, 2)}
-						desktop={formatSeconds(result.totalTime)}
-					/>
-				</Chip>
-				<Chip className="min-w-[50px] sm:min-w-[110px] bg-yellow-500 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-black" width="">
-					<i className="fa-solid fa-bolt mr-1" />
-					<ResponsiveMetricText
-						mobile={formatSeconds(result.fastestLap, 2)}
-						desktop={formatSeconds(result.fastestLap)}
-					/>
-				</Chip>
-				<Chip className="min-w-[50px] sm:min-w-[110px] bg-blue-600 px-1 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-sm font-mono font-semibold text-white" width="">
-					<i className="fa-solid fa-chart-line mr-1" />
-					<ResponsiveMetricText
-						mobile={formatConsistency(result.consistency)}
-						desktop={formatConsistency(result.consistency)}
-					/>
-				</Chip>
+			{/* A row of four equal columns on phones, where the metrics go below the driver */}
+			<div className="grid grid-cols-4 gap-1 sm:flex sm:items-center">
+				<Metric icon="fa-solid fa-road" className="bg-gray-200 text-black">{formatLaps(result.laps)}</Metric>
+				<Metric icon="fa-solid fa-stopwatch" className="bg-accent-bright font-semibold text-white">{formatSeconds(result.totalTime)}</Metric>
+				<Metric icon="fa-solid fa-bolt" className="bg-yellow-500 font-semibold text-black">{formatSeconds(result.fastestLap)}</Metric>
+				<Metric icon="fa-solid fa-chart-line" className="bg-link font-semibold text-white">{formatConsistency(result.consistency)}</Metric>
 			</div>
 		</div>
 	)

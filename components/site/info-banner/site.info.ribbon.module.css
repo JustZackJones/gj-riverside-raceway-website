@@ -15,7 +15,7 @@
 }
 
 /* Brighter takes on the race chip colors, which are too dark to show on the strip */
-.ribbon[data-session='day'] { --accent: #c81e1e; }
+.ribbon[data-session='day'] { --accent: var(--color-accent-bright); }
 
 .ribbon[data-stage='tomorrow'] {
     --accent-width: clamp(56px, 10vw - 21px, 160px);
@@ -57,6 +57,11 @@
 .ribbon[data-stage='today'] .end,
 .ribbon[data-stage='live'] .end {
     background: var(--checkerboard) 0 0 / 10px 10px;
+}
+
+/* The first card's title bar comes right after the strip, so end it with the same line the title bars have */
+@media (max-width: 767.98px) {
+    .ribbon { border-bottom: 4px solid var(--color-accent); }
 }
 
 /* Larger screens: slanted ends, with the checkers sitting on top of the accent */

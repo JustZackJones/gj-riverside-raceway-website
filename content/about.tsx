@@ -6,12 +6,12 @@ export const about = {
     websiteBy: "Zack Jones",
     getPhoneAnchorTag: () => {
         return (
-            <a href={about.phoneUrl} className="text-blue-600 hover:underline">{about.phone}</a>
+            <a href={about.phoneUrl} className="text-link hover:underline">{about.phone}</a>
         )
     },
     getAddressAnchorTag: () => {
         return (
-            <a href={`https://www.google.com/maps/place/${about.address}`} className="text-blue-600 hover:underline" target="_blank" rel="noreferrer">
+            <a href={`https://www.google.com/maps/place/${about.address}`} className="text-link hover:underline" target="_blank" rel="noreferrer">
                 {about.address}
             </a>
         )

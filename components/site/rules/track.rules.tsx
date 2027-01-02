@@ -94,7 +94,7 @@ export default function TrackRules({ className = '', style, width = '1100px' }: 
                 onChange: setPickedId,
                 disabled: available.length === 0,
                 emptyMessage: isLoading ? 'Loading...' : 'No rules available',
-                options: available.map(({ id, title }) => ({ value: id, label: title })),
+                options: available.map(({ id, title }) => ({ value: id, label: title.replace(/ Track Rules$/, '') })),
                 links: [getSourceLink(ruleSet)],
             }}
         >

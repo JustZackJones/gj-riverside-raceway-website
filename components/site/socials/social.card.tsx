@@ -1,6 +1,6 @@
 'use client'
 
-import { MouseEvent } from 'react'
+import { CSSProperties, MouseEvent } from 'react'
 import Image from 'next/image'
 import { Social } from '@/content/socials'
 
@@ -9,6 +9,9 @@ const VIGNETTE = [
     'linear-gradient(to top, rgb(0 0 0 / 0.95) 0%, rgb(0 0 0 / 0.85) 40%, transparent 85%)',
     'radial-gradient(ellipse at 50% 35%, transparent 35%, rgb(0 0 0 / 0.7) 100%)',
 ].join(', ')
+
+// For the short cards on phones and tablets: dark on the left behind the text, with the picture showing on the right
+const SIDE_SHADE = 'linear-gradient(to right, rgb(0 0 0 / 0.9) 0%, rgb(0 0 0 / 0.75) 50%, rgb(0 0 0 / 0.3) 100%)'
 
 // How far the picture drifts, as a percentage of the card. The hover zoom hides 6% on each side, so its edges never show.
 const MAX_DRIFT = 4
@@ -26,11 +29,12 @@ function driftPicture(event: MouseEvent<HTMLElement>) {
 export default function SocialCard({ social }: { social: Social }) {
     return (
         <a href={social.url} target="_blank" rel="noopener noreferrer" onMouseMove={driftPicture}
-            className="group relative flex h-52 items-end overflow-hidden bg-black md:rounded text-white shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+            className="group relative flex h-28 items-center lg:h-52 lg:items-end overflow-hidden bg-black md:rounded text-white shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
             <Image src={social.image} alt="" fill sizes="(min-width: 1024px) 400px, 100vw"
-                className={`object-cover transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-[var(--drift-x,0)] motion-safe:group-hover:translate-y-[var(--drift-y,0)] motion-safe:group-hover:scale-112 ${social.dimImage ? 'brightness-[0.65]' : ''}`}
-                style={{ objectPosition: social.imagePosition }} />
-            <span aria-hidden="true" className="absolute inset-0" style={{ background: VIGNETTE }} />
+                className={`object-cover object-(--short-position) lg:object-(--position) transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-[var(--drift-x,0)] motion-safe:group-hover:translate-y-[var(--drift-y,0)] motion-safe:group-hover:scale-112 ${social.dimImage ? 'brightness-[0.65]' : ''}`}
+                style={{ '--position': social.imagePosition, '--short-position': social.shortImagePosition } as CSSProperties} />
+            <span aria-hidden="true" className="absolute inset-0 lg:hidden" style={{ background: SIDE_SHADE }} />
+            <span aria-hidden="true" className="absolute inset-0 max-lg:hidden" style={{ background: VIGNETTE }} />
             <span className="relative flex w-full items-center gap-4 p-4">
                 <span aria-hidden="true" style={{ backgroundColor: social.tileColor }}
                     className="flex h-14 w-14 shrink-0 items-center justify-center rounded text-3xl">

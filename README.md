@@ -143,11 +143,12 @@ error rather than silently using the default.
 Race rows use standard-width weekday chips with their profile's `chipClass`
 color, followed by plain, regular-weight details. Icons and tooltips convey the
 venue/session. This keeps the same chip-and-text layout as practice and product rows.
+Chip colors are `bg-race-day` and `bg-race-night`, set in `app/globals.css`.
 
 ### Adding or changing a race day
 
 Add a weekday rule referencing an existing setup, or create a complete profile
-if its times, prices, or format differ. Agenda and Pricing automatically show
+if its times, prices, or format differ. Race Days automatically shows
 active recurring weekdays, ordered Monday through Sunday.
 
 For a manual Saturday indoor-to-outdoor change:

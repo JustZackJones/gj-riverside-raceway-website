@@ -14,6 +14,8 @@ export type Social = {
     /** Background picture, and the part of it to keep in view */
     image: string
     imagePosition: string
+    /** The same for the shorter cards on phones and tablets */
+    shortImagePosition: string
     /** Tones down pictures with a lot of white, like screenshots */
     dimImage?: boolean
 }
@@ -28,6 +30,7 @@ export const socials: Social[] = [
         tileColor: "#1877f2",
         image: "/images/group-pics/01.03.2026.group.pic.jpeg",
         imagePosition: "50% 35%",
+        shortImagePosition: "50% 22%",
     }, {
         name: "YouTube",
         url: youtube.getChannelLink(),
@@ -37,6 +40,7 @@ export const socials: Social[] = [
         tileColor: "#ff0000",
         image: "/images/youtube-card-bg.png",
         imagePosition: "50% 100%",
+        shortImagePosition: "50% 55%",
         dimImage: true,
     }, {
         name: "LiveTime RC",
@@ -47,6 +51,7 @@ export const socials: Social[] = [
         tileColor: "#9f0712",
         image: "/images/jjs-raceway.png",
         imagePosition: "50% 0%",
+        shortImagePosition: "50% 45%",
         dimImage: true,
     }
 ]

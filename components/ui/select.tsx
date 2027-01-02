@@ -58,8 +58,7 @@ export default function Select({
 			</select>
 			</div>
 			{showNavigation && options.length > 1 && (
-				<div className="relative w-10 shrink-0">
-					<div className="absolute inset-0 flex flex-col overflow-hidden rounded border border-gray-300 bg-white">
+				<div className="flex shrink-0 divide-x divide-gray-300 overflow-hidden rounded border border-gray-300 bg-white">
 					{[-1, 1].map((direction) => {
 						const nextIndex = selectedIndex + direction
 						const navigationLabel = `${direction === -1 ? 'Previous' : 'Next'} ${label.toLowerCase()}`
@@ -75,13 +74,12 @@ export default function Select({
 									const nextOption = options[nextIndex]
 									if (nextOption) onChange(nextOption.value)
 								}}
-								className={`flex min-h-0 flex-1 items-center justify-center bg-white p-0 text-xs leading-none text-gray-700 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40 ${direction === -1 ? 'border-b border-gray-300' : ''}`}
+								className={`flex w-9 items-center justify-center bg-white text-sm sm:w-10 text-gray-700 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40`}
 							>
-								<i aria-hidden="true" className={`fa-solid fa-chevron-${direction === -1 ? 'up' : 'down'}`} />
+								<i aria-hidden="true" className={`fa-solid fa-chevron-${direction === -1 ? 'left' : 'right'}`} />
 							</button>
 							)
 						})}
-					</div>
 				</div>
 			)}
 			</div>
