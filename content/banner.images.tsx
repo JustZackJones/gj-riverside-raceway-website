@@ -1,6 +1,17 @@
+// Shown in this order. Put the current season first, since most visitors only see the first few.
 
 export const bannerImages: BannerImage[] = [
     {
+        src: "/images/indoor-track/john-maddox-zack-hackfab.jpg",
+        objectPosition: "center 82%",
+        objectFit: "cover",
+        active: true
+    }, {
+        src: "/images/outdoor-track/6.20.2026/indoor-track.jpg",
+        objectPosition: "center 70%",
+        objectFit: "cover",
+        active: true
+    }, {
         src: "/images/outdoor-track/3.28.2026/410-sprint-lineup.jpg",
         objectPosition: "center 50%",
         objectFit: "cover",
@@ -28,16 +39,6 @@ export const bannerImages: BannerImage[] = [
     }, {
         src: "/images/outdoor-track/3.28.2026/truck-rollover.jpg",
         objectPosition: "center 50%",
-        objectFit: "cover",
-        active: true
-    }, {
-        src: "/images/indoor-track/john-maddox-zack-hackfab.jpg",
-        objectPosition: "center 82%",
-        objectFit: "cover",
-        active: true
-    }, {
-        src: "/images/outdoor-track/6.20.2026/indoor-track.jpg",
-        objectPosition: "center 70%",
         objectFit: "cover",
         active: true
     },

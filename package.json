@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx --test lib/jobs/livetime/*.test.ts lib/jobs/youtube/*.test.ts",
+    "test": "tsx --test lib/jobs/livetime/*.test.ts lib/jobs/youtube/*.test.ts lib/utils/*.test.ts",
     "rules:validate": "tsx scripts/validate.track.rules.ts",
     "prisma:generate": "npx prisma generate",
     "prisma:push": "npx prisma db push",

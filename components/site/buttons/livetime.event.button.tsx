@@ -15,7 +15,7 @@ export default function LiveTimeEventButton({event}: {event: ScheduleEvent}) {
             hoverBackgroundColor="rgba(255, 255, 255, 0.8)"
             hoverBorderColor={BUTTON_RED}
             height={35}>
-            Results on LiveTime RC
+            Follow on LiveTime
         </Button>
     )
 }

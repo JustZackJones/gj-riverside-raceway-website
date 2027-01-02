@@ -5,7 +5,7 @@ export const footer = [
     {
         items: [
             { icon: 'fas fa-map-marker-alt', content: about.getAddressAnchorTag() }, 
-            { icon: 'fa-brands fa-facebook-messenger', content: facebook.primaryContactContent() }
+            { icon: 'fa-brands fa-facebook-messenger', content: <>Message {facebook.primaryContactContent()}</> }
         ]
     }, {
         items: [

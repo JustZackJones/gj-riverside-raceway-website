@@ -30,10 +30,15 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
-  --text-outline-size: 1px;
   /* Checkered flag pattern, shared by the race chips and the site info banner */
   --checker-dark: #14171c;
   --checkerboard: repeating-conic-gradient(#fff 0 25%, var(--checker-dark) 0 50%);
+  /* Two squares across. Smaller on phones, where the banner's strip is thinner. */
+  --checkerboard-size: 10px;
+}
+
+@media (min-width: 768px) {
+  :root { --checkerboard-size: 20px; }
 }
 
 /*
@@ -80,26 +85,13 @@ body {
   to { background-position: -50% 0; }
 }
 
-/* Checkerboard background utility */
-.bg-checkerboard {
-  background: var(--checkerboard) 0 0 / 20px 20px;
-}
-
-/* Text outline utility */
-.text-outline-white {
+/* A checkered flag chip, with squares the same size as the site info banner's. The text is outlined to stand out from them. */
+.chip-checkered {
+  background: var(--checkerboard) 0 0 / var(--checkerboard-size) var(--checkerboard-size);
   text-shadow:
-    calc(var(--text-outline-size) * -1) calc(var(--text-outline-size) * -1) 0 #fff,
-    calc(var(--text-outline-size) * 1) calc(var(--text-outline-size) * -1) 0 #fff,
-    calc(var(--text-outline-size) * -1) calc(var(--text-outline-size) * 1) 0 #fff,
-    calc(var(--text-outline-size) * 1) calc(var(--text-outline-size) * 1) 0 #fff;
-}
-
-.text-outline-black {
-  text-shadow:
-    calc(var(--text-outline-size) * -1) calc(var(--text-outline-size) * -1) 0 #000,
-    calc(var(--text-outline-size) * 1) calc(var(--text-outline-size) * -1) 0 #000,
-    calc(var(--text-outline-size) * -1) calc(var(--text-outline-size) * 1) 0 #000,
-    calc(var(--text-outline-size) * 1) calc(var(--text-outline-size) * 1) 0 #000;
+    2px 0 var(--checker-dark), -2px 0 var(--checker-dark), 0 2px var(--checker-dark), 0 -2px var(--checker-dark),
+    1.5px 1.5px var(--checker-dark), -1.5px 1.5px var(--checker-dark), 1.5px -1.5px var(--checker-dark), -1.5px -1.5px var(--checker-dark),
+    0 0 3px var(--checker-dark), 0 0 3px var(--checker-dark);
 }
 
 /* Scroll snap container - must be present on a container with scrollable content */

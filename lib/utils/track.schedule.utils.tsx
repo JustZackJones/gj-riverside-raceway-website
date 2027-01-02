@@ -94,9 +94,9 @@ export default class TrackScheduleUtils {
         let base = `rounded min-w-[75px] flex items-center justify-center`
         if (status === 'cancelled')         return `${base} bg-red-100 text-red-800` 
         else if (status === 'finished')     return `${base} bg-green-100 text-green-800`
-        else if (status === 'registering')  return `${base} bg-checkerboard text-white font-bold text-outline-black `
-        else if (status === 'running')      return `${base} bg-checkerboard text-white font-bold text-outline-black `
-        else if (status === 'today')        return `${base} bg-checkerboard text-white font-bold text-outline-black `
+        else if (status === 'registering')  return `${base} chip-checkered text-white font-bold`
+        else if (status === 'running')      return `${base} chip-checkered text-white font-bold`
+        else if (status === 'today')        return `${base} chip-checkered text-white font-bold`
         else                                return `${base} bg-blue-100 text-blue-800`
     }
 
@@ -135,6 +135,11 @@ export default class TrackScheduleUtils {
             : this.getEventStatusIconByName(status);
     }
 
+    /** LiveTime names usually include the date, which is always shown next to the title anyway. A name that's only a date stays as it is. */
+    static withoutDate(name: string): string {
+        return name.replace(/\b\d{1,2}\/\d{1,2}\/(\d{4}|\d{2})\b/, '').replace(/\s+/g, ' ').replace(/^[\s-]+|[\s-]+$/g, '') || name;
+    }
+
     private static toBriefTitle(title: string): string {
         const maxLength = 20;
         const ellipsis = "...";
@@ -155,7 +160,7 @@ export default class TrackScheduleUtils {
             const event = { ...rawEvent, raceSchedule };
             return {
                 id: event.id,
-                title: event.name,
+                title: TrackScheduleUtils.withoutDate(event.name),
                 briefTitle: TrackScheduleUtils.toBriefTitle(event.name),
                 start: new Date(event.start),
                 end: new Date(event.end),
