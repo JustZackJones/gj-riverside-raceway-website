@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import SiteHeader from '@/components/site/site.header'
 import SiteFooter from '@/components/site/site.footer'
+import { about, linkPreview } from '@/content/content'
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GJ Riverside Raceway",
-  description: "RC Racing Track",
+  // Link previews need full addresses, so this goes in front of the image's path
+  metadataBase: new URL(about.siteUrl),
+  title: linkPreview.title,
+  description: linkPreview.description,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: about.name,
+    title: linkPreview.title,
+    description: linkPreview.description,
+    images: [linkPreview.image],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

@@ -1,6 +1,7 @@
 import { header } from '@/content/header'
 import { footer } from '@/content/footer'
 import { quickLinks } from '@/content/quick.links'
+import { linkPreview } from '@/content/link.preview'
 import { socials } from '@/content/socials'
 import { facebook } from '@/content/facebook'
 import { youtube } from '@/content/youtube'
@@ -11,7 +12,7 @@ import { products, Product } from '@/content/products';
 import { bannerImages, BannerImage } from './banner.images'
 
 export { 
-    header, footer, quickLinks,
+    header, footer, quickLinks, linkPreview,
     socials, 
     facebook, youtube, livetime, 
     about, 
