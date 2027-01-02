@@ -13,7 +13,7 @@ function Band({ children, className }: { children: ReactNode, className: string 
 // Alternates with the bands around it, whichever of them are shown
 const ALTERNATING = 'odd:bg-white even:bg-gray-200'
 
-// Explorer cards fill the whole band on phones, so that they connect to the sections around them
+// Explorer cards fill the whole band on phones, from edge to edge
 const EXPLORER = `${ALTERNATING} max-md:py-0 md:px-4`
 
 type HomeProps = {
@@ -30,7 +30,8 @@ export default async function Home({ searchParams }: HomeProps) {
             <SiteHomeBanner />
             <section>
                 <SiteHomeOverview />
-                <div>
+                {/* The gap is a pause between the full width sections on phones, so it's clear where each one starts */}
+                <div className="flex flex-col bg-gray-200 max-md:gap-6">
                     {awards !== undefined && <Band className={`race-awards ${ALTERNATING}`}><RaceAwards /></Band>}
                     <Band className={`class-rules ${EXPLORER}`}><TrackRules /></Band>
                     <Band className={`race-results ${EXPLORER}`}><RaceEventRoundClassSelector initialEventId={resultsEventId} /></Band>

@@ -81,7 +81,8 @@ export default function RaceEventRoundClassSelector({
 
 	return (
 		<ExplorerCard
-			title="Race Results Explorer"
+			title="Race Results"
+			titleWidth="18.1rem"
 			icon="fa-solid fa-flag-checkered"
 			className={className}
 			style={style}
